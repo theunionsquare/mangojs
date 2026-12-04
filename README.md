@@ -1,14 +1,28 @@
-# MangoJS Monorepo
+<h1 align="center">🥭 MangoJS</h1>
 
-AI-Powered Backend Framework for Node.js
+<p align="center"><strong>The AI-First Backend Framework for Node.js.<br>Describe your service in plain English, get a production-ready API.</strong></p>
+
+<p align="center"><strong><a href="https://mangojs.tech">mangojs.tech</a></strong> · <a href="https://mangojs.tech/docs">Docs</a> · <a href="#packages">Packages</a> · <a href="https://github.com/theunionsquare/mangojs/issues">Issues</a></p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@theunionsquare/mangojs-core"><img src="https://img.shields.io/npm/v/@theunionsquare/mangojs-core.svg" alt="npm version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" /></a>
+  <a href="https://mangojs.tech"><img src="https://img.shields.io/badge/docs-mangojs.tech-orange.svg" alt="Documentation" /></a>
+</p>
+
+MangoJS is a lightweight Node.js backend framework built around onion architecture (controllers → services → database), dependency injection, and a built-in "handbook" of AI-readable patterns so coding agents can scaffold and extend services correctly. This repository is the MangoJS monorepo: the framework itself, its documentation site, and its landing page.
+
+> This README covers the monorepo as a whole. For the framework's features, architecture and usage, see the [**`@theunionsquare/mangojs-core` README**](packages/core/README.md).
+
+<a id="packages"></a>
 
 ## Packages
 
 | Package | Description |
-|---------|-------------|
-| [@mangojs/core](./packages/core) | The framework - published to npm |
-| [@mangojs/docs](./packages/docs) | Docusaurus documentation |
-| [@mangojs/website](./packages/website) | Landing page (mangojs.tech) |
+|---|---|
+| [`@theunionsquare/mangojs-core`](packages/core) | The framework itself — published to npm, built on Express, TypeORM, Inversify and BullMQ |
+| [`@mangojs/docs`](packages/docs) | Docusaurus documentation site, built from the core package's handbook |
+| [`@mangojs/website`](packages/website) | Landing page (mangojs.tech) |
 
 ## Quick Start
 
@@ -23,16 +37,43 @@ pnpm build
 pnpm dev:docs
 ```
 
+## Why MangoJS
+
+| Feature | Description |
+|---|---|
+| **AI-First Development** | Built-in handbook and patterns optimized for AI code generation |
+| **Onion Architecture** | Clean separation: Controllers → Services → Database |
+| **Dependency Injection** | Powered by Inversify for testable, maintainable code |
+| **Type Safety** | 100% TypeScript with strict typing throughout |
+| **Database Agnostic** | Use any database via TypeORM integration |
+| **Production Ready** | Auto-generated Swagger docs, error handling, logging |
+| **Built-in Auth** | Decorators for authentication and permissions |
+| **Background Jobs** | BullMQ queues and cron scheduling included |
+
+See the [core package README](packages/core/README.md) for the full architecture breakdown and AI-driven workflow.
+
+## Documentation
+
+| Start here | What you'll find |
+|---|---|
+| [mangojs.tech/docs](https://mangojs.tech/docs) | Published docs site — quick start, API reference, architecture, best practices |
+| [`packages/core/README.md`](packages/core/README.md) | Framework features, onion architecture, AI-powered development workflow |
+| [`packages/core/handbook`](packages/core/handbook) | AI-optimized pattern library consumed by coding agents and the docs site |
+| [`instructions/index.md`](instructions/index.md) | Keyword-indexed map of handbook topics (controllers, DI, database, scheduler, queues, error handling, etc.) |
+
 ## Commands
 
 | Command | Description |
-|---------|-------------|
-| `pnpm build` | Build @mangojs/core |
+|---|---|
+| `pnpm build` | Build `@theunionsquare/mangojs-core` |
 | `pnpm build:docs` | Build Docusaurus docs |
 | `pnpm build:all` | Build core + docs |
 | `pnpm dev` | Watch mode for core |
 | `pnpm dev:docs` | Start Docusaurus dev server |
 | `pnpm release <version>` | Release new version |
+| `pnpm clean` | Remove build artifacts across all packages |
+
+Equivalent `make` targets are available — run `make help` for the full list.
 
 ## Local Development
 
@@ -56,6 +97,9 @@ pnpm build:docs && cp -r packages/docs/build packages/website/docs
 
 Open `http://localhost:8010/`
 
+- `http://localhost:8010/` - Landing page
+- `http://localhost:8010/docs/` - Documentation
+
 ## Docker
 
 ```bash
@@ -66,9 +110,27 @@ docker build -t mangojs-web .
 docker-compose up -d
 ```
 
-- `http://localhost:8010/` - Landing page
-- `http://localhost:8010/docs/` - Documentation
+Equivalent: `make docker-up` / `make docker-down`.
+
+## Repository Layout
+
+| Directory | What's in it |
+|---|---|
+| `packages/core/` | Framework source, handbook, and tests |
+| `packages/docs/` | Docusaurus documentation site |
+| `packages/website/` | Static landing page (mangojs.tech) |
+| `instructions/` | AI instruction dictionary indexing handbook topics by keyword |
+| `scripts/` | Release and tooling scripts |
+
+## Contributing
+
+Contributions and bug reports are welcome — open an [issue](https://github.com/theunionsquare/mangojs/issues) or a pull request.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
+
+<p align="center">
+  <a href="https://mangojs.tech">mangojs.tech</a> &nbsp;•&nbsp;
+  <a href="https://github.com/theunionsquare/mangojs">GitHub</a>
+</p>
