@@ -11,7 +11,7 @@
  * 1. Updates @mangojs/core version
  * 2. Creates Docusaurus version snapshot
  * 3. Commits and tags the release
- * 4. Optionally publishes to npm
+ * 4. Optionally publishes to public npm and private GitHub Packages
  */
 
 const { execSync } = require('child_process');
@@ -113,13 +113,16 @@ Examples:
     console.log(`   Committed and tagged: v${version}`);
   }
 
-  // Step 5: Publish package
+  // Step 5: Publish package to public npm and private GitHub Packages
   if (!skipPublish) {
     console.log('\n🚀 Step 5: Publishing package...');
     if (!dryRun) {
       exec('pnpm --filter @theunionsquare/mangojs-core publish --no-git-checks');
+      exec(
+        'pnpm --filter @theunionsquare/mangojs-core publish --no-git-checks --registry https://npm.pkg.github.com'
+      );
     }
-    console.log(`   Published @theunionsquare/mangojs-core@${version}`);
+    console.log(`   Published @theunionsquare/mangojs-core@${version} to npm (public) and GitHub Packages (private)`);
   }
 
   // Summary

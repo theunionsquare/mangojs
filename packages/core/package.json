@@ -20,7 +20,8 @@
     "url": "https://github.com/theunionsquare/mangojs.git"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "files": [
     "dist/**/*",

@@ -20,7 +20,7 @@ MangoJS is a lightweight Node.js backend framework built around onion architectu
 
 | Package | Description |
 |---|---|
-| [`@theunionsquare/mangojs-core`](packages/core) | The framework itself — published to npm, built on Express, TypeORM, Inversify and BullMQ |
+| [`@theunionsquare/mangojs-core`](packages/core) | The framework itself, built on Express, TypeORM, Inversify and BullMQ |
 | [`@mangojs/docs`](packages/docs) | Docusaurus documentation site, built from the core package's handbook |
 | [`@mangojs/website`](packages/website) | Landing page (mangojs.tech) |
 
@@ -36,6 +36,16 @@ pnpm build
 # Start docs dev server
 pnpm dev:docs
 ```
+
+### Installing the framework in your own project
+
+`@theunionsquare/mangojs-core` is published to the public npm registry — install it like any other package:
+
+```bash
+pnpm add @theunionsquare/mangojs-core
+```
+
+A mirror is also published to [GitHub Packages](https://github.com/theunionsquare/mangojs/packages) (private, requires a GitHub token with `read:packages` scope) for internal/private consumers.
 
 ## Why MangoJS
 
