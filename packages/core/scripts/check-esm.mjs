@@ -9,12 +9,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const srcDir = join(root, "src");
 
-// Known lazy requires that tsup inlines at build time (they work in dist but
-// not when src is run directly). Remove entries as they are migrated.
-const ALLOW = new Set([
-  "src/core/decorators/auth/classHasUserType.decorator.ts",
-  "src/core/decorators/auth/orAuth.decorator.ts",
-]);
+// Files exempt from the check (none currently).
+const ALLOW = new Set([]);
 
 const PATTERN = /(?<![\w.$])require\s*\(|\b__dirname\b|\b__filename\b|\bmodule\.exports\b/;
 

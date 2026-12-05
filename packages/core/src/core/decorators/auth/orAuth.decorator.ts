@@ -1,4 +1,5 @@
 import { MetadataKeys } from "../../utils/metadata.keys.js";
+import { createAuthOrchestrator } from "../../authz/authOrchestrator.js";
 
 /**
  * Method decorator that enables OR logic for multiple authorization decorators.
@@ -71,11 +72,6 @@ export function OrAuth(): MethodDecorator {
       console.log(
         `[OrAuth] Found ${validators.length} validators, creating OR orchestrator`,
       );
-
-      // Import the orchestrator
-      const {
-        createAuthOrchestrator,
-      } = require("../../authz/authOrchestrator");
 
       // Replace the middleware stack with the OR orchestrator
       const orchestratorMiddleware = createAuthOrchestrator(
