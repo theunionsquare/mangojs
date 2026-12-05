@@ -183,6 +183,9 @@ importers:
       '@theunionsquare/mangojs-core':
         specifier: workspace:*
         version: link:../core
+      create-mangojs:
+        specifier: workspace:*
+        version: link:../create-mangojs
       zod:
         specifier: ^3.25.0
         version: 3.25.76

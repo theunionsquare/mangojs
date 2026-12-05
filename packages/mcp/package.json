@@ -4,16 +4,29 @@
   "description": "MCP server exposing the MangoJS handbook, API surface and scaffolding to coding assistants",
   "type": "module",
   "license": "MIT",
-  "bin": { "mangojs-mcp": "./bin.js" },
+  "bin": {
+    "mangojs-mcp": "./bin.js"
+  },
   "main": "./index.js",
-  "exports": { ".": "./index.js" },
-  "files": ["bin.js", "index.js", "README.md"],
-  "engines": { "node": ">=22" },
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "bin.js",
+    "index.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@theunionsquare/eslint-plugin-mangojs": "workspace:*",
     "@theunionsquare/mangojs-core": "workspace:*",
+    "create-mangojs": "workspace:*",
     "zod": "^3.25.0"
   },
-  "scripts": { "test": "node --test test/*.test.js" }
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
 }
