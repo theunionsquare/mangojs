@@ -11,10 +11,9 @@
     "declaration": true,
     "outDir": "./dist",
     "rootDir": "./src",
-    "strict": false,
+    "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "strictPropertyInitialization": false,
     "forceConsistentCasingInFileNames": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
@@ -22,7 +21,6 @@
     "emitDecoratorMetadata": true,
     "declarationMap": true,
     "sourceMap": true,
-    "noImplicitAny": false,
     "isolatedModules": true
   },
   "include": [

@@ -3,6 +3,10 @@
 All notable changes to `@theunionsquare/mangojs-core`. Format based on
 [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer (0.x: API may change).
 
+## [Unreleased]
+
+- The package now compiles with `"strict": true` (no `noImplicitAny` / `strictPropertyInitialization` overrides) (#51). `IQueueWorkerHandler.onProgress` takes BullMQ's `JobProgress` (a superset of the previous `number | object`).
+
 ## [0.5.0] - 2026-12-05
 
 Breaking release. 0.4.4 was never published; its fixes ship here (see "Fixes and tooling" below).

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  Written in TypeScript &nbsp;•&nbsp; ships <code>.d.ts</code> &nbsp;•&nbsp; ESM-only &nbsp;•&nbsp; Status: 0.x, API may change
+  Written in TypeScript (strict mode) &nbsp;•&nbsp; ships <code>.d.ts</code> &nbsp;•&nbsp; ESM-only &nbsp;•&nbsp; Status: 0.x, API may change
 </p>
 
 ---

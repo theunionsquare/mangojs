@@ -50,9 +50,11 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
 
   private get logger(): Loggers.ILogger {
     if (!this._logger) {
-      this._logger = ContainerRegistry.getDefault()
+      const logger: Loggers.ILogger = ContainerRegistry.getDefault()
         .get<Loggers.ILoggerFactory>(INVERSITY_TYPES.LoggerFactory)
         .getLogger();
+      this._logger = logger;
+      return logger;
     }
     return this._logger;
   }
@@ -131,7 +133,8 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
 
       return dataSource;
     } catch (e) {
-      const message = `Can't connect to ${this.connection["host"]}: ${e}`;
+      const target = "url" in this.connection ? "the configured URL" : this.connection.host;
+      const message = `Can't connect to ${target}: ${e}`;
       this.logger.error(message);
       throw new ConnectionError(message);
     }

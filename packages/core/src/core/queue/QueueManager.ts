@@ -1,4 +1,4 @@
-import type { Worker, Job, Queue } from 'bullmq'
+import type { Worker, Job, Queue, JobProgress } from 'bullmq'
 import { loadBullMQ } from './bullmq.js'
 import { injectable } from 'inversify'
 import type {
@@ -150,7 +150,7 @@ export class QueueManager {
             }
         })
 
-        worker.on('progress', (job: Job, progress: number | object) => {
+        worker.on('progress', (job: Job, progress: JobProgress) => {
             if (handler.onProgress) {
                 handler.onProgress(job, progress)
             }
