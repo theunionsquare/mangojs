@@ -74,6 +74,10 @@ A minimal app (Controller + Service) installs without any of these: 110 packages
 
 See [ROADMAP.md](ROADMAP.md) (semver, deprecation and Node policies, path to 1.0), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). Only the latest 0.x minor receives fixes.
 
+## Performance
+
+No performance claims are made beyond a reproducible overhead benchmark against plain Express: see [`packages/core/benchmark`](packages/core/benchmark/README.md) (`pnpm --filter @theunionsquare/mangojs-core benchmark`).
+
 ## Module Format
 
 `@theunionsquare/mangojs-core` is **ESM-only** (no CommonJS build). Decision: a dual build would load two copies of the decorator and DI metadata, which breaks Inversify container identity. CommonJS projects on Node 22+ can load it with `require()` of ESM or `await import()`; `reflect-metadata` must be imported before your decorated files. Only the entry points in `exports` (`.` and `./types/enums`) are public API; `publint` and `attw` run in CI.
