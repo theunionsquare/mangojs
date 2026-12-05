@@ -24,7 +24,7 @@ Kept (not removed, still `@deprecated` or in use): `INVERSITY_TYPES` (the primar
 
 Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
 
-Changed (#10, first slice): `bullmq` is now an optional peer dependency, loaded lazily. Apps that use `QueueClient`, `QueueManager` or `WorkerBuilder` must `npm install bullmq`; others no longer install it. Packed install: 186 packages / 98 MB (was 204 / 112 MB). Type declarations still reference `bullmq` types; use `skipLibCheck` if you do not install it.
+Changed (#10, slices 1-2): `bullmq`, `node-schedule` and `swagger-ui-express` are now optional peer dependencies, loaded lazily with an actionable error (install them to use queues, `@Schedule` tasks and Swagger UI). Apps that use `QueueClient`, `QueueManager` or `WorkerBuilder` must `npm install bullmq`; others no longer install it. Packed install: 166 packages / 77 MB (was 204 / 112 MB). Type declarations still reference `bullmq` types; use `skipLibCheck` if you do not install it.
 
 Open before removal: several handbook pages (database, queue, quick-start) still show `Databases.*`/`Mappers.*`; update them first.
 
