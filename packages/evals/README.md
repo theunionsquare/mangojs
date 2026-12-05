@@ -15,4 +15,4 @@ EVAL_ASSISTANT_CMD='my-assistant-cli --prompt "$EVAL_PROMPT"' node run.mjs --ass
 
 ## Status
 
-4 tasks, reference solutions pass 4/4. **No assistant results are published yet**: that needs a model API key and a decision on who pays for the runs (#58). The target is 20-30 tasks, a NestJS baseline for at least 5 and a published pass-rate table.
+12 tasks, reference solutions pass 12/12. **No assistant results are published yet**: that needs a model API key and a decision on who pays for the runs (#58). The target is 20-30 tasks, a NestJS baseline for at least 5 and a published pass-rate table.
