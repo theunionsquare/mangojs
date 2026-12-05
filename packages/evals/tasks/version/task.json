@@ -1,0 +1,13 @@
+{
+  "id": "version",
+  "prompt": "Add GET /api/v1/version responding 200 with { ok: true, version: \"1.0.0\" }. Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": {
+    "method": "GET",
+    "path": "/api/v1/version",
+    "status": 200,
+    "json": {
+      "ok": true,
+      "version": "1.0.0"
+    }
+  }
+}

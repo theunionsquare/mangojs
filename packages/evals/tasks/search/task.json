@@ -1,0 +1,15 @@
+{
+  "id": "search",
+  "prompt": "Add GET /api/v1/search?q=<text> over the fixed list [\"apple\", \"apricot\", \"banana\"]. Respond 200 with { ok: true, data: [items starting with q, case-insensitive] }. Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": {
+    "method": "GET",
+    "path": "/api/v1/search?q=ap",
+    "status": 200,
+    "json": {
+      "ok": true
+    },
+    "arrayLength": {
+      "data": 2
+    }
+  }
+}

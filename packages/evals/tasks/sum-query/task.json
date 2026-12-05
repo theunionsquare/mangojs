@@ -1,0 +1,13 @@
+{
+  "id": "sum-query",
+  "prompt": "Add GET /api/v1/sum?a=<number>&b=<number> responding 200 with { ok: true, result: a + b }. Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": {
+    "method": "GET",
+    "path": "/api/v1/sum?a=2&b=3",
+    "status": 200,
+    "json": {
+      "ok": true,
+      "result": 5
+    }
+  }
+}
