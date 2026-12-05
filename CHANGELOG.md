@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- `create-mangojs` gains per-file generators `mangojs-g controller|service|entity|worker <name>` (#58); the MCP `scaffold` tool now shares this code and supports `worker`.
 - MCP server gains `validate_project` (#58); the layering check is shared with the ESLint plugin (`checkSource` export).
 - Benchmark now also measures NestJS (Express adapter) (#58); about 0.9x MangoJS throughput on a hello endpoint in the documented run.
 - New workspace package `create-mangojs` (#58, child 2): `npm create mangojs <dir>` scaffolds a layered service plus `CLAUDE.md`, `AGENTS.md` and `.cursor/rules` pointing at the packaged handbook. Verified: the generated project compiles strict against the packed core tarball and serves a request. Not published yet; `mangojs g ...` per-file generators are available as the MCP `scaffold` tool only.
