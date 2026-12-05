@@ -1,0 +1,14 @@
+{
+  "name": "@theunionsquare/eslint-plugin-mangojs",
+  "version": "0.1.0",
+  "description": "ESLint rules that enforce MangoJS onion architecture (Controllers -> Services -> Entities)",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.js",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "README.md"],
+  "engines": { "node": ">=22" },
+  "peerDependencies": { "eslint": ">=9" },
+  "devDependencies": { "eslint": "^9.0.0" },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
