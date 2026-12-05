@@ -24,6 +24,8 @@ jobs:
         run: pnpm --filter @theunionsquare/mangojs-core typecheck
       - name: ESM guard (no require/__dirname in src)
         run: pnpm --filter @theunionsquare/mangojs-core check:esm
+      - name: Unused dependencies (knip)
+        run: pnpm --filter @theunionsquare/mangojs-core knip
       - name: Build and test
         run: pnpm --filter @theunionsquare/mangojs-core test
       - name: Packed tarball smoke test
