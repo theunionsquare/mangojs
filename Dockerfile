@@ -1,5 +1,5 @@
 # Stage 1: Build Docusaurus documentation
-FROM node:23-alpine AS docs-builder
+FROM node:22-alpine AS docs-builder
 
 WORKDIR /app
 

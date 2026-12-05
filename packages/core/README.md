@@ -120,6 +120,10 @@ your-app/
 
 ---
 
+## Requirements
+
+Node.js 22 or newer. See the root README for the support policy.
+
 ## Documentation
 
 - [Quick Start Tutorial](https://mangojs.tech/docs/quick-start)
