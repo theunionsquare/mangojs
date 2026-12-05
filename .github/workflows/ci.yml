@@ -20,6 +20,8 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Packages' bin/main files exist and test globs match files (#84)
+        run: node scripts/check-package-files.mjs
       - name: Typecheck
         run: pnpm --filter @theunionsquare/mangojs-core typecheck
       - name: ESM guard (no require/__dirname in src)
@@ -98,3 +100,23 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Integration tests (Redis, MongoDB, PostgreSQL)
         run: pnpm --filter @theunionsquare/mangojs-core test
+
+  clean-clone:
+    # A fresh checkout must install without ENOENT bin warnings, pass every workspace test
+    # and pass the eval reference solutions (#84). Files hidden by .gitignore fail here.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install (no ENOENT warnings)
+        run: |
+          pnpm install --frozen-lockfile 2>&1 | tee install.log
+          if grep -q ENOENT install.log; then echo "ENOENT during install"; exit 1; fi
+      - name: Workspace tests
+        run: pnpm -r test
+      - name: Eval reference solutions
+        run: pnpm --filter @mangojs/evals eval:reference

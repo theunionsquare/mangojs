@@ -9,17 +9,12 @@ coverage
 .vscode
 .idea
 *.build
-*.js
 *.js.map
-*.d.ts
-*.test.js
-*.spec.js
-
-# Allow scripts folder JS files
-!scripts/*.js
-
-# Allow website static JS files
-!packages/website/js/**
 # Generated at build time (typedoc plugin / copy:handbook)
 packages/docs/docs/api/
 packages/docs/docs/handbook/
+
+# Stray compiler output next to TypeScript sources (builds go to dist/)
+packages/core/src/**/*.js
+packages/core/src/**/*.d.ts
+packages/core/src/**/*.js.map
