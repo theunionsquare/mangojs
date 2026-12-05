@@ -12,16 +12,19 @@ import { ConnectionError } from '../errors/databaseErrors.js'
 @injectable()
 export class MongoDBEntityManagerFactory implements IDatabaseManagerFactory {
     private _instance = 0
-    private _connectionString: string = `${process.env.MONGODB_CONNECTION_STRING}`
     private _mongoClient: mongoDB.MongoClient
     private _mongoConnection: mongoDB.MongoClient | undefined
 
-    constructor() {
-        // check connection
-        if (process.env.MONGODB_CONNECTION_STRING == undefined) {
-            throw new Error("missing env 'MONGODB_CONNECTION_STRING'")
+    /**
+     * @param connectionString MongoDB connection string. Defaults to the
+     * `MONGODB_CONNECTION_STRING` environment variable for backward
+     * compatibility; pass it explicitly to avoid depending on the environment.
+     */
+    constructor(connectionString: string | undefined = process.env.MONGODB_CONNECTION_STRING) {
+        if (connectionString == undefined) {
+            throw new Error("missing connection string: pass it to the constructor or set env 'MONGODB_CONNECTION_STRING'")
         }
-        this._mongoClient = new mongoDB.MongoClient(this._connectionString)
+        this._mongoClient = new mongoDB.MongoClient(connectionString)
     }
     getStatus() {
         throw new Error('Method not implemented.')
