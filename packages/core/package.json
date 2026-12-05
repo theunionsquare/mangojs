@@ -8,11 +8,13 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./types/enums": {
       "types": "./dist/core/types/enums/index.d.ts",
-      "import": "./dist/core/types/enums/index.js"
+      "import": "./dist/core/types/enums/index.js",
+      "default": "./dist/core/types/enums/index.js"
     }
   },
   "repository": {

@@ -40,6 +40,11 @@ for (const key of EXPORT_KEYS) {
   await import(spec);
 }
 
+// CommonJS consumers on Node >=22.12 can require() the ESM package
+import { createRequire } from "node:module";
+const cjs = createRequire(import.meta.url)("@theunionsquare/mangojs-core");
+assert.equal(typeof cjs.Authentication.JWTStrategy, "function");
+
 // JWTStrategy must construct and round-trip a token
 const jwt = new Authentication.JWTStrategy({ secret: "s".repeat(32) });
 const creds = await jwt.generateToken({ id: "1", userType: "user" });
