@@ -32,13 +32,37 @@ try {
 import "reflect-metadata";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { Authentication, Queue, Scheduler } from "@theunionsquare/mangojs-core";
+import http from "node:http";
+import { Authentication, Builders, Queue, Scheduler } from "@theunionsquare/mangojs-core";
 
 // Every key in package.json "exports" must resolve and import
 for (const key of EXPORT_KEYS) {
   const spec = key === "." ? "@theunionsquare/mangojs-core" : "@theunionsquare/mangojs-core/" + key.slice(2);
   await import(spec);
 }
+
+// Premise of this test: none of the optional peers are installed, yet the root entry loaded
+for (const peer of ["bullmq", "typeorm", "mongoose", "ioredis", "node-schedule", "swagger-ui-express"]) {
+  assert.equal(existsSync("node_modules/" + peer), false, peer + " must not be installed");
+}
+
+// A minimal app starts and serves a request without any optional peer installed
+{
+  const built = await new Builders.ServerBuilder().expressUse((_q, r) => r.json({ ok: true })).build();
+  const server = http.createServer(built.express.instance);
+  await new Promise((res) => server.listen(0, res));
+  try {
+    const r = await fetch("http://127.0.0.1:" + server.address().port + "/");
+    assert.deepEqual(await r.json(), { ok: true });
+  } finally {
+    server.close();
+  }
+}
+// ...and asking for Swagger without swagger-ui-express fails with an install hint
+await assert.rejects(
+  () => new Builders.ServerBuilder().enableSwagger(true).setSwaggerSpec({ info: { title: "t", version: "1" } }).build(),
+  /optional peer dependency 'swagger-ui-express'/,
+);
 
 // CommonJS consumers on Node >=22.12 can require() the ESM package
 import { createRequire } from "node:module";

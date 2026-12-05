@@ -1,7 +1,8 @@
 import type { Request, RequestHandler } from "express";
 import { rateLimit } from "express-rate-limit";
 import type { IncrementResponse, Options, Store } from "express-rate-limit";
-import { Redis } from "ioredis";
+import type { Redis } from "ioredis";
+import { requireOptional } from "../utils/optionalDependency.js";
 import { APIError } from "../errors/baseErrors.js";
 import { errorHandler } from "../errors/errorHandler.js";
 import type { RedisConfig } from "../queue/types.js";
@@ -40,7 +41,8 @@ function getSharedRedisClient(config: RedisConfig): Redis {
   const cacheKey = `${config.host}:${config.port}:${config.db ?? 0}`;
   let client = redisClients.get(cacheKey);
   if (!client) {
-    client = new Redis({
+    const { Redis: RedisClient } = requireOptional<typeof import("ioredis")>("ioredis", "Redis-backed rate limiting");
+    client = new RedisClient({
       host: config.host,
       port: config.port,
       password: config.password,

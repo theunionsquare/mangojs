@@ -2,7 +2,7 @@ import { inject, injectable } from "inversify";
 import type { IPersistenceContext, Context } from "./types.js";
 import type { IDatabaseManagerFactory } from "../databasemanager/types.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
-import mongoose from "mongoose";
+import type mongoose from "mongoose";
 
 /**
  * CockroachDB persistence context for transaction management.
