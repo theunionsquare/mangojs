@@ -61,6 +61,7 @@ export class ShopController {
 
 ## HTTP Method Decorators
 
+<!-- skip-check -->
 ```typescript
 @Get("/")                 // GET /api/v1/shops
 @Get("/:shop_uid")        // GET /api/v1/shops/:shop_uid

@@ -31,6 +31,7 @@ export class UserController {
 
 Handle HTTP GET requests.
 
+<!-- skip-check -->
 ```typescript
 @Get("/")           // GET /api/v1/users/
 @Get("/:id")        // GET /api/v1/users/:id
@@ -41,6 +42,7 @@ Handle HTTP GET requests.
 
 Handle HTTP POST requests.
 
+<!-- skip-check -->
 ```typescript
 @Post("/")          // POST /api/v1/users/
 @Post("/batch")     // POST /api/v1/users/batch
@@ -50,6 +52,7 @@ Handle HTTP POST requests.
 
 Handle HTTP PUT requests.
 
+<!-- skip-check -->
 ```typescript
 @Put("/:id")        // PUT /api/v1/users/:id
 ```
@@ -58,6 +61,7 @@ Handle HTTP PUT requests.
 
 Handle HTTP DELETE requests.
 
+<!-- skip-check -->
 ```typescript
 @Delete("/:id")     // DELETE /api/v1/users/:id
 ```

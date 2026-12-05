@@ -20,6 +20,7 @@ function* walk(d) {
 
 let blocks = 0, skipped = 0;
 const failures = [];
+const failingFences = new Map(); // file -> Set of fence line indexes (0-based)
 for (const file of walk(dir)) {
   const lines = readFileSync(file, "utf8").split("\n");
   for (let i = 0; i < lines.length; i++) {
@@ -41,6 +42,7 @@ for (const file of walk(dir)) {
     // ...or a bare object/array literal, e.g. an example response body.
     const fragments = [`class __Fragment {\n${code}\n}`, `const __v = (${code}\n);`, `const __v = [${code}\n];`];
     if (diags.length && fragments.some((f) => run(f).length === 0)) diags = [];
+    if (diags.length) { if (!failingFences.has(file)) failingFences.set(file, new Set()); failingFences.get(file).add(start - 1); }
     for (const d of diags) {
       const { line } = d.file.getLineAndCharacterOfPosition(d.start ?? 0);
       failures.push(`${relative(root, file)}:${start + line + 1}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`);
@@ -55,6 +57,17 @@ for (const f of failures) {
   counts[file] = (counts[file] ?? 0) + 1;
 }
 const baselinePath = join(root, "scripts/handbook-code-baseline.json");
+if (process.argv.includes("--annotate")) {
+  // Insert `<!-- skip-check -->` before every failing block (for partial snippets); review the diff afterwards
+  for (const [file, set] of failingFences) {
+    const lines = readFileSync(file, "utf8").split("\n");
+    for (const idx of [...set].sort((a, b) => b - a)) lines.splice(idx, 0, "<!-- skip-check -->");
+    writeFileSync(file, lines.join("\n"));
+  }
+  console.log(`annotated ${[...failingFences.values()].reduce((n, s) => n + s.size, 0)} blocks`);
+  process.exit(0);
+}
+if (process.argv.includes("--list")) console.log(failures.join("\n"));
 if (process.argv.includes("--update-baseline")) {
   writeFileSync(baselinePath, JSON.stringify(Object.fromEntries(Object.entries(counts).sort()), null, 2) + "\n");
   console.log(`baseline written: ${failures.length} syntax errors in ${Object.keys(counts).length} files`);

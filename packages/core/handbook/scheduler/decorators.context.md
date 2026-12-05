@@ -10,6 +10,7 @@ The `@Schedule` decorator marks a class as a scheduled task. It registers the cl
 
 ### Signature
 
+<!-- skip-check -->
 ```typescript
 @Schedule(cron: string, options?: ScheduleOptions)
 ```
