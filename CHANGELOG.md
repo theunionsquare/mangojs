@@ -5,7 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
-- Optional integration tests against real Redis (`REDIS_URL`) and MongoDB (`MONGO_URL`), skipped when unset, plus an optional non-blocking `integration` CI job with service containers (#65). Fixed `test`/`test:coverage` globs to be quoted so Node expands them (the shell expansion silently narrowed the run as soon as `test/<dir>/*.test.ts` existed).
+- Optional integration tests against real Redis (`REDIS_URL`), MongoDB (`MONGO_URL`) and PostgreSQL (`PG_URL`), skipped when unset, plus an optional non-blocking `integration` CI job with service containers (#65). Fixed `test`/`test:coverage` globs to be quoted so Node expands them (the shell expansion silently narrowed the run as soon as `test/<dir>/*.test.ts` existed).
 - New workspace package `@theunionsquare/eslint-plugin-mangojs` (#58, child 4): rule `mangojs/layering` enforces Controllers -> Services -> Entities on relative imports. Not published yet.
 - Unit tests for `@QueueWorker`, `QueueClient` lifecycle and the database factories (#65); coverage gate raised to 69%.
 - Benchmark now includes a plain Fastify reference (#58): about 3x MangoJS throughput on a hello endpoint, documented in `benchmark/README.md`. NestJS is still missing.

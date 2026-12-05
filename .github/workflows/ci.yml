@@ -71,9 +71,15 @@ jobs:
       mongo:
         image: mongo:7
         ports: ["27017:27017"]
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
     env:
       REDIS_URL: redis://127.0.0.1:6379
       MONGO_URL: mongodb://127.0.0.1:27017
+      PG_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -82,5 +88,5 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Integration tests (Redis, MongoDB)
+      - name: Integration tests (Redis, MongoDB, PostgreSQL)
         run: pnpm --filter @theunionsquare/mangojs-core test
