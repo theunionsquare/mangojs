@@ -14,7 +14,6 @@ export default defineConfig({
     'src/core/decorators/auth/orAuth.decorator.ts',
     // Worker thread entry, loaded at runtime by TaskRunner via import.meta.url
     'src/core/scheduler/task.worker.ts',
-    'src/core/databasemanager/MongoDBEntityManagerFactory.ts',
     'src/core/utils/metadata.keys.ts',
     'src/core/middlewares/rateLimit.ts',
     'src/core/middlewares/securityHeaders.ts',

@@ -66,7 +66,6 @@
     "inversify": "^8.2.4",
     "ioredis": "^5.4.0",
     "jsonwebtoken": "^9.0.3",
-    "mongodb": "^5.9.2",
     "mongoose": "^8.24.7",
     "node-schedule": "^2.1.1",
     "pino": "^9.1.0",

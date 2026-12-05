@@ -14,8 +14,6 @@ export { PostgresDBManagerFactory } from "./postgres/PostgresDBManagerFactory.js
 /** @deprecated Use PostgresDBManagerFactory or CockRoachDBManagerFactory */
 export { DummyDBManagerFactory } from "./DummyDBManagerFactory.js";
 /** @deprecated Use PostgresDBManagerFactory or CockRoachDBManagerFactory */
-export { MongoDBEntityManagerFactory } from "./MongoDBEntityManagerFactory.js";
-/** @deprecated Use PostgresDBManagerFactory or CockRoachDBManagerFactory */
 export { MongooseDBManagerFactory } from "./MongooseDBManagerFactory.js";
 /** @deprecated Use PostgresDBManagerFactory or CockRoachDBManagerFactory */
 export { EmbeddedMongoDBManagerFactory } from "./EmbeddedMongoDBManagerFactory.js";
