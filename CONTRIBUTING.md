@@ -17,6 +17,8 @@ Supported Node.js: 22 and 24 (see the README). Commit messages use
 
 ## Releasing
 
+> 0.5.0 is merged and versioned; to publish it, add the `NPM_TOKEN` secret and push the tag: `git tag -a v0.5.0 -m "Release v0.5.0" && git push origin v0.5.0`.
+
 1. Update `CHANGELOG.md`: move entries into a `## [X.Y.Z] - YYYY-MM-DD` section. The GitHub Release notes are taken from this section.
 2. Bump `version` in `packages/core/package.json` and merge to `main` with green CI.
 3. Push the tag `vX.Y.Z` (it must equal the package version). `publish.yml` runs tests and the smoke test, publishes to npm with provenance under the **`next`** dist-tag and creates the GitHub Release.
