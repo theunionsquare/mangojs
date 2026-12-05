@@ -17,7 +17,6 @@ Implementations of `IDatabaseManagerFactory` for different databases.
 | `PostgresDBManagerFactory` | PostgreSQL | Standard PostgreSQL |
 | `CockRoachDBManagerFactory` | CockroachDB | PostgreSQL-compatible distributed DB |
 | `MongooseDBManagerFactory` | MongoDB | MongoDB with Mongoose (deprecated) |
-| `MongoDBEntityManagerFactory` | MongoDB | MongoDB with TypeORM |
 | `EmbeddedMongoDBManagerFactory` | MongoDB | Testing in-memory |
 | `DummyDBManagerFactory` | None | Testing without DB |
 

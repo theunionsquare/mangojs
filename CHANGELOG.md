@@ -20,6 +20,8 @@ Nothing is removed yet. Planned removals and their replacements:
 | `AuthorizationContext` symbol | `AuthStrategyRegistry` |
 | Re-export shims (`Context.generics`, `IPersistenceContext`, `IQueueClient`, `queue/decorators`, `scheduler/schedule.decorator`, `IEmailProvider`) | import from the module `types.js` / `decorators/*` |
 
+Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
+
 Open before removal: several handbook pages (database, queue, quick-start) still show `Databases.*`/`Mappers.*`; update them first.
 
 ## [0.4.4] - Unreleased
