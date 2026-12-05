@@ -61,7 +61,8 @@ Container.ContainerBuilder.create("production")
 Global registry for managing multiple named containers:
 
 ```typescript
-import { ContainerRegistry } from "@theunionsquare/mangojs-core";
+import { Container } from "@theunionsquare/mangojs-core";
+const { ContainerRegistry } = Container;
 
 // Get default container
 const container = ContainerRegistry.getDefault();

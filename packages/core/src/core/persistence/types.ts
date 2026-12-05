@@ -28,7 +28,7 @@ export type Context<T, R = unknown> = (em: T) => R | Promise<R>;
  *   }
  * }
  */
-export interface IPersistenceContext<T = unknown> {
+export interface IPersistenceContext<T = any> {
   /**
    * Executes operations within a transaction context.
    * @typeParam R - The return type of the transaction

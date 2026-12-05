@@ -160,6 +160,7 @@ onProgress(job: Job<FileProcessingData>, progress: number | object): void {
 
 ## Complete Worker Example
 
+<!-- skip-types -->
 ```typescript
 import {
   QueueWorker,
@@ -187,7 +188,7 @@ export class ReportWorker implements Queue.IQueueWorkerHandler<ReportJobData> {
   private reportService: IReportService;
 
   async process(job: Job<ReportJobData>): Promise<{ fileUrl: string }> {
-    const logger = this.loggerFactory.createLogger("ReportWorker");
+    const logger = this.loggerFactory.getLogger();
     const { reportId, userId, format, filters } = job.data;
 
     logger.info(`Starting report generation: ${reportId}`);

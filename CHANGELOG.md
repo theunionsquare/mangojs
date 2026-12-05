@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Handbook snippets that import from the package are now type-checked against the built API (`check:handbook-types`, ratchet; #58 child 6). It found and this release fixes documentation that used nonexistent APIs: `ServerBuilder`/`ContainerRegistry`/`AuthConfig`/`ScheduledTask` imported from the package root, `getLogger(name)`, `setControllers`/`registerControllers` (the API is `setRoutes`), `setContainer` on `ServerBuilder`, `server.start()`/`server.shutdown()` (use `build()` then `run()`), `setCheck(fn)` (takes `{ startCheck }`). `IPersistenceContext` now defaults its type parameter to `any`, so the documented `inTransaction(async (em: EntityManager) => ...)` compiles under `strict`.
 - New private workspace package `@mangojs/evals` (#58, child 1): eval harness scoring an assistant's change on compile + layering + behaviour; 4 tasks, reference solutions pass 4/4. No assistant results yet (needs an API key and a decision on cost). The generated starter now reads `PORT`.
 - `create-mangojs` gains per-file generators `mangojs-g controller|service|entity|worker <name>` (#58); the MCP `scaffold` tool now shares this code and supports `worker`.
 - MCP server gains `validate_project` (#58); the layering check is shared with the ESLint plugin (`checkSource` export).

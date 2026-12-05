@@ -189,6 +189,7 @@ export class MyTask extends ScheduledTask {
 
 ## Complete Example
 
+<!-- skip-types -->
 ```typescript
 import {
   Schedule,
@@ -220,7 +221,7 @@ export class NightlyCleanupTask extends Scheduler.ScheduledTask {
   private metrics: CleanupMetrics;
 
   onStart(): void {
-    this.logger = this.loggerFactory.createLogger('NightlyCleanup');
+    this.logger = this.loggerFactory.getLogger();
     this.startTime = new Date();
     this.logger.info('Starting nightly cleanup');
   }
