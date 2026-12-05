@@ -14,9 +14,6 @@ export { errorHandler } from './errorHandler.js'
 
 // Deprecated
 /** @deprecated Use AuthorizationError from decorators/auth instead */
-export * as DecoratorErrors from './decoratorErrors.js'
-/** @deprecated Use native instanceof Error check instead */
-export * as utils from './utils.js'
 
 // Legacy namespace export
 export * as DatabaseErrors from './databaseErrors.js'

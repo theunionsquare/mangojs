@@ -28,4 +28,3 @@ export { QueueWorker, QUEUE_WORKER_METADATA_KEY } from "./queue/index.js";
 
 // UTILITIES
 /** @deprecated Use Loggers module for proper logging */
-export { loggedMethod } from "./logger.decorator.js";
