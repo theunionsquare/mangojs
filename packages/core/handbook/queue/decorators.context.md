@@ -10,6 +10,7 @@ The `@QueueWorker` decorator marks a class as a queue worker handler. It registe
 
 ### Signature
 
+<!-- skip-check -->
 ```typescript
 @QueueWorker(queueName: string, options?: WorkerOptions)
 ```

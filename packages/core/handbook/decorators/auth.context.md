@@ -27,6 +27,7 @@ Decorators for controlling access to endpoints based on user authentication and 
 
 Require specific user types to access endpoint.
 
+<!-- skip-check -->
 ```typescript
 import { Decorators, Types } from "@theunionsquare/mangojs-core";
 

@@ -22,6 +22,7 @@ Implementations of `IDatabaseManagerFactory` for different databases.
 
 **Constructor Parameters:**
 
+<!-- skip-check -->
 ```typescript
 // PostgreSQL / CockroachDB
 new PostgresDBManagerFactory(
@@ -65,6 +66,7 @@ Implementations of `IPersistenceContext` for transaction management.
 
 ## Logger Factory
 
+<!-- skip-check -->
 ```typescript
 new LoggerPino(name: string, level: "debug" | "info" | "warn" | "error")
 ```

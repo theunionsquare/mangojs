@@ -20,3 +20,6 @@ coverage
 
 # Allow website static JS files
 !packages/website/js/**
+# Generated at build time (typedoc plugin / copy:handbook)
+packages/docs/docs/api/
+packages/docs/docs/handbook/
