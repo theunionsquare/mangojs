@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Unit tests for `@QueueWorker`, `QueueClient` lifecycle and the database factories (#65); coverage gate raised to 69%.
 - Benchmark now includes a plain Fastify reference (#58): about 3x MangoJS throughput on a hello endpoint, documented in `benchmark/README.md`. NestJS is still missing.
 - Tests for routing/controllers, error wire format, JWT auth and the scheduler registry (#53); line-coverage gate (68%, ratchet upward) in `test:coverage`. Queue and database-manager tests tracked in #65.
 - Fixed: stacking several `@Use` middlewares on one handler silently kept only the last; `JWTStrategy.verifyToken` now honours issuer, audience, clock tolerance and `ignoreExpiration` like `authenticate`; the route table is no longer printed when `MANGOJS_SILENT_ROUTES` or the node test runner is active (it corrupted test-runner output, the cause of the earlier flaky `uncaughtException`).

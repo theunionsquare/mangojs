@@ -40,7 +40,7 @@
     "pretest": "pnpm run build",
     "knip": "knip --dependencies",
     "lint:package": "publint && attw --pack . --profile esm-only",
-    "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test-coverage-lines=68 --test src/**/*.test.ts test/**/*.test.ts",
+    "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test-coverage-lines=69 --test src/**/*.test.ts test/**/*.test.ts",
     "manifest": "node scripts/generate-manifest.mjs",
     "check:manifest": "node scripts/generate-manifest.mjs --check",
     "benchmark": "node benchmark/run.mjs",
