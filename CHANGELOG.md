@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- New private workspace package `@mangojs/evals` (#58, child 1): eval harness scoring an assistant's change on compile + layering + behaviour; 2 tasks, reference solutions pass 2/2. No assistant results yet (needs an API key and a decision on cost). The generated starter now reads `PORT`.
 - `create-mangojs` gains per-file generators `mangojs-g controller|service|entity|worker <name>` (#58); the MCP `scaffold` tool now shares this code and supports `worker`.
 - MCP server gains `validate_project` (#58); the layering check is shared with the ESLint plugin (`checkSource` export).
 - Benchmark now also measures NestJS (Express adapter) (#58); about 0.9x MangoJS throughput on a hello endpoint in the documented run.

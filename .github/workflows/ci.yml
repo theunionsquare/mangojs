@@ -44,6 +44,8 @@ jobs:
         run: pnpm --filter @theunionsquare/mangojs-mcp test
       - name: create-mangojs tests
         run: pnpm --filter create-mangojs test
+      - name: Eval harness scoring tests
+        run: pnpm --filter @mangojs/evals test
       - name: ESLint plugin tests
         run: pnpm --filter @theunionsquare/eslint-plugin-mangojs test
       - name: Packed tarball smoke test (imports every export, npm audit --omit=dev)

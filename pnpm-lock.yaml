@@ -172,6 +172,15 @@ importers:
         specifier: ^9.0.0
         version: 9.39.5(jiti@2.7.0)
 
+  packages/evals:
+    dependencies:
+      '@theunionsquare/eslint-plugin-mangojs':
+        specifier: workspace:*
+        version: link:../eslint-plugin
+      create-mangojs:
+        specifier: workspace:*
+        version: link:../create-mangojs
+
   packages/mcp:
     dependencies:
       '@modelcontextprotocol/sdk':

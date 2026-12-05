@@ -1,0 +1,9 @@
+{
+  "name": "@mangojs/evals",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Eval harness: does an assistant produce a working, correctly layered MangoJS change? Scores compile + layering + behaviour.",
+  "scripts": { "eval:reference": "node run.mjs --assistant reference", "test": "node --test test/*.test.js" },
+  "dependencies": { "create-mangojs": "workspace:*", "@theunionsquare/eslint-plugin-mangojs": "workspace:*" }
+}
