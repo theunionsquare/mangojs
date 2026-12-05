@@ -42,3 +42,18 @@ jobs:
         run: pnpm --filter @theunionsquare/mangojs-core lint:package
       - name: Packed tarball smoke test (imports every export, npm audit --omit=dev)
         run: pnpm --filter @theunionsquare/mangojs-core smoke:packed
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build docs
+        run: pnpm --filter @mangojs/docs build 2>&1 | tee docs-build.log
+      - name: No broken links in current docs (markdown links fail the build itself)
+        run: node scripts/check-docs-links.mjs docs-build.log

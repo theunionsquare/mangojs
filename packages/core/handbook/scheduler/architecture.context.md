@@ -158,5 +158,5 @@ export class HeavyComputationTask extends ScheduledTask {
 
 - [Decorators](./decorators.context.md) - `@Schedule` decorator details
 - [Scheduled Task](./scheduled-task.context.md) - Base class and lifecycle hooks
-- [Schedule Registry](./schedule-registry.context.md) - Registry API
+- [Schedule Registry](./server-builder-schedule.context.md) - Registry API
 - [Examples](./examples.context.md) - Complete implementation examples

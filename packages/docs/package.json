@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "copy:handbook": "rm -rf docs/handbook && cp -r ../core/handbook docs/handbook",
+    "copy:handbook": "rm -rf docs/handbook && mkdir -p docs && cp -r ../core/handbook docs/handbook",
     "start": "pnpm copy:handbook && docusaurus start",
     "build": "pnpm copy:handbook && docusaurus build",
     "swizzle": "docusaurus swizzle",

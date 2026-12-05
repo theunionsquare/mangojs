@@ -52,4 +52,4 @@ This ensures:
 ## Related
 
 - [Layers](./layers.context.md) - Detailed layer responsibilities
-- [Dependency Injection](./injection.context.md) - DI configuration
+- [Dependency Injection](../injection/index.context.md) - DI configuration

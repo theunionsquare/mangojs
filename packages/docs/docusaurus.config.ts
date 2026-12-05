@@ -33,8 +33,19 @@ const config: Config = {
   organizationName: "mangojs", // Usually your GitHub org/user name.
   projectName: "mangojs", // Usually your repo name.
 
+  // "warn": frozen versioned snapshots contain old broken links; CI fails on current-docs ones (scripts/check-links.mjs)
   onBrokenLinks: "warn",
-  onBrokenMarkdownLinks: "warn",
+  // typedoc emits duplicate-suffixed anchors (#jobdata-1) that Docusaurus cannot resolve; page links are still enforced
+  onBrokenAnchors: "ignore",
+  markdown: {
+    hooks: {
+      // Current docs must have no broken links; frozen versioned_docs snapshots predate this check
+      onBrokenMarkdownLinks: ({ sourceFilePath, url }) => {
+        if (sourceFilePath.includes("versioned_docs")) return;
+        throw new Error(`Broken markdown link ${url} in ${sourceFilePath}`);
+      },
+    },
+  },
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you

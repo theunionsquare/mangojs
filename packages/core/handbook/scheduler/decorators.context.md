@@ -210,6 +210,6 @@ registry.start('health-check');
 ## Related
 
 - [Scheduled Task](./scheduled-task.context.md) - Base class and lifecycle hooks
-- [Schedule Registry](./schedule-registry.context.md) - Registering and managing tasks
+- [Schedule Registry](./server-builder-schedule.context.md) - Registering and managing tasks
 - [Types Reference](./types.context.md) - Full type definitions
 - [Examples](./examples.context.md) - More usage patterns
