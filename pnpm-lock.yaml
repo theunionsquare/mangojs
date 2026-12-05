@@ -32,24 +32,15 @@ importers:
       inversify:
         specifier: ^8.2.4
         version: 8.3.0(reflect-metadata@0.2.2)
-      ioredis:
-        specifier: ^5.4.0
-        version: 5.9.1
       jsonwebtoken:
         specifier: ^9.0.3
         version: 9.0.3
-      mongoose:
-        specifier: ^8.24.7
-        version: 8.24.8(socks@2.8.7)
       pino:
         specifier: ^9.1.0
         version: 9.14.0
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
-      typeorm:
-        specifier: ^1.1.4
-        version: 1.1.4(ioredis@5.9.1)
       uuid:
         specifier: ^11.1.0
         version: 11.1.0
@@ -75,9 +66,15 @@ importers:
       bullmq:
         specifier: ^5.66.5
         version: 5.66.5
+      ioredis:
+        specifier: ^5.4.0
+        version: 5.9.1
       knip:
         specifier: ^6.51.1
         version: 6.51.1
+      mongoose:
+        specifier: ^8.24.7
+        version: 8.24.8(socks@2.8.7)
       node-schedule:
         specifier: ^2.1.1
         version: 2.1.1
@@ -90,6 +87,9 @@ importers:
       tsup:
         specifier: ^8.0.0
         version: 8.5.1(@swc/core@1.16.22)(jiti@2.7.0)(postcss@8.5.8)(typescript@5.6.3)(yaml@2.9.1)
+      typeorm:
+        specifier: ^1.1.4
+        version: 1.1.4(ioredis@5.9.1)
       typescript:
         specifier: ^5.3.0
         version: 5.6.3

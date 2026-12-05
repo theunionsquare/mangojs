@@ -64,8 +64,11 @@ Policy: MangoJS supports the Node.js LTS lines that have not reached end of life
 | Queues and workers (`Queue`, `WorkerBuilder`, `@QueueWorker`) | `npm install bullmq` |
 | Scheduled tasks (`@Schedule`) | `npm install node-schedule` |
 | Swagger UI (`ServerBuilder` swagger option) | `npm install swagger-ui-express` |
+| PostgreSQL / CockroachDB (`withPostgres`, `withCockroachDB`) | `npm install typeorm` (plus your database driver, e.g. `pg`) |
+| MongoDB (`withMongoDB`, Mongoose) | `npm install mongoose` |
+| Redis-backed rate limiting | `npm install ioredis` |
 
-TypeORM, Mongoose and ioredis are still hard dependencies; they will become optional in later 0.x releases.
+A minimal app (Controller + Service) installs without any of these: 110 packages / 22 MB (was ~250 / 126 MB). Missing peers fail with an "install X" message when the feature is first used.
 
 ## Project Policies
 

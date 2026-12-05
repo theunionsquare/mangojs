@@ -4,7 +4,7 @@ import { ContainerRegistry } from "../../container/index.js";
 import { INVERSITY_TYPES } from "../../types/inversifyTypes.js";
 import { Loggers } from "../../index.js";
 import { ConnectionError } from "../../errors/databaseErrors.js";
-import { DataSource } from "typeorm";
+import type { DataSource } from "typeorm";
 import { URL } from "url";
 
 import type {
@@ -106,7 +106,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
         dbUrl.searchParams.delete("options");
         this.logger.debug(`POSTGRES-URL: ${dbUrl.toString()}`);
 
-        dataSource = new DataSource({
+        dataSource = new (await loadTypeorm()).DataSource({
           type: "postgres",
           url: this.connection.url,
           ssl: true,
@@ -115,7 +115,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
           logging: this.logging,
         });
       } else {
-        dataSource = new DataSource({
+        dataSource = new (await loadTypeorm()).DataSource({
           ...this.connection,
           ...{
             type: "postgres",
@@ -139,5 +139,17 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
 
   async getStatus() {
     return true;
+  }
+}
+
+/** typeorm is an optional peer dependency (ESM-only), loaded on first connection. */
+async function loadTypeorm(): Promise<typeof import("typeorm")> {
+  try {
+    return await import("typeorm");
+  } catch (e) {
+    throw Object.assign(
+      new Error("PostgreSQL/CockroachDB support requires the optional peer dependency 'typeorm'. Install it with: npm install typeorm"),
+      { cause: e },
+    );
   }
 }

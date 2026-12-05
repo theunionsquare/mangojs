@@ -1,6 +1,7 @@
 import { injectable } from 'inversify'
 import { IDatabaseManagerFactory } from './types.js'
-import mongoose from 'mongoose'
+import type mongoose from 'mongoose'
+import { requireOptional } from '../utils/optionalDependency.js'
 import { ConnectionError } from '../errors/databaseErrors.js'
 
 /**
@@ -29,7 +30,7 @@ export class EmbeddedMongoDBManagerFactory implements IDatabaseManagerFactory {
     async getConnection(): Promise<typeof mongoose> {
         try {
             console.log(`${this.signature}-GET-CONNECTION`)
-            const connection = await mongoose.connect('')
+            const connection = await requireOptional<typeof mongoose>('mongoose', 'MongoDB support').connect('')
             console.log(
                 `${this.signature}:Successfully connected to ${'asdas'}`
             )
