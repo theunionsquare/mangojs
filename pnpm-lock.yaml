@@ -103,6 +103,8 @@ importers:
         specifier: ^5.3.0
         version: 5.6.3
 
+  packages/create-mangojs: {}
+
   packages/docs:
     dependencies:
       '@docusaurus/core':
