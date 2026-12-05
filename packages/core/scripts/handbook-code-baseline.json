@@ -1,0 +1,16 @@
+{
+  "handbook/authentication/types.context.md": 3,
+  "handbook/controller/setup.context.md": 1,
+  "handbook/controller/type-safety.context.md": 22,
+  "handbook/database/entities.context.md": 1,
+  "handbook/decorators/auth.context.md": 8,
+  "handbook/decorators/http.context.md": 4,
+  "handbook/guides/troubleshooting.context.md": 8,
+  "handbook/injection/container-builder.context.md": 13,
+  "handbook/injection/types.context.md": 10,
+  "handbook/integrations/email/types.context.md": 1,
+  "handbook/queue/decorators.context.md": 3,
+  "handbook/queue/types.context.md": 1,
+  "handbook/scheduler/decorators.context.md": 3,
+  "handbook/scheduler/types.context.md": 10
+}

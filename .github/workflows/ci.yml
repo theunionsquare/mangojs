@@ -30,6 +30,8 @@ jobs:
         run: pnpm --filter @theunionsquare/mangojs-core knip
       - name: Build and test
         run: pnpm --filter @theunionsquare/mangojs-core test
+      - name: Handbook code blocks parse (ratchet)
+        run: pnpm --filter @theunionsquare/mangojs-core check:handbook
       - name: Manifest is up to date
         run: pnpm --filter @theunionsquare/mangojs-core check:manifest
       - name: Coverage report
