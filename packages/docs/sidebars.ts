@@ -171,7 +171,7 @@ const sidebars: SidebarsConfig = {
     {
       type: "category",
       label: "Guides",
-      items: ["handbook/guides/troubleshooting.context"],
+      items: ["handbook/guides/requirements.context", "handbook/guides/troubleshooting.context"],
     },
     {
       type: "doc",

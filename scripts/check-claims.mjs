@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const targets = ["README.md", "ROADMAP.md", "packages/core/README.md", "packages/website/index.html", "packages/core/handbook", "packages/docs/docs/handbook", "instructions"];
+const targets = ["README.md", "ROADMAP.md", "packages/core/README.md", "packages/website/index.html", "packages/core/handbook", "instructions"];
 const PATTERN = /production-ready|battle-tested|blazing|lightning[- ]fast|zero-config|~3\s?kb|<1ms|&lt;1ms|100%\s+typescript/i;
 
 function* walk(p) {

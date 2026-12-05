@@ -33,8 +33,10 @@ const config: Config = {
   organizationName: "mangojs", // Usually your GitHub org/user name.
   projectName: "mangojs", // Usually your repo name.
 
-  onBrokenLinks: "warn",
-  onBrokenMarkdownLinks: "warn",
+  onBrokenLinks: "throw",
+  onBrokenMarkdownLinks: "throw",
+  // typedoc emits duplicate-suffixed anchors (#jobdata-1) that Docusaurus cannot resolve; page links are still enforced
+  onBrokenAnchors: "ignore",
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you

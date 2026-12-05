@@ -18,7 +18,7 @@ MangoJS is a lightweight Node.js backend framework for building microservices wi
 - **Dependency Injection**: Clean dependency management using Inversify
 - **Express Integration**: Built on Express for familiar API patterns
 - **Microservice Architecture**: Designed for distributed systems
-- **Database Agnostic**: Use any database or ORM of your choice
+- **Databases**: Factories for PostgreSQL, CockroachDB (TypeORM) and MongoDB (Mongoose); other databases have no factory
 - **Type-Safe**: Full TypeScript support with strict typing
 - **Scheduled Tasks**: Cron-based task scheduling with lifecycle hooks
 - **AI Development Ready**: Optimized patterns for AI-assisted development
