@@ -1,4 +1,5 @@
 import { Types } from "../../index.js";
+import { HasUserType } from "./hasUserType.decorator.js";
 
 /**
  * Class decorator that applies user type authorization to all methods in a class.
@@ -61,8 +62,6 @@ export function ClassHasUserType(
     methodNames.forEach((methodName) => {
       const descriptor = Object.getOwnPropertyDescriptor(prototype, methodName);
       if (descriptor) {
-        // Import HasUserType dynamically to avoid circular dependency
-        const { HasUserType } = require("./hasUserType.decorator");
         const methodDecorator = HasUserType(userTypes);
         methodDecorator(prototype, methodName, descriptor);
       }

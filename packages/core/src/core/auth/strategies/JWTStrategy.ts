@@ -1,4 +1,5 @@
 import { injectable } from "inversify";
+import jwt from "jsonwebtoken";
 import { Request } from "express";
 import { BaseAuthStrategy } from "./BaseAuthStrategy.js";
 import type {
@@ -15,13 +16,6 @@ import { AuthenticationError } from "../errors/AuthenticationError.js";
  * @description Type definitions for authentication module, including user and context interfaces, token generation payload, and strategy configuration options.
  */
 
-// Dynamic import for jsonwebtoken - it's an optional peer dependency
-let jwt: typeof import("jsonwebtoken") | null = null;
-try {
-  jwt = require("jsonwebtoken");
-} catch {
-  // jsonwebtoken not installed - will throw on first use
-}
 
 /**
  * Default JWT strategy options
@@ -123,12 +117,6 @@ export class JWTStrategy extends BaseAuthStrategy {
   }
 
   private validateOptions(): void {
-    if (!jwt) {
-      throw new Error(
-        "JWTStrategy requires 'jsonwebtoken' package. Install it with: npm install jsonwebtoken",
-      );
-    }
-
     const algo = this.options.algorithm;
     const isSymmetric = algo.startsWith("HS");
     const isAsymmetric = algo.startsWith("RS") || algo.startsWith("ES");
@@ -204,7 +192,7 @@ export class JWTStrategy extends BaseAuthStrategy {
       }
 
       const secret = this.getVerificationKey();
-      const decoded = jwt!.verify(
+      const decoded = jwt.verify(
         token,
         secret,
         verifyOptions,
@@ -249,10 +237,6 @@ export class JWTStrategy extends BaseAuthStrategy {
     payload: GenerateTokenPayload,
     options?: { expiresIn?: number },
   ): Promise<AuthCredentials> {
-    if (!jwt) {
-      throw new Error("JWTStrategy requires 'jsonwebtoken' package");
-    }
-
     const signingKey = this.getSigningKey();
     const expiresIn = options?.expiresIn ?? this.options.expiresIn;
 
@@ -335,10 +319,6 @@ export class JWTStrategy extends BaseAuthStrategy {
    * Verify a token without request context
    */
   async verifyToken(token: string): Promise<IAuthUser | null> {
-    if (!jwt) {
-      throw new Error("JWTStrategy requires 'jsonwebtoken' package");
-    }
-
     try {
       const secret = this.getVerificationKey();
       const decoded = jwt.verify(token, secret, {
@@ -405,17 +385,6 @@ export class JWTStrategy extends BaseAuthStrategy {
   private mapPayloadToUser(
     payload: import("jsonwebtoken").JwtPayload,
   ): IAuthUser {
-    // DEBUG: Log the raw JWT payload
-    console.log(
-      "[JWTStrategy DEBUG] Raw payload:",
-      JSON.stringify(payload, null, 2),
-    );
-    console.log(
-      "[JWTStrategy DEBUG] payload.permissions:",
-      payload.permissions,
-    );
-    console.log("[JWTStrategy DEBUG] payload.roles:", payload.roles);
-
     return {
       id: payload.sub || payload.id || payload.uid || "",
       userType: payload.userType || payload.type || payload.role || "user",

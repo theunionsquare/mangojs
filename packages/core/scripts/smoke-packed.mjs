@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+// Packs the package, installs the tarball into a clean ESM project and
+// exercises code paths that broke under ESM (issue #6). Requires a prior build
+// (`pnpm build`) and network access for npm install.
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync, rmSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const pkgDir = fileURLToPath(new URL("..", import.meta.url));
+const work = mkdtempSync(join(tmpdir(), "mango-smoke-"));
+const run = (cmd, args, cwd) =>
+  execFileSync(cmd, args, { cwd, stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
+
+try {
+  run("pnpm", ["pack", "--pack-destination", work], pkgDir);
+  const tgz = readdirSync(work).find((f) => f.endsWith(".tgz"));
+  if (!tgz) throw new Error("pnpm pack produced no tarball");
+
+  const proj = join(work, "proj");
+  run("mkdir", [proj], work);
+  writeFileSync(join(proj, "package.json"), JSON.stringify({ type: "module", private: true }));
+  run("npm", ["install", "--no-audit", "--no-fund", join(work, tgz), "reflect-metadata"], proj);
+
+  writeFileSync(
+    join(proj, "smoke.mjs"),
+    `import "reflect-metadata";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { Authentication, Scheduler } from "@theunionsquare/mangojs-core";
+
+// JWTStrategy must construct and round-trip a token
+const jwt = new Authentication.JWTStrategy({ secret: "s".repeat(32) });
+const creds = await jwt.generateToken({ id: "1", userType: "user" });
+assert.ok(creds.accessToken, "accessToken issued");
+const user = await jwt.verifyToken(creds.accessToken);
+assert.equal(user?.id, "1");
+
+// ScheduleRegistry builds a TaskRunner (used __dirname before the fix)
+new Scheduler.ScheduleRegistry();
+
+// Worker entry referenced by TaskRunner must ship in the package
+const worker = new URL(import.meta.resolve("@theunionsquare/mangojs-core")).pathname
+  .replace(/[^/]+$/, "core/scheduler/task.worker.js");
+assert.ok(existsSync(worker), "task.worker.js missing from package: " + worker);
+console.log("smoke-packed: OK");
+`,
+  );
+  const out = run("node", ["smoke.mjs"], proj);
+  console.log(out.trim().split("\n").at(-1));
+} finally {
+  rmSync(work, { recursive: true, force: true });
+}

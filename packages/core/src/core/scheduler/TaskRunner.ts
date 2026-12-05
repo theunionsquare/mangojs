@@ -1,5 +1,5 @@
 import { Worker } from 'worker_threads'
-import path from 'path'
+import { fileURLToPath } from 'url'
 import {
     IScheduledTask,
     ScheduledTaskConstructor,
@@ -31,7 +31,7 @@ export class TaskRunner {
 
     constructor() {
         // Path to the worker entry point
-        this.workerPath = path.join(__dirname, 'task.worker.js')
+        this.workerPath = fileURLToPath(new URL('./task.worker.js', import.meta.url))
     }
 
     /**
