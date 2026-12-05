@@ -122,7 +122,7 @@ your-app/
 
 ## Requirements
 
-Node.js 22 or newer. See the root README for the support policy.
+Node.js 22 or newer. Import `reflect-metadata` once, before any file that uses MangoJS decorators (`import "reflect-metadata";`). See the root README for the support policy.
 
 ## Documentation
 
