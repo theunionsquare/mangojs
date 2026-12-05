@@ -22,6 +22,8 @@ Nothing is removed yet. Planned removals and their replacements:
 
 Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
 
+Changed (#10, first slice): `bullmq` is now an optional peer dependency, loaded lazily. Apps that use `QueueClient`, `QueueManager` or `WorkerBuilder` must `npm install bullmq`; others no longer install it. Packed install: 186 packages / 98 MB (was 204 / 112 MB). Type declarations still reference `bullmq` types; use `skipLibCheck` if you do not install it.
+
 Open before removal: several handbook pages (database, queue, quick-start) still show `Databases.*`/`Mappers.*`; update them first.
 
 ## [0.4.4] - Unreleased

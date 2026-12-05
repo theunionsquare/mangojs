@@ -32,7 +32,7 @@ try {
 import "reflect-metadata";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { Authentication, Scheduler } from "@theunionsquare/mangojs-core";
+import { Authentication, Queue, Scheduler } from "@theunionsquare/mangojs-core";
 
 // Every key in package.json "exports" must resolve and import
 for (const key of EXPORT_KEYS) {
@@ -44,6 +44,13 @@ for (const key of EXPORT_KEYS) {
 import { createRequire } from "node:module";
 const cjs = createRequire(import.meta.url)("@theunionsquare/mangojs-core");
 assert.equal(typeof cjs.Authentication.JWTStrategy, "function");
+
+// bullmq is an optional peer: not installed here, so the root entry must load
+// and queue features must fail with an actionable message
+await assert.rejects(
+  () => new Queue.QueueClient({ host: "localhost", port: 6379 }).addJob("q", "n", {}),
+  /optional peer dependency 'bullmq'/,
+);
 
 // JWTStrategy must construct and round-trip a token
 const jwt = new Authentication.JWTStrategy({ secret: "s".repeat(32) });
