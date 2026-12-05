@@ -1,0 +1,169 @@
+{
+  "name": "@theunionsquare/mangojs-core",
+  "version": "0.4.4",
+  "module": "esm",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "entryPoints": [
+    ".",
+    "./types/enums"
+  ],
+  "optionalPeers": {
+    "bullmq": "^5.66.5",
+    "ioredis": "^5.4.0",
+    "mongoose": "^8.24.7",
+    "node-schedule": "^2.1.1",
+    "swagger-ui-express": "^5.0.1",
+    "typeorm": "^1.1.4"
+  },
+  "exports": {
+    "topLevel": {
+      "Controller": "function",
+      "Delete": "function",
+      "Get": "function",
+      "Middleware": "function",
+      "Post": "function",
+      "Put": "function",
+      "QueueWorker": "function",
+      "Schedule": "function",
+      "Use": "function"
+    },
+    "namespaces": {
+      "Applications": {
+        "ApplicationExpress": "class",
+        "ApplicationPreCheck": "class"
+      },
+      "Authentication": {
+        "ApiKeyStrategy": "class",
+        "AUTH_STRATEGY_TAG": "symbol",
+        "AuthContext": "class",
+        "AuthenticationError": "class",
+        "AuthStrategyRegistry": "class",
+        "BaseAuthStrategy": "class",
+        "JWTStrategy": "class",
+        "matchesPermissions": "function",
+        "patternToRegex": "function"
+      },
+      "Authorization": {
+        "authCache": "object",
+        "AuthConfig": "class",
+        "AuthErrorFactory": "class",
+        "AuthorizationError": "class",
+        "clearUserCache": "function",
+        "createAuthOrchestrator": "function",
+        "defaultUserContextExtractor": "function",
+        "generateCacheKey": "function"
+      },
+      "Builders": {
+        "ServerBuilder": "class",
+        "WorkerBuilder": "class"
+      },
+      "Cache": {
+        "Cache": "class"
+      },
+      "Container": {
+        "ContainerBuilder": "class",
+        "ContainerManager": "class",
+        "ContainerRegistry": "object"
+      },
+      "DatabaseManager": {
+        "CockRoachDBManagerFactory": "class",
+        "DummyDBManagerFactory": "class",
+        "EmbeddedMongoDBManagerFactory": "class",
+        "MongooseDBManagerFactory": "class",
+        "PostgresDBManagerFactory": "class"
+      },
+      "Decorators": {
+        "Audit": "function",
+        "AuditConfig": "class",
+        "auth": "object",
+        "Controller": "function",
+        "Delete": "function",
+        "Get": "function",
+        "Methods": "object",
+        "Middleware": "function",
+        "Post": "function",
+        "Put": "function",
+        "QUEUE_WORKER_METADATA_KEY": "symbol",
+        "QueueWorker": "function",
+        "RateLimit": "function",
+        "Schedule": "function",
+        "Use": "function"
+      },
+      "Errors": {
+        "APIError": "class",
+        "ConnectionError": "class",
+        "DatabaseErrors": "object",
+        "errorHandler": "function"
+      },
+      "Integrations": {
+        "email": "object"
+      },
+      "INVERSITY_TYPES": {
+        "ApplicationPreCheck": "symbol",
+        "AuthStrategyRegistry": "symbol",
+        "DatabaseManagerFactory": "symbol",
+        "EmailServiceFactory": "symbol",
+        "LoggerFactory": "symbol",
+        "PersistenceContext": "symbol",
+        "QueueClient": "symbol",
+        "QueueManager": "symbol",
+        "ScheduleRegistry": "symbol",
+        "SetUpDatabaseAction": "symbol"
+      },
+      "Loggers": {
+        "LoggerPino": "class"
+      },
+      "Methods": {
+        "DELETE": "string",
+        "GET": "string",
+        "POST": "string",
+        "PUT": "string"
+      },
+      "Middlewares": {
+        "rateLimit": "object",
+        "requestTime": "object",
+        "securityHeaders": "object",
+        "userInfo": "object"
+      },
+      "Persistence": {
+        "CockroachPersistenceContext": "class",
+        "DummyPersistenceContext": "class",
+        "MongoosePersistenceContext": "class",
+        "PostgresPersistenceContext": "class"
+      },
+      "Queue": {
+        "QUEUE_WORKER_METADATA_KEY": "symbol",
+        "QueueClient": "class",
+        "QueueManager": "class",
+        "QueueWorker": "function"
+      },
+      "Scheduler": {
+        "Schedule": "function",
+        "ScheduledTask": "class",
+        "ScheduleRegistry": "class"
+      },
+      "Types": {
+        "api": "object",
+        "apiResponses": "object",
+        "database": "object",
+        "entities": "object",
+        "enums": "object"
+      },
+      "Utils": {
+        "BaseMapper": "class",
+        "generateMagicLink": "function",
+        "generateRandomPassword": "function",
+        "generateRandomString": "function",
+        "generateUUID": "function",
+        "hashedPassword": "function",
+        "loadSecret": "function",
+        "LogRequest": "class",
+        "MetadataKeys": "object",
+        "processSetUpDataBaseService": "function",
+        "renderHtmlTemplate": "function"
+      }
+    }
+  }
+}
