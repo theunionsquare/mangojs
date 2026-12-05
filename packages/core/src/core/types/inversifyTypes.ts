@@ -12,9 +12,6 @@ const INVERSITY_TYPES = {
   QueueManager: Symbol.for("QueueManager"),
 
   // Authentication (Legacy - deprecated)
-  /** @deprecated Use AuthStrategyRegistry instead */
-  AuthorizationContext: Symbol.for("AuthorizationContext"),
-
   // Authentication (New Strategy-based system)
   /** Registry that collects all auth strategies via @multiInject */
   AuthStrategyRegistry: Symbol.for("AuthStrategyRegistry"),

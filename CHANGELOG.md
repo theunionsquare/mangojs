@@ -18,9 +18,10 @@ Removed (#17):
 | `Errors.DecoratorErrors`, `Errors.utils` | `AuthorizationError`; native `instanceof Error` |
 | `loggedMethod` decorator | the `Loggers` module |
 | `ControllerInterface`, `ExpressDecoratorFunction`, `randomString` | decorators; Express types; `generateRandomString` |
+| `INVERSITY_TYPES.AuthorizationContext` token | `INVERSITY_TYPES.AuthStrategyRegistry` |
 | re-export shims (`Context.generics`, `IPersistenceContext`, `IQueueClient`, `queue/decorators`, `scheduler/schedule.decorator`, `IEmailProvider`) | the module `types.js` / `decorators/*` |
 
-Kept (not removed, still `@deprecated` or in use): `INVERSITY_TYPES` (the primary DI token export; the deprecation was retracted), `Types.apiResponses` (used by the error handler), `Types.enums.AuthUserType`, the `AuthorizationContext` token, the Mongoose/Embedded/Dummy DB managers and `databases/setup` (still wired internally).
+Kept (not removed, still `@deprecated` or in use): `INVERSITY_TYPES` (the primary DI token export; the deprecation was retracted), `Types.apiResponses` (deprecation retracted: it is the real wire format of error responses and differs from `api.ErrorResponse`), `Types.enums.AuthUserType` (woven through the auth decorators), the Mongoose/Embedded/Dummy DB managers and `databases/setup` (still wired internally).
 
 Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
 
