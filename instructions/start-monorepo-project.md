@@ -386,4 +386,4 @@ pnpm add -w -D typescript
 
 ---
 
-Follow this prompt to create a production-ready pnpm monorepo structure for building scalable microservices with MangoJS.
+Follow this prompt to create a pnpm monorepo structure for building scalable microservices with MangoJS.

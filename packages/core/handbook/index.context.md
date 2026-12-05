@@ -48,7 +48,7 @@ Choose your learning path based on your goal:
 
 ### Path 2: Building a New Service
 
-**Goal**: Create a production-ready microservice
+**Goal**: Create a microservice
 
 **Step-by-step workflow:**
 
