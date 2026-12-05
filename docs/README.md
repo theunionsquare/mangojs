@@ -1,0 +1,1 @@
+GitHub Pages is configured to serve this folder. It only redirects to the real documentation site (`packages/docs`, deployed to mangojs.tech by `deploy.yml`). `.nojekyll` skips the Jekyll build that failed when this folder did not exist (#56). If Pages is disabled in repository settings, this folder can be deleted.
