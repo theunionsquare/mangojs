@@ -165,32 +165,7 @@ export class JWTStrategy extends BaseAuthStrategy {
     if (!token) return null;
 
     try {
-      const verifyOptions: import("jsonwebtoken").VerifyOptions = {
-        algorithms: [
-          this.options.algorithm as import("jsonwebtoken").Algorithm,
-        ],
-        clockTolerance: this.options.clockTolerance,
-        ignoreExpiration: this.options.ignoreExpiration,
-      };
-
-      if (this.options.issuer) {
-        verifyOptions.issuer = this.options.issuer;
-      }
-
-      if (
-        this.options.audience &&
-        (Array.isArray(this.options.audience)
-          ? this.options.audience.length > 0
-          : true)
-      ) {
-        const audience = this.options.audience;
-        if (Array.isArray(audience) && audience.length > 0) {
-          verifyOptions.audience = audience as [string, ...string[]];
-        } else if (typeof audience === "string") {
-          verifyOptions.audience = audience;
-        }
-      }
-
+      const verifyOptions = this.buildVerifyOptions();
       const secret = this.getVerificationKey();
       const decoded = jwt.verify(
         token,
@@ -315,17 +290,47 @@ export class JWTStrategy extends BaseAuthStrategy {
     return result;
   }
 
+  /** Verification options shared by authenticate() and verifyToken() */
+  private buildVerifyOptions(): import("jsonwebtoken").VerifyOptions {
+    const verifyOptions: import("jsonwebtoken").VerifyOptions = {
+      algorithms: [
+        this.options.algorithm as import("jsonwebtoken").Algorithm,
+      ],
+      clockTolerance: this.options.clockTolerance,
+      ignoreExpiration: this.options.ignoreExpiration,
+    };
+
+    if (this.options.issuer) {
+      verifyOptions.issuer = this.options.issuer;
+    }
+
+    if (
+      this.options.audience &&
+      (Array.isArray(this.options.audience)
+        ? this.options.audience.length > 0
+        : true)
+    ) {
+      const audience = this.options.audience;
+      if (Array.isArray(audience) && audience.length > 0) {
+        verifyOptions.audience = audience as [string, ...string[]];
+      } else if (typeof audience === "string") {
+        verifyOptions.audience = audience;
+      }
+    }
+    return verifyOptions;
+  }
+
   /**
    * Verify a token without request context
    */
   async verifyToken(token: string): Promise<IAuthUser | null> {
     try {
       const secret = this.getVerificationKey();
-      const decoded = jwt.verify(token, secret, {
-        algorithms: [
-          this.options.algorithm as import("jsonwebtoken").Algorithm,
-        ],
-      }) as import("jsonwebtoken").JwtPayload;
+      const decoded = jwt.verify(
+        token,
+        secret,
+        this.buildVerifyOptions(),
+      ) as import("jsonwebtoken").JwtPayload;
 
       return this.mapPayloadToUser(decoded);
     } catch {
