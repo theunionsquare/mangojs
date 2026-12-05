@@ -66,6 +66,27 @@ Handle HTTP DELETE requests.
 @Delete("/:id")     // DELETE /api/v1/users/:id
 ```
 
+### @Patch(path)
+
+Handle HTTP PATCH requests (partial updates). Works with `@Use`, auth decorators and rate limiting like every other verb.
+
+<!-- skip-check -->
+```typescript
+@Patch("/:id")      // PATCH /api/v1/users/:id
+```
+
+### @Head(path) and @Options(path)
+
+Express answers `HEAD` from a matching `@Get` route automatically (same headers, no body), so you normally do **not** need `@Head`. Use it only for a custom HEAD handler, and declare it **before** the `@Get` of the same path so it matches first.
+
+`@Options` registers a custom `OPTIONS` handler (probes, preflight). MangoJS ships no CORS module; `ServerBuilder` does not configure CORS, so add your own handler or `expressUse` middleware.
+
+<!-- skip-check -->
+```typescript
+@Head("/:id")       // HEAD /api/v1/users/:id (custom; declare before the @Get)
+@Options("/")       // OPTIONS /api/v1/users/
+```
+
 ---
 
 ## Middleware
