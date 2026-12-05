@@ -4,7 +4,6 @@
 **Keywords**: getting started, new service, setup, initialize, scaffold, bootstrap, create service
 **Description**: Use when you need to set up a new MangoJS service from scratch or learn the framework basics
 - Read: [@theunionsquare/mangojs-core/handbook/quick-start-tutorial.context.md](@theunionsquare/mangojs-core/handbook/quick-start-tutorial.context.md) - Complete beginner tutorial
-- Read: [@theunionsquare/mangojs-core/handbook/guides/service-setup.context.md](@theunionsquare/mangojs-core/handbook/guides/service-setup.context.md) - Production service setup
 
 ## Controllers & Endpoints
 **Keywords**: controllers, endpoints, api, routes, http, rest, request, response
@@ -29,12 +28,12 @@
 ## Dependency Injection
 **Keywords**: dependency injection, di, inversify, container, inject, injectable
 **Description**: Use when you need to configure dependency injection, understand the IoC container, or inject services
-- Read: [@theunionsquare/mangojs-core/handbook/architecture/injection.context.md](@theunionsquare/mangojs-core/handbook/architecture/injection.context.md) - DI setup and patterns
+- Read: [@theunionsquare/mangojs-core/handbook/injection/index.context.md](@theunionsquare/mangojs-core/handbook/injection/index.context.md) - DI setup and patterns
 
 ## Decorators
 **Keywords**: decorators, @Controller, @Get, @Post, @Auth, @Middleware, annotations
 **Description**: Use when you need to apply routing decorators, add authentication, or configure middleware
-- Read: [@theunionsquare/mangojs-core/handbook/architecture/decorators.context.md](@theunionsquare/mangojs-core/handbook/architecture/decorators.context.md) - All decorators explained
+- Read: [@theunionsquare/mangojs-core/handbook/decorators/index.context.md](@theunionsquare/mangojs-core/handbook/decorators/index.context.md) - All decorators explained
 
 ## Types & TypeScript
 **Keywords**: types, typescript, interfaces, type safety, api types, entity types

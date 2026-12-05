@@ -1,0 +1,80 @@
+# MangoJS
+
+> MangoJS is a Node.js backend framework (TypeScript, ESM, Express, Inversify DI, onion architecture) with an AI-readable handbook. Each link below is a handbook page; read the one matching your task.
+
+## Quick Start & Setup
+
+- [handbook/quick-start-tutorial.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/quick-start-tutorial.context.md): Complete beginner tutorial
+
+## Controllers & Endpoints
+
+- [controller/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/controller/index.context.md): Complete controller guide with examples
+
+## Services & Business Logic
+
+- [service/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/service/index.context.md): Service layer patterns
+
+## Database & Models
+
+- [database/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/database/index.context.md): Database layer with TypeORM
+
+## Architecture & Design
+
+- [architecture/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/architecture/index.context.md): Framework architecture
+
+## Dependency Injection
+
+- [injection/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/injection/index.context.md): DI setup and patterns
+
+## Decorators
+
+- [decorators/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/decorators/index.context.md): All decorators explained
+
+## Types & TypeScript
+
+- [project-structure/types.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/project-structure/types.context.md): Type organization patterns
+
+## Error Handling
+
+- [common/error-handling.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/common/error-handling.context.md): Error patterns
+
+## Scheduler & Background Tasks
+
+- [scheduler/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/scheduler/index.context.md): Complete scheduler guide
+
+## Queue System & Workers
+
+- [queue/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/queue/index.context.md): Complete queue system guide
+
+## Best Practices
+
+- [common/best-practices.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/common/best-practices.context.md): Coding standards
+
+## Code Templates & Boilerplate
+
+- [common/code-templates.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/common/code-templates.context.md): Ready-to-use code
+
+## Troubleshooting & Debugging
+
+- [guides/troubleshooting.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/guides/troubleshooting.context.md): Common issues and solutions
+
+## Artifacts & Generated Files
+
+- [common/artifacts.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/common/artifacts.context.md): Understanding artifacts
+
+## Resources & External Docs
+
+- [handbook/resources.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/resources.context.md): External documentation links
+
+## Overview & Index
+
+- [handbook/index.context.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/packages/core/handbook/index.context.md): Main documentation index
+
+## Create a new service
+
+- [instructions/create-service.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/instructions/create-service.md): Create Service rules
+
+## Review artifact
+
+- [instructions/create-service.md](https://raw.githubusercontent.com/theunionsquare/mangojs/main/instructions/create-service.md): Create Service rules
+
