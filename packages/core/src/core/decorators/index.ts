@@ -8,7 +8,7 @@ export * as auth from "./auth/index.js";
 
 // HTTP ENDPOINTS
 export { Controller } from "./http/controller.decorator.js";
-export { Methods, Get, Post, Put, Delete, Use } from "./http/handlers.decorator.js";
+export { Methods, Get, Post, Put, Delete, Patch, Head, Options, Use } from "./http/handlers.decorator.js";
 export type { IRouter } from "./http/handlers.decorator.js";
 export { Middleware } from "./http/middleware.decorator.js";
 export { RateLimit } from "./http/rate-limit.decorator.js";

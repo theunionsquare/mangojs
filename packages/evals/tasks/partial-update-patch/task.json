@@ -1,0 +1,5 @@
+{
+  "id": "partial-update-patch",
+  "prompt": "Add PATCH /api/v1/items/:id with a JSON body that may contain { \"name\": string }. Items are an in-memory list with ids 1..3. Existing id responds 200 with { ok: true, data: { id, name } } where only the provided fields change. Unknown id responds 404 using APIError/errorHandler with errorCode \"ITEM-NOT-FOUND\". Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": { "method": "PATCH", "path": "/api/v1/items/2", "body": { "name": "renamed" }, "status": 200, "json": { "ok": true } }
+}

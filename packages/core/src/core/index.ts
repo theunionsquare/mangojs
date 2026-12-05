@@ -82,7 +82,7 @@ export * as Builders from "./builders/index.js";
 
 // HTTP Decorators
 export { Controller } from "./decorators/http/controller.decorator.js";
-export { Get, Post, Put, Delete, Use, Methods } from "./decorators/http/handlers.decorator.js";
+export { Get, Post, Put, Delete, Patch, Head, Options, Use, Methods } from "./decorators/http/handlers.decorator.js";
 export type { IRouter } from "./decorators/http/handlers.decorator.js";
 export { Middleware } from "./decorators/http/middleware.decorator.js";
 

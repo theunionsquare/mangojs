@@ -8,6 +8,9 @@ export enum Methods {
     POST = 'post',
     PUT = 'put',
     DELETE = 'delete',
+    PATCH = 'patch',
+    HEAD = 'head',
+    OPTIONS = 'options',
 }
 
 /**
@@ -56,6 +59,13 @@ export const Post = methodDecoratorFactory(Methods.POST)
 export const Put = methodDecoratorFactory(Methods.PUT)
 // DELETE
 export const Delete = methodDecoratorFactory(Methods.DELETE)
+// PATCH (partial updates)
+export const Patch = methodDecoratorFactory(Methods.PATCH)
+// HEAD (Express answers HEAD from a matching GET route automatically; use this only for a custom HEAD handler,
+// and declare it before the GET handler of the same path so it matches first)
+export const Head = methodDecoratorFactory(Methods.HEAD)
+// OPTIONS (custom preflight/probe handling; MangoJS ships no CORS module)
+export const Options = methodDecoratorFactory(Methods.OPTIONS)
 
 /**
  * Http decorator factory
