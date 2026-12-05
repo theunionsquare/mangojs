@@ -29,7 +29,7 @@ import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
  * ```
  */
 type AccessRequirements = {
-  [key in Types.enums.AuthUserType]?: string[];
+  [userType: string]: string[] | undefined;
 };
 
 /**
@@ -235,7 +235,7 @@ export function RequiresAccess(
             };
           }
 
-          const userType = userContext.userType as Types.enums.AuthUserType;
+          const userType = userContext.userType as string;
           const userGroups = userContext.groups;
 
           const allowedPatterns = accessMap[userType];
@@ -327,7 +327,7 @@ export function RequiresAccess(
           return;
         }
 
-        const userType = userContext.userType as Types.enums.AuthUserType;
+        const userType = userContext.userType as string;
         const userGroups = userContext.groups;
 
         // Check if user type is in access map

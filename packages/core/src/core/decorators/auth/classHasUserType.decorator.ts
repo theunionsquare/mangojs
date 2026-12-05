@@ -42,7 +42,7 @@ import { HasUserType } from "./hasUserType.decorator.js";
  * - Only checks user type, not groups. For group validation, use method-level @RequiresAccess
  */
 export function ClassHasUserType(
-  userTypes: Types.enums.AuthUserType[]
+  userTypes: string[]
 ): ClassDecorator {
   return function <TFunction extends Function>(target: TFunction): TFunction {
     // Get all method names from the prototype
