@@ -11,7 +11,7 @@ import type mongoose from "mongoose";
  * within a Mongoose connection context.
  */
 @injectable()
-class MongoosePersistenceContext implements IPersistenceContext<mongoose.Connection> {
+class MongoosePersistenceContext implements IPersistenceContext<any> {
     private _databaseManagerFactory!: IDatabaseManagerFactory
 
     public constructor(
@@ -27,7 +27,7 @@ class MongoosePersistenceContext implements IPersistenceContext<mongoose.Connect
      * @param context - Function receiving the mongoose Connection
      * @returns Result of the transaction
      */
-    async inTransaction<R>(context: Context<mongoose.Connection, R>): Promise<R> {
+    async inTransaction<R>(context: Context<any, R>): Promise<R> {
         console.log('Start Mongoose transaction')
         const mongooseConn =
             (await this._databaseManagerFactory.getConnection()) as mongoose.Connection

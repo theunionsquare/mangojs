@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Published `.d.ts` files no longer import the optional peers' types (#57): `Queue.Job`/`JobProgress` and the scheduler job handle are local structural types, and `inTransaction` contexts/`getConnection()` of the Postgres, Cockroach and Mongoose classes are typed `any` (annotate your callback, e.g. `(em: EntityManager) => ...`, to keep full typing). A strict TypeScript consumer without the peers compiles without `skipLibCheck`. `@types/jsonwebtoken` moved to `devDependencies`.
 - The package now compiles with `"strict": true` (no `noImplicitAny` / `strictPropertyInitialization` overrides) (#51). `IQueueWorkerHandler.onProgress` takes BullMQ's `JobProgress` (a superset of the previous `number | object`).
 
 ## [0.5.0] - 2026-12-05
@@ -35,7 +36,7 @@ Deprecations retracted: `INVERSITY_TYPES` (primary DI token export), `Types.apiR
 
 Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
 
-Changed (#10, slices 1-2): `bullmq`, `node-schedule`, `swagger-ui-express`, `typeorm`, `mongoose` and `ioredis` are now optional peer dependencies, loaded lazily with an actionable error. Install the ones you use (queues, `@Schedule`, Swagger UI, Postgres/Cockroach, MongoDB, Redis rate limiting). Apps that use `QueueClient`, `QueueManager` or `WorkerBuilder` must `npm install bullmq`; others no longer install it. Packed install of a minimal app: 110 packages / 22 MB (was ~250 / 126 MB). Type declarations still reference `bullmq` types; use `skipLibCheck` if you do not install it.
+Changed (#10, slices 1-2): `bullmq`, `node-schedule`, `swagger-ui-express`, `typeorm`, `mongoose` and `ioredis` are now optional peer dependencies, loaded lazily with an actionable error. Install the ones you use (queues, `@Schedule`, Swagger UI, Postgres/Cockroach, MongoDB, Redis rate limiting). Apps that use `QueueClient`, `QueueManager` or `WorkerBuilder` must `npm install bullmq`; others no longer install it. Packed install of a minimal app: 110 packages / 22 MB (was ~250 / 126 MB). (Update: since #57 the declarations no longer import any peer types, so `skipLibCheck` is not needed.)
 
 Open before removal: several handbook pages (database, queue, quick-start) still show `Databases.*`/`Mappers.*`; update them first.
 
