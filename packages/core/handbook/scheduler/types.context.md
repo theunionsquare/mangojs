@@ -328,5 +328,5 @@ controlTask(req: Request, res: Response): Response {
 
 - [Architecture](./architecture.context.md) - System architecture overview
 - [Decorators](./decorators.context.md) - Using types with decorators
-- [Schedule Registry](./schedule-registry.context.md) - Registry API reference
+- [Schedule Registry](./server-builder-schedule.context.md) - Registry API reference
 - [Examples](./examples.context.md) - Types in action

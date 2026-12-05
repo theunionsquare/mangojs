@@ -53,5 +53,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Build docs (broken links fail the build)
-        run: pnpm --filter @mangojs/docs build
+      - name: Build docs
+        run: pnpm --filter @mangojs/docs build 2>&1 | tee docs-build.log
+      - name: No broken links in current docs (markdown links fail the build itself)
+        run: node scripts/check-docs-links.mjs docs-build.log

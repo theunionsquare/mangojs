@@ -33,7 +33,8 @@ const config: Config = {
   organizationName: "mangojs", // Usually your GitHub org/user name.
   projectName: "mangojs", // Usually your repo name.
 
-  onBrokenLinks: "throw",
+  // "warn": frozen versioned snapshots contain old broken links; CI fails on current-docs ones (scripts/check-links.mjs)
+  onBrokenLinks: "warn",
   // typedoc emits duplicate-suffixed anchors (#jobdata-1) that Docusaurus cannot resolve; page links are still enforced
   onBrokenAnchors: "ignore",
   markdown: {

@@ -24,6 +24,6 @@ The Scheduler System enables cron-based task scheduling using node-schedule. It 
 | [Architecture](./architecture.context.md)             | System architecture, execution modes, node-schedule usage  |
 | [Decorators](./decorators.context.md)                 | `@Schedule` decorator and configuration options            |
 | [Scheduled Task](./scheduled-task.context.md)         | `ScheduledTask` base class and lifecycle hooks             |
-| [Schedule Registry](./schedule-registry.context.md)   | `ScheduleRegistry` setup and API                           |
+| [Schedule Registry](./server-builder-schedule.context.md)   | `ScheduleRegistry` setup and API                           |
 | [Types Reference](./types.context.md)                 | All type definitions and interfaces                        |
 | [Examples](./examples.context.md)                     | Common patterns, complete examples, project structure      |

@@ -28,7 +28,7 @@ class UserController {
 }
 ```
 
-**Full Documentation**: [Controller](../controller/)
+**Full Documentation**: [Controller](../controller/index.context.md)
 
 ---
 
@@ -57,7 +57,7 @@ class UserService implements IUserService {
 }
 ```
 
-**Full Documentation**: [Service](../service/)
+**Full Documentation**: [Service](../service/index.context.md)
 
 ---
 
