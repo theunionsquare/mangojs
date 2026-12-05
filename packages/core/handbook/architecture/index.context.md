@@ -22,6 +22,6 @@ MangoJS is a **lightweight TypeScript framework** for building microservices usi
 | ------------------------------------------------- | ---------------------------------------------- |
 | [Onion Architecture](./onion-architecture.context.md) | Layer structure and dependency flow        |
 | [Layers](./layers.context.md)                     | Controller, Service, Database responsibilities |
-| [Decorators](./decorators.context.md)             | Complete decorator reference                   |
+| [Decorators](../decorators/index.context.md)             | Complete decorator reference                   |
 | [Dependency Injection](./injection.context.md)    | Container configuration patterns               |
 | [Types](./type.context.md)                        | Type organization structure                    |

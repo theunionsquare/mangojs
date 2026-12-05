@@ -89,4 +89,4 @@ export { WorkingHoursService } from "./working-hours.service";
 ## Related
 
 - [Transactions](./transactions.context.md) - Transaction management
-- [Dependency Injection](../architecture/injection.context.md) - DI patterns
+- [Dependency Injection](../injection/index.context.md) - DI patterns

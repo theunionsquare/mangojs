@@ -85,9 +85,9 @@ class User {
 }
 ```
 
-**Full Documentation**: [Database](../database/overview.context.md)
+**Full Documentation**: [Database](../database/index.context.md)
 
 ## Related
 
 - [Onion Architecture](./onion-architecture.context.md) - Architecture overview
-- [Decorators](./decorators.context.md) - Decorator reference
+- [Decorators](../decorators/index.context.md) - Decorator reference
