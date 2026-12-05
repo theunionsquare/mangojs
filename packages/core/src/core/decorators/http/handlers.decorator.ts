@@ -65,10 +65,11 @@ export const Delete = methodDecoratorFactory(Methods.DELETE)
 const UseDecoratorFactory = (metadataKeys: MetadataKeys) => {
     return (handler: Function): MethodDecorator => {
         return (target, propertyKey) => {
-            const controllerClass = target.constructor
+            // Metadata lives on (target, propertyKey): check there, or stacked @Use decorators overwrite each other
             const routers: Function[] = Reflect.hasMetadata(
                 metadataKeys,
-                controllerClass
+                target,
+                propertyKey
             )
                 ? Reflect.getMetadata(metadataKeys, target, propertyKey)
                 : []

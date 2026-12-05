@@ -138,6 +138,9 @@ export class ApplicationExpress {
       }
     });
 
-    this._apiTable.printTable();
+    // Skippable: the table's ANSI/box output interleaves with node:test's stdout protocol
+    if (!process.env.MANGOJS_SILENT_ROUTES && !process.env.NODE_TEST_CONTEXT) {
+      this._apiTable.printTable();
+    }
   }
 }
