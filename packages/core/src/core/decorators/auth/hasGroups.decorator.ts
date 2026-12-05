@@ -64,7 +64,7 @@ import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
  *   async testEndpoint(req: Request, res: Response) {}
  *
  *   // AND logic (default): Must be PARTNER AND have partner_admin group
- *   @HasUserType([AuthUserType.PARTNER])
+ *   @HasUserType(["PARTNER"])
  *   @HasGroups(["partner_admin"])
  *   async restrictedEndpoint(req: Request, res: Response) {
  *     // User must be PARTNER AND have partner_admin group
@@ -80,7 +80,7 @@ import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
  *
  *   // OR logic: ADMIN user OR user with special_access group
  *   @OrAuth()
- *   @HasUserType([AuthUserType.ADMIN])
+ *   @HasUserType(["ADMIN"])
  *   @HasGroups(["special_access"])
  *   async specialEndpoint(req: Request, res: Response) {
  *     // ADMIN (any group) OR any user with special_access group

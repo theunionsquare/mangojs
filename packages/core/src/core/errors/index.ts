@@ -12,8 +12,6 @@ export { ConnectionError } from './databaseErrors.js'
 // Error handler
 export { errorHandler } from './errorHandler.js'
 
-// Deprecated
-/** @deprecated Use AuthorizationError from decorators/auth instead */
 
 // Legacy namespace export
 export * as DatabaseErrors from './databaseErrors.js'

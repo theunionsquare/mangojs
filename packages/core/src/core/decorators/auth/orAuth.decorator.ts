@@ -20,7 +20,7 @@ import { createAuthOrchestrator } from "../../authz/authOrchestrator.js";
  * ```typescript
  * class PartnerUserController {
  *   // AND logic (default): Must be PARTNER AND have partner_admin group
- *   @HasUserType([AuthUserType.PARTNER])
+ *   @HasUserType(["PARTNER"])
  *   @HasGroups(["partner_admin"])
  *   async strictEndpoint(req: Request, res: Response) {
  *     // Both conditions must be true
@@ -28,8 +28,8 @@ import { createAuthOrchestrator } from "../../authz/authOrchestrator.js";
  *
  *   // OR logic: Must be ADMIN OR (PARTNER with partner_admin group)
  *   @OrAuth()  // MUST be at the top!
- *   @HasUserType([AuthUserType.ADMIN])
- *   @RequiresAccess({ [AuthUserType.PARTNER]: ["partner_admin"] })
+ *   @HasUserType(["ADMIN"])
+ *   @RequiresAccess({ ["PARTNER"]: ["partner_admin"] })
  *   async flexibleEndpoint(req: Request, res: Response) {
  *     // At least one condition must be true
  *   }

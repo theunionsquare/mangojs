@@ -14,7 +14,7 @@ import { HasUserType } from "./hasUserType.decorator.js";
  * @example
  * ```typescript
  * @Controller("/api/iam/v1/partners/users")
- * @ClassHasUserType([AuthUserType.ADMIN, AuthUserType.PARTNER])
+ * @ClassHasUserType(["ADMIN", "PARTNER"])
  * export class PartnerUserController {
  *   @Get("/")
  *   async getPartnerUsers(req: Request, res: Response) {
@@ -28,7 +28,7 @@ import { HasUserType } from "./hasUserType.decorator.js";
  *
  *   @Get("/admin-only")
  *   @RequiresAccess({
- *     [AuthUserType.ADMIN]: ["admin_*"]
+ *     ["ADMIN"]: ["admin_*"]
  *   })
  *   async adminOnlyEndpoint(req: Request, res: Response) {
  *     // Override: Only ADMIN with specific groups

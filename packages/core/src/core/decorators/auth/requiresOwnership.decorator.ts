@@ -108,7 +108,7 @@ export interface OwnershipOptions extends DecoratorOptions {
  *
  *   // Admin bypass with OR logic
  *   @OrAuth()
- *   @HasUserType([AuthUserType.ADMIN])
+ *   @HasUserType(["ADMIN"])
  *   @RequiresOwnership("partner")
  *   async updatePartner(@Param("partnerId") partnerId: string) {
  *     // Admin OR owner can update
