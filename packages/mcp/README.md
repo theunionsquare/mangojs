@@ -12,5 +12,6 @@
 | `get_handbook_topic` | A handbook topic's markdown |
 | `get_api_surface` | Public exports (from `mangojs.manifest.json`); pass `namespace` for its members |
 | `scaffold` | Controller, service or entity code following Controllers -> Services -> Entities |
+| `validate_project` | Layering violations in a project directory |
 
-Not implemented yet: `validate_project` (use `@theunionsquare/eslint-plugin-mangojs` for the layering check).
+`validate_project` (path) reports Controllers -> Services -> Entities import violations using the same rules as `@theunionsquare/eslint-plugin-mangojs`.
