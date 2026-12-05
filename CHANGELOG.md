@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Every optional peer is now smoke-tested (#54): the packed-tarball test asserts an actionable "install X" error for each absent peer (bullmq, swagger-ui-express, ioredis, mongoose, typeorm) and then installs all six at their declared ranges and checks they load (CJS `require` for bullmq/ioredis/mongoose/node-schedule/swagger-ui-express, `import()` for ESM-only typeorm 1.x), serve `/docs/`, and schedule. Fixed: a missing `mongoose`/`typeorm` was reported as "Can't connect" (and the Postgres/Cockroach path crashed on the logger lookup); it now throws the install hint.
 - Published `.d.ts` files no longer import the optional peers' types (#57): `Queue.Job`/`JobProgress` and the scheduler job handle are local structural types, and `inTransaction` contexts/`getConnection()` of the Postgres, Cockroach and Mongoose classes are typed `any` (annotate your callback, e.g. `(em: EntityManager) => ...`, to keep full typing). A strict TypeScript consumer without the peers compiles without `skipLibCheck`. `@types/jsonwebtoken` moved to `devDependencies`.
 - The package now compiles with `"strict": true` (no `noImplicitAny` / `strictPropertyInitialization` overrides) (#51). `IQueueWorkerHandler.onProgress` takes BullMQ's `JobProgress` (a superset of the previous `number | object`).
 

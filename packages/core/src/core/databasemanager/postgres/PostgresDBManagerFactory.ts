@@ -100,6 +100,8 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
    * Initialize the DataSource (called only once)
    */
   private async initializeDataSource(): Promise<DataSource> {
+    // Outside the try: a missing peer must surface as such, not as a connection failure
+    const typeorm = await loadTypeorm();
     try {
       let dataSource: DataSource;
 
@@ -108,7 +110,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
         dbUrl.searchParams.delete("options");
         this.logger.debug(`POSTGRES-URL: ${dbUrl.toString()}`);
 
-        dataSource = new (await loadTypeorm()).DataSource({
+        dataSource = new typeorm.DataSource({
           type: "postgres",
           url: this.connection.url,
           ssl: true,
@@ -117,7 +119,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
           logging: this.logging,
         });
       } else {
-        dataSource = new (await loadTypeorm()).DataSource({
+        dataSource = new typeorm.DataSource({
           ...this.connection,
           ...{
             type: "postgres",

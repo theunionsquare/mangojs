@@ -36,12 +36,14 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
   dbConnection(): void {}
 
   async getConnection(): Promise<any> {
+    // Outside the try: a missing peer must surface as such, not as a connection failure
+    const m = requireOptional<typeof mongoose>("mongoose", "MongoDB support");
     try {
       this.logger.debug(
         { mongoURI: this.mongoURI, mongoDB: this.databaseName },
         "MONGOOSE-START-CONNECTION"
       );
-      const connection = await requireOptional<typeof mongoose>("mongoose", "MongoDB support").connect(
+      const connection = await m.connect(
         `${this.mongoURI}/${this.databaseName}`,
         this.connectOptions
       );
