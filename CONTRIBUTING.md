@@ -23,6 +23,8 @@ Supported Node.js: 22 and 24 (see the README). Commit messages use
 4. Verify `npm i @theunionsquare/mangojs-core@next` in a scratch project.
 5. Run the **Promote** workflow with the version. It refuses unless CI is green for the tag's commit, then moves `latest`.
 
+`pnpm release <version>` bumps the version, snapshots the docs, commits and tags; it does **not** publish to npm (CI does, on the tag). Add `--mirror` to also publish the GitHub Packages mirror from your machine.
+
 Requires the `NPM_TOKEN` repository secret. GitHub Packages is a secondary mirror published only by
 `scripts/release.js`. A bad release is fixed forward with a new patch version and
 `npm deprecate` on the broken one.
