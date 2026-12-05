@@ -1,4 +1,4 @@
-import { Job } from "bullmq";
+import type { Job } from "bullmq";
 
 /**
  * Redis connection configuration
@@ -13,7 +13,7 @@ export interface RedisConfig {
 /**
  * This class represents a Job in the queue. Normally job are implicitly created when you add a job to the queue with methods such as Queue.addJob( ... )
  */
-export { Job };
+export type { Job };
 
 /**
  * Options for adding a job to a queue

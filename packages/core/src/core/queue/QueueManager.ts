@@ -1,4 +1,5 @@
-import { Worker, Job, Queue } from 'bullmq'
+import type { Worker, Job, Queue } from 'bullmq'
+import { loadBullMQ } from './bullmq.js'
 import { injectable } from 'inversify'
 import type {
     RedisConfig,
@@ -53,7 +54,7 @@ export class QueueManager {
      */
     private getQueue(queueName: string): Queue {
         if (!this.queues.has(queueName)) {
-            const queue = new Queue(queueName, {
+            const queue = new (loadBullMQ().Queue)(queueName, {
                 connection: {
                     host: this.redisConfig.host,
                     port: this.redisConfig.port,
@@ -124,7 +125,7 @@ export class QueueManager {
             workerOptions.maxStalledCount = options.maxStalledCount
         }
 
-        const worker = new Worker(
+        const worker = new (loadBullMQ().Worker)(
             queueName,
             async (job: Job) => {
                 return await handler.process(job)

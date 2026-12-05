@@ -57,6 +57,14 @@ A mirror is also published to [GitHub Packages](https://github.com/theunionsquar
 
 Policy: MangoJS supports the Node.js LTS lines that have not reached end of life. The minimum version is raised only in a minor release, after the old line goes EOL. Odd-numbered (non-LTS) releases may work but are not tested.
 
+## Optional Integrations
+
+| Feature | Install |
+|---------|---------|
+| Queues and workers (`Queue`, `WorkerBuilder`, `@QueueWorker`) | `npm install bullmq` |
+
+TypeORM, Mongoose, node-schedule and swagger-ui are still hard dependencies; they will become optional in later 0.x releases.
+
 ## Module Format
 
 `@theunionsquare/mangojs-core` is **ESM-only** (no CommonJS build). Decision: a dual build would load two copies of the decorator and DI metadata, which breaks Inversify container identity. CommonJS projects on Node 22+ can load it with `require()` of ESM or `await import()`; `reflect-metadata` must be imported before your decorated files. Only the entry points in `exports` (`.` and `./types/enums`) are public API; `publint` and `attw` run in CI.

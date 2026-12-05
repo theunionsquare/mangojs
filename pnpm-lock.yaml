@@ -20,9 +20,6 @@ importers:
       axios:
         specifier: ^1.13.2
         version: 1.13.2
-      bullmq:
-        specifier: ^5.66.5
-        version: 5.66.5
       console-table-printer:
         specifier: ^2.12.1
         version: 2.15.0
@@ -84,6 +81,9 @@ importers:
       '@types/swagger-ui-express':
         specifier: ^4.1.6
         version: 4.1.8
+      bullmq:
+        specifier: ^5.66.5
+        version: 5.66.5
       knip:
         specifier: ^6.51.1
         version: 6.51.1
