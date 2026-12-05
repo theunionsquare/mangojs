@@ -3,7 +3,11 @@
 All notable changes to `@theunionsquare/mangojs-core`. Format based on
 [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer (0.x: API may change).
 
-## [0.5.0] - Planned (breaking): removal of deprecated exports (#17)
+## [0.5.0] - 2026-12-05
+
+Breaking release. 0.4.4 was never published; its fixes ship here (see "Fixes and tooling" below).
+
+### Breaking: removal of deprecated exports (#17)
 
 Removed (#17):
 
@@ -31,17 +35,17 @@ Changed (#10, slices 1-2): `bullmq`, `node-schedule`, `swagger-ui-express`, `typ
 
 Open before removal: several handbook pages (database, queue, quick-start) still show `Databases.*`/`Mappers.*`; update them first.
 
-## [0.4.4] - Unreleased
+### Fixes and tooling (formerly planned as 0.4.4)
 
-### Fixed
+#### Fixed
 - `JWTStrategy` threw under ESM because it used `require()` (#6).
 - `ScheduleRegistry`/`TaskRunner` threw `__dirname is not defined`; `task.worker.js` is now shipped (#6).
 - Removed leftover debug logging of the JWT payload.
 
-### Changed
+#### Changed
 - `engines.node` is now `>=22` (#13).
 - `typeorm` bumped to 1.x; removed unused dependencies (`passport`, `swagger-jsdoc`, `cookie-parser`, `cookie-session`, `dotenv`, `openapi-types`) (#7, #8).
 - `exports` lists `types` first.
 
-### Added
+#### Added
 - CI (Node 22/24), packed-tarball smoke test, `knip`, `publint`, `attw`.
