@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- New workspace package `create-mangojs` (#58, child 2): `npm create mangojs <dir>` scaffolds a layered service plus `CLAUDE.md`, `AGENTS.md` and `.cursor/rules` pointing at the packaged handbook. Verified: the generated project compiles strict against the packed core tarball and serves a request. Not published yet; `mangojs g ...` per-file generators are available as the MCP `scaffold` tool only.
 - New workspace package `@theunionsquare/mangojs-mcp` (#58, child 3): MCP server with `list_handbook_topics`, `get_handbook_topic`, `get_api_surface` (reads `mangojs.manifest.json`) and `scaffold`. Not published yet; `validate_project` not implemented.
 - Optional integration tests against real Redis (`REDIS_URL`), MongoDB (`MONGO_URL`) and PostgreSQL (`PG_URL`), skipped when unset, plus an optional non-blocking `integration` CI job with service containers (#65). Fixed `test`/`test:coverage` globs to be quoted so Node expands them (the shell expansion silently narrowed the run as soon as `test/<dir>/*.test.ts` existed).
 - New workspace package `@theunionsquare/eslint-plugin-mangojs` (#58, child 4): rule `mangojs/layering` enforces Controllers -> Services -> Entities on relative imports. Not published yet.
