@@ -28,5 +28,9 @@ jobs:
         run: pnpm --filter @theunionsquare/mangojs-core knip
       - name: Build and test
         run: pnpm --filter @theunionsquare/mangojs-core test
-      - name: Packed tarball smoke test
+      - name: Coverage report
+        run: pnpm --filter @theunionsquare/mangojs-core test:coverage
+      - name: Package lint (publint, attw)
+        run: pnpm --filter @theunionsquare/mangojs-core lint:package
+      - name: Packed tarball smoke test (imports every export, npm audit --omit=dev)
         run: pnpm --filter @theunionsquare/mangojs-core smoke:packed
