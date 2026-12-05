@@ -47,6 +47,16 @@ pnpm add @theunionsquare/mangojs-core
 
 A mirror is also published to [GitHub Packages](https://github.com/theunionsquare/mangojs/packages) (private, requires a GitHub token with `read:packages` scope) for internal/private consumers.
 
+## Supported Node.js Versions
+
+| Node.js | Status |
+|---------|--------|
+| 24 (Active LTS) | Supported |
+| 22 (Maintenance LTS) | Supported (minimum, `engines.node >= 22`) |
+| 23 and older, odd-numbered releases | Not supported |
+
+Policy: MangoJS supports the Node.js LTS lines that have not reached end of life. The minimum version is raised only in a minor release, after the old line goes EOL. Odd-numbered (non-LTS) releases may work but are not tested.
+
 ## Why MangoJS
 
 | Feature | Description |

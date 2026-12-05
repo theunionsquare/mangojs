@@ -75,7 +75,7 @@ Update the existing package.json with:
   },
   "keywords": ["microservices", "monorepo", "mangojs", "nodejs", "typescript"],
   "engines": {
-    "node": ">=23.0.0",
+    "node": ">=22.0.0",
     "pnpm": ">=10.0.0"
   },
   "devDependencies": {
