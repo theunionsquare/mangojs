@@ -5,6 +5,7 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Benchmark now includes a plain Fastify reference (#58): about 3x MangoJS throughput on a hello endpoint, documented in `benchmark/README.md`. NestJS is still missing.
 - Tests for routing/controllers, error wire format, JWT auth and the scheduler registry (#53); line-coverage gate (68%, ratchet upward) in `test:coverage`. Queue and database-manager tests tracked in #65.
 - Fixed: stacking several `@Use` middlewares on one handler silently kept only the last; `JWTStrategy.verifyToken` now honours issuer, audience, clock tolerance and `ignoreExpiration` like `authenticate`; the route table is no longer printed when `MANGOJS_SILENT_ROUTES` or the node test runner is active (it corrupted test-runner output, the cause of the earlier flaky `uncaughtException`).
 - Every optional peer is now smoke-tested (#54): the packed-tarball test asserts an actionable "install X" error for each absent peer (bullmq, swagger-ui-express, ioredis, mongoose, typeorm) and then installs all six at their declared ranges and checks they load (CJS `require` for bullmq/ioredis/mongoose/node-schedule/swagger-ui-express, `import()` for ESM-only typeorm 1.x), serve `/docs/`, and schedule. Fixed: a missing `mongoose`/`typeorm` was reported as "Can't connect" (and the Postgres/Cockroach path crashed on the logger lookup); it now throws the install hint.
