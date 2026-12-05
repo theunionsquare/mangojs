@@ -1,4 +1,7 @@
-import type { Job, JobProgress } from "bullmq";
+/**
+ * Progress value reported by a job (mirrors BullMQ's `JobProgress`).
+ */
+export type JobProgress = string | boolean | number | object;
 
 /**
  * Redis connection configuration
@@ -11,9 +14,25 @@ export interface RedisConfig {
 }
 
 /**
- * This class represents a Job in the queue. Normally job are implicitly created when you add a job to the queue with methods such as Queue.addJob( ... )
+ * A job in the queue. Normally jobs are created implicitly when you add one with `Queue.addJob(...)`.
+ *
+ * This is a structural subset of BullMQ's `Job`, so these declarations do not require the optional
+ * `bullmq` types; BullMQ's own `Job` is assignable to it. Cast to BullMQ's `Job` if you need other members.
  */
-export type { Job };
+export interface Job<T = any, R = any, N extends string = string> {
+  id?: string;
+  name: N;
+  data: T;
+  queueName: string;
+  attemptsMade: number;
+  timestamp: number;
+  progress: JobProgress;
+  returnvalue: R;
+  failedReason: string;
+  opts: Record<string, any>;
+  updateProgress(progress: JobProgress): Promise<void>;
+  log(row: string): Promise<number>;
+}
 
 /**
  * Options for adding a job to a queue

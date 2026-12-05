@@ -35,7 +35,7 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
 
   dbConnection(): void {}
 
-  async getConnection(): Promise<Mongoose> {
+  async getConnection(): Promise<any> {
     try {
       this.logger.debug(
         { mongoURI: this.mongoURI, mongoDB: this.databaseName },

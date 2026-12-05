@@ -17,7 +17,7 @@ const DEBUG = false;
  * });
  */
 @injectable()
-class PostgresPersistenceContext implements IPersistenceContext<EntityManager> {
+class PostgresPersistenceContext implements IPersistenceContext<any> {
   private _databaseManagerFactory!: IDatabaseManagerFactory;
 
   public constructor(
@@ -33,7 +33,7 @@ class PostgresPersistenceContext implements IPersistenceContext<EntityManager> {
    * @param context - Function receiving the EntityManager
    * @returns Result of the transaction
    */
-  async inTransaction<R>(context: Context<EntityManager, R>): Promise<R> {
+  async inTransaction<R>(context: Context<any, R>): Promise<R> {
     const connection =
       (await this._databaseManagerFactory.getConnection()) as EntityManager;
 

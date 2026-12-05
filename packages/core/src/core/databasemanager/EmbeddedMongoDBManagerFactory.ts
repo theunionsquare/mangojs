@@ -27,7 +27,7 @@ export class EmbeddedMongoDBManagerFactory implements IDatabaseManagerFactory {
         // return this._mongooseConn;
     }
 
-    async getConnection(): Promise<typeof mongoose> {
+    async getConnection(): Promise<any> {
         try {
             console.log(`${this.signature}-GET-CONNECTION`)
             const connection = await requireOptional<typeof mongoose>('mongoose', 'MongoDB support').connect('')

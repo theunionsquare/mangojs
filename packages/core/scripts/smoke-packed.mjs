@@ -21,7 +21,7 @@ try {
   const proj = join(work, "proj");
   run("mkdir", [proj], work);
   writeFileSync(join(proj, "package.json"), JSON.stringify({ type: "module", private: true }));
-  run("npm", ["install", "--no-audit", "--no-fund", join(work, tgz), "reflect-metadata"], proj);
+  run("npm", ["install", "--no-audit", "--no-fund", join(work, tgz), "reflect-metadata", "typescript", "@types/node", "@types/express"], proj);
 
   const exportKeys = Object.keys(
     JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).exports,
@@ -93,6 +93,24 @@ assert.ok(existsSync(worker), "task.worker.js missing from package: " + worker);
 console.log("smoke-packed: OK");
 `,
   );
+  // A TypeScript consumer must compile against the package without any optional peer and
+  // without skipLibCheck: the published .d.ts files must not leak peer types (#57)
+  writeFileSync(
+    join(proj, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: { target: "ES2022", module: "NodeNext", moduleResolution: "NodeNext", strict: true, noEmit: true, skipLibCheck: false, types: ["node"], experimentalDecorators: true },
+      files: ["consumer.ts"],
+    }),
+  );
+  writeFileSync(
+    join(proj, "consumer.ts"),
+    `import "reflect-metadata";
+import { Builders, Controller, Get, Authentication, Queue, Scheduler, Persistence, DatabaseManager } from "@theunionsquare/mangojs-core";
+export const used = [Builders.ServerBuilder, Controller, Get, Authentication.JWTStrategy, Queue.QueueClient, Scheduler.ScheduleRegistry, Persistence, DatabaseManager];
+`,
+  );
+  run("node", [join(proj, "node_modules/typescript/bin/tsc"), "-p", proj], proj);
+
   // Production dependency vulnerabilities fail the smoke test
   run("npm", ["audit", "--omit=dev", "--audit-level=moderate"], proj);
   const out = run("node", ["smoke.mjs"], proj);
