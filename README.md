@@ -62,8 +62,10 @@ Policy: MangoJS supports the Node.js LTS lines that have not reached end of life
 | Feature | Install |
 |---------|---------|
 | Queues and workers (`Queue`, `WorkerBuilder`, `@QueueWorker`) | `npm install bullmq` |
+| Scheduled tasks (`@Schedule`) | `npm install node-schedule` |
+| Swagger UI (`ServerBuilder` swagger option) | `npm install swagger-ui-express` |
 
-TypeORM, Mongoose, node-schedule and swagger-ui are still hard dependencies; they will become optional in later 0.x releases.
+TypeORM, Mongoose and ioredis are still hard dependencies; they will become optional in later 0.x releases.
 
 ## Project Policies
 
