@@ -1,0 +1,5 @@
+{
+  "id": "paginated-list",
+  "prompt": "Add GET /api/v1/items with pagination. Query params `page` (default 1) and `pageSize` (default 10). Items are a fixed in-memory list of 5 items with ids 1..5. Respond 200 with JSON { ok: true, data: [...items on the page], page, pageSize, total }. Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": { "method": "GET", "path": "/api/v1/items?page=2&pageSize=2", "status": 200, "json": { "ok": true, "page": 2, "pageSize": 2, "total": 5 }, "arrayLength": { "data": 2 } }
+}

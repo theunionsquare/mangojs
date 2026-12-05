@@ -1,0 +1,5 @@
+{
+  "id": "not-found-error",
+  "prompt": "Add GET /api/v1/items/:id over a fixed in-memory list of items with ids 1..3. Existing id responds 200 with { ok: true, data: item }. Unknown id must respond 404 using MangoJS's APIError and errorHandler with errorCode \"ITEM-NOT-FOUND\". Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": { "method": "GET", "path": "/api/v1/items/99", "status": 404, "json": { "ok": false, "errorCode": "ITEM-NOT-FOUND" } }
+}
