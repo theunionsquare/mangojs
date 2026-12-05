@@ -59,3 +59,28 @@ jobs:
         run: pnpm --filter @mangojs/docs build 2>&1 | tee docs-build.log
       - name: No broken links in current docs (markdown links fail the build itself)
         run: node scripts/check-docs-links.mjs docs-build.log
+
+  integration:
+    # Optional: needs service containers (adds minutes); failure does not block merges
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    services:
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+    env:
+      REDIS_URL: redis://127.0.0.1:6379
+      MONGO_URL: mongodb://127.0.0.1:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Integration tests (Redis, MongoDB)
+        run: pnpm --filter @theunionsquare/mangojs-core test
