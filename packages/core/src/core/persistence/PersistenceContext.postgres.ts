@@ -43,7 +43,7 @@ class PostgresPersistenceContext implements IPersistenceContext<EntityManager> {
         "SELECT pg_backend_pid() as pid",
       );
       const pid = pidResult[0]?.pid;
-      const dataSourceName = connection.connection?.name || "unknown";
+      const dataSourceName = (connection.connection as { name?: string })?.name || "unknown";
       console.log(
         `[PostgresPersistenceContext] Starting transaction on connection: ${dataSourceName}, PID: ${pid}`,
       );
