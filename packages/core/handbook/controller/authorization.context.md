@@ -18,7 +18,7 @@ public async adminOnly() {}
 ### Require Specific User Type
 
 ```typescript
-@Decorators.auth.HasUserType([Types.enums."ADMIN"])
+@Decorators.auth.HasUserType(["ADMIN"])
 public async typeRestricted() {}
 ```
 
