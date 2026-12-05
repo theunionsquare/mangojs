@@ -19,7 +19,7 @@
 
 ## Why MangoJS?
 
-MangoJS is designed for the AI era. Describe your services in plain English, and let AI generate production-ready code following battle-tested patterns.
+MangoJS is designed for the AI era. Describe your services in plain English, and let an AI assistant generate code that follows the framework's documented patterns.
 
 ```
 "Create a user authentication service with JWT tokens and role-based permissions"

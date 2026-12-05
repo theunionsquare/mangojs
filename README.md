@@ -1,6 +1,6 @@
 <h1 align="center">🥭 MangoJS</h1>
 
-<p align="center"><strong>The AI-First Backend Framework for Node.js.<br>Describe your service in plain English, get a production-ready API.</strong></p>
+<p align="center"><strong>The AI-First Backend Framework for Node.js.<br>Describe your service in plain English; get a scaffolded API that follows the framework's conventions.</strong></p>
 
 <p align="center"><strong><a href="https://mangojs.tech">mangojs.tech</a></strong> · <a href="https://mangojs.tech/docs">Docs</a> · <a href="#packages">Packages</a> · <a href="https://github.com/theunionsquare/mangojs/issues">Issues</a></p>
 
