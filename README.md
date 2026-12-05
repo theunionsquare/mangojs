@@ -65,7 +65,7 @@ Policy: MangoJS supports the Node.js LTS lines that have not reached end of life
 | **Onion Architecture** | Clean separation: Controllers → Services → Database |
 | **Dependency Injection** | Powered by Inversify for testable, maintainable code |
 | **Type Safety** | Written in TypeScript, ships type declarations |
-| **Database Agnostic** | Use any database via TypeORM integration |
+| **Databases** | Built-in connection factories for PostgreSQL, CockroachDB and MongoDB (via Mongoose or TypeORM); other databases are not wired up |
 | **Production Ready** | Auto-generated Swagger docs, error handling, logging |
 | **Built-in Auth** | Decorators for authentication and permissions |
 | **Background Jobs** | BullMQ queues and cron scheduling included |

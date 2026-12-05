@@ -37,7 +37,7 @@ MangoJS + AI = Complete service architecture with controllers, services, and dat
 | **Onion Architecture**    | Clean separation: Controllers → Services → Database             |
 | **Dependency Injection**  | Powered by Inversify for testable, maintainable code            |
 | **Type Safety**           | Written in TypeScript, ships type declarations                  |
-| **Database Agnostic**     | Use any database with TypeORM integration                       |
+| **Databases**             | Factories for PostgreSQL, CockroachDB and MongoDB (Mongoose/TypeORM) |
 | **Production Ready**      | Auto-generated Swagger docs, error handling, logging            |
 | **Microservice Patterns** | Distributed systems support out of the box                      |
 | **Built-in Auth**         | Decorators for authentication and permissions                   |
@@ -123,6 +123,10 @@ your-app/
 ## Requirements
 
 Node.js 22 or newer. Import `reflect-metadata` once, before any file that uses MangoJS decorators (`import "reflect-metadata";`). See the root README for the support policy.
+
+## Supported databases
+
+Connection factories exist for **PostgreSQL**, **CockroachDB** (both via TypeORM) and **MongoDB** (Mongoose or TypeORM, plus an embedded in-memory MongoDB for development). MySQL, SQLite and other databases have no factory and are not documented. The factories are currently covered by type checking only, not integration tests.
 
 ## Status
 
