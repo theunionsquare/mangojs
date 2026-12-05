@@ -43,6 +43,7 @@
     "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test src/**/*.test.ts test/**/*.test.ts",
     "manifest": "node scripts/generate-manifest.mjs",
     "check:manifest": "node scripts/generate-manifest.mjs --check",
+    "benchmark": "node benchmark/run.mjs",
     "check:esm": "node scripts/check-esm.mjs",
     "smoke:packed": "node scripts/smoke-packed.mjs",
     "test": "node --experimental-strip-types --test src/**/*.test.ts test/**/*.test.ts"
@@ -77,6 +78,7 @@
     "@types/node": "^22.10.0",
     "@types/node-schedule": "^2.1.8",
     "@types/swagger-ui-express": "^4.1.6",
+    "autocannon": "^9.0.0",
     "bullmq": "^5.66.5",
     "ioredis": "^5.4.0",
     "knip": "^6.51.1",

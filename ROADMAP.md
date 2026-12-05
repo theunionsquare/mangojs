@@ -22,7 +22,7 @@ Status is tracked in the milestones and epic issues (#21 and linked issues).
 
 ## 1.0 checklist
 
-- [ ] Reproducible benchmark script and published results (no performance claims until then)
+- [x] Reproducible benchmark script and example results (Express overhead only; Fastify/Nest comparisons not done)
 - [ ] Docs site verified and versioned
 - [ ] Deprecated exports removed (#17)
 - [ ] Optional integrations split (#10)
