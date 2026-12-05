@@ -3,7 +3,7 @@
 // exercises code paths that broke under ESM (issue #6). Requires a prior build
 // (`pnpm build`) and network access for npm install.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, rmSync, readdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,12 +23,22 @@ try {
   writeFileSync(join(proj, "package.json"), JSON.stringify({ type: "module", private: true }));
   run("npm", ["install", "--no-audit", "--no-fund", join(work, tgz), "reflect-metadata"], proj);
 
+  const exportKeys = Object.keys(
+    JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).exports,
+  );
   writeFileSync(
     join(proj, "smoke.mjs"),
-    `import "reflect-metadata";
+    `const EXPORT_KEYS = ${JSON.stringify(exportKeys)};
+import "reflect-metadata";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { Authentication, Scheduler } from "@theunionsquare/mangojs-core";
+
+// Every key in package.json "exports" must resolve and import
+for (const key of EXPORT_KEYS) {
+  const spec = key === "." ? "@theunionsquare/mangojs-core" : "@theunionsquare/mangojs-core/" + key.slice(2);
+  await import(spec);
+}
 
 // JWTStrategy must construct and round-trip a token
 const jwt = new Authentication.JWTStrategy({ secret: "s".repeat(32) });
@@ -47,6 +57,8 @@ assert.ok(existsSync(worker), "task.worker.js missing from package: " + worker);
 console.log("smoke-packed: OK");
 `,
   );
+  // Production dependency vulnerabilities fail the smoke test
+  run("npm", ["audit", "--omit=dev", "--audit-level=moderate"], proj);
   const out = run("node", ["smoke.mjs"], proj);
   console.log(out.trim().split("\n").at(-1));
 } finally {
