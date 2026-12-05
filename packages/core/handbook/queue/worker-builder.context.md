@@ -325,6 +325,7 @@ export { container };
 
 ### Worker Service (Consumer)
 
+<!-- skip-types -->
 ```typescript
 // worker/src/inversify.config.ts
 import { Container } from "inversify";

@@ -6,6 +6,7 @@ sidebar_label: "Examples"
 
 ## Complete CRUD Service
 
+<!-- skip-types -->
 ```typescript
 import { injectable, inject, LazyServiceIdentifier } from "inversify";
 import { EntityManager } from "typeorm";

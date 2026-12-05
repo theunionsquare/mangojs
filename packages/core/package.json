@@ -45,6 +45,7 @@
     "check:manifest": "node scripts/generate-manifest.mjs --check",
     "benchmark": "node benchmark/run.mjs",
     "check:handbook": "node scripts/check-handbook-code.mjs",
+    "check:handbook-types": "node scripts/check-handbook-types.mjs",
     "check:esm": "node scripts/check-esm.mjs",
     "smoke:packed": "node scripts/smoke-packed.mjs",
     "test": "node --experimental-strip-types --test 'src/**/*.test.ts' 'test/**/*.test.ts'"

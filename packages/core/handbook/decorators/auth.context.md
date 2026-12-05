@@ -249,7 +249,8 @@ async contentEndpoint(req: Request, res: Response) {
 Configure authorization behavior once at application startup using `AuthConfig.configure`.
 
 ```typescript
-import { AuthConfig } from "@theunionsquare/mangojs-core";
+import { Authorization } from "@theunionsquare/mangojs-core";
+const { AuthConfig } = Authorization;
 
 AuthConfig.configure({
   userObjectPath: "user", // legacy user path if authContext is not used
@@ -293,7 +294,8 @@ Track denied authorization attempts once at application startup using `AuthConfi
 This is global configuration and applies to all auth decorators automatically.
 
 ```typescript
-import { AuthConfig } from "@theunionsquare/mangojs-core";
+import { Authorization } from "@theunionsquare/mangojs-core";
+const { AuthConfig } = Authorization;
 
 AuthConfig.configure({
   onUnauthorized: async (req, error) => {

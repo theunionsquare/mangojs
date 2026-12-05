@@ -36,7 +36,8 @@ The `@Schedule` decorator marks a class as a scheduled task. It registers the cl
 ## Basic Usage
 
 ```typescript
-import { Schedule, ScheduledTask } from "@theunionsquare/mangojs-core";
+import { Schedule, Scheduler } from "@theunionsquare/mangojs-core";
+const { ScheduledTask } = Scheduler;
 import { injectable } from "inversify";
 
 @Schedule('0 * * * *') // Every hour
@@ -140,7 +141,7 @@ export class DatabaseCleanupTask extends ScheduledTask {
   private loggerFactory: ILoggerFactory;
 
   async run(): Promise<void> {
-    const logger = this.loggerFactory.createLogger('DatabaseCleanup');
+    const logger = this.loggerFactory.getLogger('DatabaseCleanup');
     logger.info('Starting cleanup...');
     await this.database.deleteExpiredRecords();
   }
