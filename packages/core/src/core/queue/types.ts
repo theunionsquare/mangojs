@@ -1,4 +1,4 @@
-import type { Job } from "bullmq";
+import type { Job, JobProgress } from "bullmq";
 
 /**
  * Redis connection configuration
@@ -117,7 +117,7 @@ export interface IQueueWorkerHandler<T = any> {
   /**
    * Called when job progress is updated
    */
-  onProgress?(job: Job<T>, progress: number | object): void;
+  onProgress?(job: Job<T>, progress: JobProgress): void;
 }
 
 /**

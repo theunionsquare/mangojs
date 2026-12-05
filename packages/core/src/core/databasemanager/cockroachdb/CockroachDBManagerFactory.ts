@@ -43,9 +43,11 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
 
   private get logger(): Loggers.ILogger {
     if (!this._logger) {
-      this._logger = ContainerRegistry.getDefault()
+      const logger: Loggers.ILogger = ContainerRegistry.getDefault()
         .get<Loggers.ILoggerFactory>(INVERSITY_TYPES.LoggerFactory)
         .getLogger();
+      this._logger = logger;
+      return logger;
     }
     return this._logger;
   }

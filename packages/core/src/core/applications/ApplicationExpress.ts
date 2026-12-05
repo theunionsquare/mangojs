@@ -56,12 +56,12 @@ export class ApplicationExpress {
 
       const basePath: string = Reflect.getMetadata(
         MetadataKeys.BASE_PATH,
-        routeClass
+        routeClass as object
       );
 
       const routers: IRouter[] = Reflect.getMetadata(
         MetadataKeys.ROUTERS,
-        routeClass
+        routeClass as object
       );
 
       if (routers) {
