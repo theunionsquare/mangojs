@@ -72,7 +72,9 @@ async function runTask(task, tarball, workRoot) {
     for (let i = 0; i < 50; i++) {
       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 100)); }
     }
-    const r = await fetch(`http://127.0.0.1:${port}${task.check.path}`, { method: task.check.method });
+    const init = { method: task.check.method };
+    if (task.check.body !== undefined) Object.assign(init, { headers: { "content-type": "application/json" }, body: JSON.stringify(task.check.body) });
+    const r = await fetch(`http://127.0.0.1:${port}${task.check.path}`, init);
     const body = await r.json().catch(() => null);
     const miss = matches(task.check, r.status, body);
     res.behaviour = miss === null;

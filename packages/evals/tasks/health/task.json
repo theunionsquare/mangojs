@@ -1,0 +1,5 @@
+{
+  "id": "health",
+  "prompt": "Add GET /health that responds 200 with JSON { ok: true, uptime: <number of seconds the process has been running> }. Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": { "method": "GET", "path": "/health", "status": 200, "json": { "ok": true } }
+}
