@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <code>~3kb</code> core size &nbsp;•&nbsp; <code>1ms</code> routing &nbsp;•&nbsp; <code>100%</code> TypeScript
+  Written in TypeScript &nbsp;•&nbsp; ships <code>.d.ts</code> &nbsp;•&nbsp; ESM-only &nbsp;•&nbsp; Status: 0.x, API may change
 </p>
 
 ---
@@ -36,7 +36,7 @@ MangoJS + AI = Complete service architecture with controllers, services, and dat
 | **AI-First Development**  | Built-in handbook and patterns optimized for AI code generation |
 | **Onion Architecture**    | Clean separation: Controllers → Services → Database             |
 | **Dependency Injection**  | Powered by Inversify for testable, maintainable code            |
-| **Type Safety**           | 100% TypeScript with strict typing throughout                   |
+| **Type Safety**           | Written in TypeScript, ships type declarations                  |
 | **Database Agnostic**     | Use any database with TypeORM integration                       |
 | **Production Ready**      | Auto-generated Swagger docs, error handling, logging            |
 | **Microservice Patterns** | Distributed systems support out of the box                      |
@@ -123,6 +123,17 @@ your-app/
 ## Requirements
 
 Node.js 22 or newer. Import `reflect-metadata` once, before any file that uses MangoJS decorators (`import "reflect-metadata";`). See the root README for the support policy.
+
+## Status
+
+MangoJS is pre-1.0 (0.x): the public API may change between minor versions. The package is ESM-only (`"type": "module"`).
+
+## When not to use MangoJS
+
+- You need a CommonJS build or a non-ESM toolchain.
+- You need an HTTP layer other than Express, or a database without a factory here (see supported databases above).
+- You need a stable, frozen API today: the 0.x line still introduces breaking changes.
+- You need published benchmark numbers: none are claimed, routing is Express's.
 
 ## Documentation
 

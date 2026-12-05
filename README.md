@@ -64,7 +64,7 @@ Policy: MangoJS supports the Node.js LTS lines that have not reached end of life
 | **AI-First Development** | Built-in handbook and patterns optimized for AI code generation |
 | **Onion Architecture** | Clean separation: Controllers → Services → Database |
 | **Dependency Injection** | Powered by Inversify for testable, maintainable code |
-| **Type Safety** | 100% TypeScript with strict typing throughout |
+| **Type Safety** | Written in TypeScript, ships type declarations |
 | **Database Agnostic** | Use any database via TypeORM integration |
 | **Production Ready** | Auto-generated Swagger docs, error handling, logging |
 | **Built-in Auth** | Decorators for authentication and permissions |
