@@ -40,6 +40,8 @@ jobs:
         run: pnpm --filter @theunionsquare/mangojs-core test:coverage
       - name: Package lint (publint, attw)
         run: pnpm --filter @theunionsquare/mangojs-core lint:package
+      - name: MCP server tests
+        run: pnpm --filter @theunionsquare/mangojs-mcp test
       - name: ESLint plugin tests
         run: pnpm --filter @theunionsquare/eslint-plugin-mangojs test
       - name: Packed tarball smoke test (imports every export, npm audit --omit=dev)
