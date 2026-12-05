@@ -1,0 +1,33 @@
+name: Publish
+
+# Publishes @theunionsquare/mangojs-core to npmjs.org with provenance when a
+# version tag is pushed. Requires the NPM_TOKEN repository secret.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check tag matches package version
+        run: |
+          V=$(node -p "require('./packages/core/package.json').version")
+          [ "refs/tags/v$V" = "$GITHUB_REF" ] || { echo "Tag $GITHUB_REF != v$V"; exit 1; }
+      - run: pnpm --filter @theunionsquare/mangojs-core test
+      - run: pnpm --filter @theunionsquare/mangojs-core smoke:packed
+      - name: Publish with provenance
+        run: pnpm --filter @theunionsquare/mangojs-core publish --no-git-checks --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

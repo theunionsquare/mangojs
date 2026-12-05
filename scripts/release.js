@@ -12,6 +12,12 @@
  * 2. Creates Docusaurus version snapshot
  * 3. Commits and tags the release
  * 4. Optionally publishes to public npm and private GitHub Packages
+ *
+ * Publish path (see also .github/workflows/publish.yml):
+ *   - npmjs.org is the primary registry (packages/core publishConfig). CI publishes
+ *     it on a `v*` tag with --provenance (requires the NPM_TOKEN secret).
+ *   - GitHub Packages is a secondary mirror, published only by this script.
+ *   - The root package.json is private and has no publishConfig.
  */
 
 const { execSync } = require('child_process');
