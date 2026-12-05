@@ -19,8 +19,6 @@ export * as database from "./database/index.js";
 // DEPRECATED
 // ============================================================================
 
-/**
- * @deprecated Use `api` instead.
- */
+/** Wire format of error responses (see apiResponses.ts). */
 export * as apiResponses from "./apiResponses.js";
 
