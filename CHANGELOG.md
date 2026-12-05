@@ -5,20 +5,22 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [0.5.0] - Planned (breaking): removal of deprecated exports (#17)
 
-Nothing is removed yet. Planned removals and their replacements:
+Removed (#17):
 
-| Deprecated | Replacement |
+| Removed | Replacement |
 |---|---|
-| `Types.apiResponses`, `Types.v1`, root `Request`/`Response` types | `Types.api.*` |
-| `Types.enums.AuthUserType` | plain string user types |
-| `Databases` namespace, root `BaseRepository` | `DatabaseManager` / `Persistence` namespaces |
-| `PersistenceContext2`, `PersistenceContext` | `MongoosePersistenceContext` |
-| `MongoDBEntityManagerFactory` (native driver) | Postgres/CockroachDB managers or Mongoose manager |
-| `INVERSITY_TYPES` (typo) | `Container.INVERSIFY_TYPES` / `Types` |
+| root `Databases`, `BaseRepository` | TypeORM repositories with `PostgresDBManagerFactory`/`CockRoachDBManagerFactory` |
+| root `Mappers` | `BaseMapper` from `Utils` |
+| root `IPersistenceContext`, `PersistenceContext2` (and `persistence/PersistenceContext`) | `Persistence.IPersistenceContext`, `MongoosePersistenceContext` |
+| root `Request`/`Response`, `Types.v1` | `Types.api.Request` / `Types.api.Response` |
+| `Clients` (`ClientAPI`) | use `axios` directly |
 | `EmailServiceBrevo`, `EmailServiceDummy`, `IEmailService` | `BrevoProvider`/`DummyProvider` with `EmailServiceFactory`, `IEmailProvider` |
-| `ControllerInterface`, `ExpressDecoratorFunction` | decorators; Express types from `express` |
-| `AuthorizationContext` symbol | `AuthStrategyRegistry` |
-| Re-export shims (`Context.generics`, `IPersistenceContext`, `IQueueClient`, `queue/decorators`, `scheduler/schedule.decorator`, `IEmailProvider`) | import from the module `types.js` / `decorators/*` |
+| `Errors.DecoratorErrors`, `Errors.utils` | `AuthorizationError`; native `instanceof Error` |
+| `loggedMethod` decorator | the `Loggers` module |
+| `ControllerInterface`, `ExpressDecoratorFunction`, `randomString` | decorators; Express types; `generateRandomString` |
+| re-export shims (`Context.generics`, `IPersistenceContext`, `IQueueClient`, `queue/decorators`, `scheduler/schedule.decorator`, `IEmailProvider`) | the module `types.js` / `decorators/*` |
+
+Kept (not removed, still `@deprecated` or in use): `INVERSITY_TYPES` (the primary DI token export; the deprecation was retracted), `Types.apiResponses` (used by the error handler), `Types.enums.AuthUserType`, the `AuthorizationContext` token, the Mongoose/Embedded/Dummy DB managers and `databases/setup` (still wired internally).
 
 Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
 

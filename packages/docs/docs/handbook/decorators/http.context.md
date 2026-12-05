@@ -91,18 +91,6 @@ export class UserController {
 
 ## Utility Decorators
 
-### @loggedMethod()
-
-Automatically log method calls with timestamp.
-
-```typescript
-@Get("/")
-@loggedMethod()
-async getUsers(req: Request, res: Response) {
-  // Logs: [timestamp] getUsers called
-}
-```
-
 ### @Use(handler)
 
 Apply a generic request handler.
@@ -125,14 +113,12 @@ import {
   Put,
   Delete,
   Middleware,
-  loggedMethod,
 } from "@theunionsquare/mangojs-core";
 import { Request, Response } from "express";
 
 @Controller("/api/v1/products")
 export class ProductController {
   @Get("/")
-  @loggedMethod()
   async listProducts(req: Request, res: Response) {
     return res.json({ products: [] });
   }
