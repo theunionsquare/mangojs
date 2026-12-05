@@ -1,8 +1,8 @@
 # Benchmark
 
 `pnpm build && pnpm --filter @theunionsquare/mangojs-core benchmark` runs [autocannon](https://github.com/mcollina/autocannon)
-against a JSON `GET /` endpoint served by (a) plain Express and (b) the MangoJS `ServerBuilder` with its default
-middleware (security headers etc.). Options: `DURATION` (seconds, default 10), `CONNECTIONS` (default 64).
+against a JSON `GET /` endpoint served by (a) plain Express, (b) the MangoJS `ServerBuilder` with its default
+middleware (security headers etc.) and (c) plain Fastify as a non-Express reference. Options: `DURATION` (seconds, default 10), `CONNECTIONS` (default 64).
 
 It measures **framework overhead on one machine**, not application performance: your database, auth and business
 logic dominate real services. MangoJS is built on Express, so it cannot be faster than Express; routing is Express's.
@@ -17,5 +17,8 @@ Three 5-second runs on a shared 4-vCPU cloud VM (Xeon 2.1 GHz, Node 22.23.5, Lin
 | 2 | 15,608 | 13,860 | 11% |
 | 3 | 14,802 | 13,028 | 12% |
 
-Latency p50 was 3-4 ms and p99 8-11 ms on both. Run it on your own hardware before drawing conclusions; Fastify and
-NestJS comparisons are not included.
+Latency p50 was 3-4 ms and p99 8-11 ms on both. Run it on your own hardware before drawing conclusions.
+
+Fastify reference (one 4-second run, same VM): Express 14,292 req/s, MangoJS 13,164 req/s (8% overhead), Fastify 41,064 req/s,
+about 3x MangoJS. This is expected: MangoJS inherits Express's request pipeline and does not claim to compete with Fastify on raw
+throughput. A NestJS comparison is not included yet (tracked in #58).
