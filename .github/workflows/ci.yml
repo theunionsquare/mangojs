@@ -24,6 +24,8 @@ jobs:
         run: pnpm --filter @theunionsquare/mangojs-core typecheck
       - name: ESM guard (no require/__dirname in src)
         run: pnpm --filter @theunionsquare/mangojs-core check:esm
+      - name: llms.txt is up to date and handbook links resolve
+        run: node scripts/generate-llms-txt.mjs --check
       - name: Unused dependencies (knip)
         run: pnpm --filter @theunionsquare/mangojs-core knip
       - name: Build and test
