@@ -67,6 +67,8 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
   dbConnection(): void {}
 
   async getConnection(): Promise<{}> {
+    // Outside the try: a missing peer must surface as such, not as a connection failure
+    const typeorm = await loadTypeorm();
     try {
       this.logger.debug("COCKROACH-START-CONNECTION");
 
@@ -75,7 +77,7 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
         const dbUrl = new URL(this.connection.url);
         dbUrl.searchParams.delete("options");
         this.logger.debug(`COCKROACH-URL: ${dbUrl.toString()}`);
-        const AppDataSource = new (await loadTypeorm()).DataSource({
+        const AppDataSource = new typeorm.DataSource({
           type: "cockroachdb",
           url: this.connection.url,
           ssl: true,
@@ -88,7 +90,7 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
 
         return AppDataSource.manager;
       } else {
-        const AppDataSource = new (await loadTypeorm()).DataSource({
+        const AppDataSource = new typeorm.DataSource({
           ...this.connection,
           ...{
             type: "cockroachdb",
