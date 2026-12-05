@@ -1,0 +1,32 @@
+name: Promote
+
+# Moves the `latest` dist-tag to a version already published under `next`.
+# Only allowed when the CI run for that tag's commit succeeded.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to promote to latest (e.g. 0.4.4)
+        required: true
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Require green CI on the release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA=$(gh api repos/${{ github.repository }}/commits/v${{ inputs.version }} --jq .sha)
+          OK=$(gh api repos/${{ github.repository }}/commits/$SHA/check-runs --jq '[.check_runs[]|select(.name|startswith("core"))|.conclusion]|length>0 and all(.=="success")')
+          [ "$OK" = "true" ] || { echo "CI not green for v${{ inputs.version }} ($SHA)"; exit 1; }
+      - name: Promote
+        run: npm dist-tag add @theunionsquare/mangojs-core@${{ inputs.version }} latest
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
