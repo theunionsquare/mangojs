@@ -7,9 +7,6 @@ import { ConnectionError } from "../errors/databaseErrors.js";
 
 /**
  * Mongoose database manager factory for MongoDB connections.
- *
- * @deprecated This class will be removed in a future version.
- * Use PostgresDBManagerFactory or CockRoachDBManagerFactory instead.
  */
 @injectable()
 export class MongooseDBManagerFactory implements IDatabaseManagerFactory {

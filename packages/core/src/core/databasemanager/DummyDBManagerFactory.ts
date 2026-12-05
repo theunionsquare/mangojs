@@ -3,9 +3,6 @@ import { IDatabaseManagerFactory } from './types.js'
 
 /**
  * Dummy database manager factory for testing purposes.
- *
- * @deprecated This class will be removed in a future version.
- * Use PostgresDBManagerFactory or CockRoachDBManagerFactory instead.
  */
 @injectable()
 export class DummyDBManagerFactory implements IDatabaseManagerFactory {

@@ -65,7 +65,7 @@ const DEFAULT_SEPARATOR = ":";
  *   }
  *
  *   // Combined with other decorators (AND logic by default)
- *   @HasUserType([AuthUserType.ADMIN])
+ *   @HasUserType(["ADMIN"])
  *   @HasPermissions(["system:config:write"])
  *   async updateConfig(req: Request, res: Response) {
  *     // Must be ADMIN AND have system:config:write permission

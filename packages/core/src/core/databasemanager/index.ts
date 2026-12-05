@@ -10,10 +10,7 @@ export type { IDatabaseManagerFactory } from "./types.js";
 export { CockRoachDBManagerFactory } from "./cockroachdb/CockroachDBManagerFactory.js";
 export { PostgresDBManagerFactory } from "./postgres/PostgresDBManagerFactory.js";
 
-// Deprecated implementations
-/** @deprecated Use PostgresDBManagerFactory or CockRoachDBManagerFactory */
+// Other implementations (Mongoose-based MongoDB, embedded MongoDB for dev/test, no-op)
 export { DummyDBManagerFactory } from "./DummyDBManagerFactory.js";
-/** @deprecated Use PostgresDBManagerFactory or CockRoachDBManagerFactory */
 export { MongooseDBManagerFactory } from "./MongooseDBManagerFactory.js";
-/** @deprecated Use PostgresDBManagerFactory or CockRoachDBManagerFactory */
 export { EmbeddedMongoDBManagerFactory } from "./EmbeddedMongoDBManagerFactory.js";

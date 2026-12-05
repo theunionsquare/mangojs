@@ -21,7 +21,9 @@ Removed (#17):
 | `INVERSITY_TYPES.AuthorizationContext` token | `INVERSITY_TYPES.AuthStrategyRegistry` |
 | re-export shims (`Context.generics`, `IPersistenceContext`, `IQueueClient`, `queue/decorators`, `scheduler/schedule.decorator`, `IEmailProvider`) | the module `types.js` / `decorators/*` |
 
-Kept (not removed, still `@deprecated` or in use): `INVERSITY_TYPES` (the primary DI token export; the deprecation was retracted), `Types.apiResponses` (deprecation retracted: it is the real wire format of error responses and differs from `api.ErrorResponse`), `Types.enums.AuthUserType` (enum stays deprecated until 1.0; `RequiresAccess`, `ClassHasUserType` and `IAuthUser.userType` now accept any string, so enum values and custom roles both work), the Mongoose/Embedded/Dummy DB managers and `databases/setup` (still wired internally).
+Also removed (#17): the `Types.enums.AuthUserType` enum (use plain strings; `RequiresAccess`, `ClassHasUserType` and `IAuthUser.userType` accept any string), `databases/` (`IRead`, `IWrite`, `BaseRepository`, `MongoSetUpDatabaseAction`), the `loggers/ILoggerFactory` shim.
+
+Deprecations retracted: `INVERSITY_TYPES` (primary DI token export), `Types.apiResponses` (real error wire format), the Mongoose/Embedded/Dummy DB managers and `ContainerBuilder.withMongo` (MongoDB through Mongoose is the supported Mongo path), `SetUpDatabaseAction`. No `@deprecated` symbol remains in `src`.
 
 Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
 

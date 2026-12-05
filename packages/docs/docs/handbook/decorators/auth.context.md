@@ -31,14 +31,14 @@ Require specific user types to access endpoint.
 import { Decorators, Types } from "@theunionsquare/mangojs-core";
 
 @Get("/admin")
-@Decorators.auth.HasUserType([Types.enums.AuthUserType.ADMIN])
+@Decorators.auth.HasUserType([Types.enums."ADMIN"])
 async adminOnly(req: Request, res: Response) {}
 
 // Multiple types (OR logic within decorator)
 @Get("/staff")
 @Decorators.auth.HasUserType([
-  Types.enums.AuthUserType.ADMIN,
-  Types.enums.AuthUserType.MODERATOR,
+  Types.enums."ADMIN",
+  Types.enums."MODERATOR",
 ])
 async staffOnly(req: Request, res: Response) {}
 ```
@@ -51,7 +51,7 @@ Apply user type restriction to all methods in a class.
 
 ```typescript
 @Controller("/api/v1/admin")
-@Decorators.auth.ClassHasUserType([Types.enums.AuthUserType.ADMIN])
+@Decorators.auth.ClassHasUserType([Types.enums."ADMIN"])
 export class AdminController {
   // All methods require ADMIN user type
   @Get("/dashboard")
