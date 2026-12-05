@@ -1,7 +1,9 @@
 name: Publish
 
 # Publishes @theunionsquare/mangojs-core to npmjs.org with provenance when a
-# version tag is pushed. Requires the NPM_TOKEN repository secret.
+# version tag is pushed, under the `next` dist-tag, and creates a GitHub Release.
+# Promote to `latest` with the "Promote" workflow after verifying `next`.
+# Requires the NPM_TOKEN repository secret.
 on:
   push:
     tags: ["v*"]
@@ -10,7 +12,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write # GitHub Release
       id-token: write # npm provenance
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +30,15 @@ jobs:
       - run: pnpm --filter @theunionsquare/mangojs-core test
       - run: pnpm --filter @theunionsquare/mangojs-core smoke:packed
       - name: Publish with provenance
-        run: pnpm --filter @theunionsquare/mangojs-core publish --no-git-checks --provenance
+        run: pnpm --filter @theunionsquare/mangojs-core publish --no-git-checks --provenance --tag next
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: GitHub Release notes (from CHANGELOG.md)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${GITHUB_REF_NAME#v}
+          awk -v v="$V" '/^## \[/{p=index($0,"["v"]")>0; next} p' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "No CHANGELOG.md entry for $V"; exit 1; }
+          PRE=""; case "$V" in *-*) PRE="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md $PRE
