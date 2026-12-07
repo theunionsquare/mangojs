@@ -1,4 +1,5 @@
 import { Types } from "../../index.js";
+import { HasUserType } from "./hasUserType.decorator.js";
 
 /**
  * Class decorator that applies user type authorization to all methods in a class.
@@ -13,7 +14,7 @@ import { Types } from "../../index.js";
  * @example
  * ```typescript
  * @Controller("/api/iam/v1/partners/users")
- * @ClassHasUserType([AuthUserType.ADMIN, AuthUserType.PARTNER])
+ * @ClassHasUserType(["ADMIN", "PARTNER"])
  * export class PartnerUserController {
  *   @Get("/")
  *   async getPartnerUsers(req: Request, res: Response) {
@@ -27,7 +28,7 @@ import { Types } from "../../index.js";
  *
  *   @Get("/admin-only")
  *   @RequiresAccess({
- *     [AuthUserType.ADMIN]: ["admin_*"]
+ *     ["ADMIN"]: ["admin_*"]
  *   })
  *   async adminOnlyEndpoint(req: Request, res: Response) {
  *     // Override: Only ADMIN with specific groups
@@ -41,7 +42,7 @@ import { Types } from "../../index.js";
  * - Only checks user type, not groups. For group validation, use method-level @RequiresAccess
  */
 export function ClassHasUserType(
-  userTypes: Types.enums.AuthUserType[]
+  userTypes: string[]
 ): ClassDecorator {
   return function <TFunction extends Function>(target: TFunction): TFunction {
     // Get all method names from the prototype
@@ -61,8 +62,6 @@ export function ClassHasUserType(
     methodNames.forEach((methodName) => {
       const descriptor = Object.getOwnPropertyDescriptor(prototype, methodName);
       if (descriptor) {
-        // Import HasUserType dynamically to avoid circular dependency
-        const { HasUserType } = require("./hasUserType.decorator");
         const methodDecorator = HasUserType(userTypes);
         methodDecorator(prototype, methodName, descriptor);
       }

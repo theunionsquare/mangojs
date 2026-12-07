@@ -2,7 +2,8 @@ import http from 'http'
 import express, { Handler } from 'express'
 import { ApplicationExpress } from '../applications/ApplicationExpress.js'
 import { IApplicationPreCheck } from '../applications/types.js'
-import swaggerUi from 'swagger-ui-express'
+import type swaggerUiType from 'swagger-ui-express'
+import { requireOptional } from '../utils/optionalDependency.js'
 import { middlewareRequestTime } from '../middlewares/requestTime.js'
 import { middlewareAuthContext } from '../middlewares/userInfo.js'
 import {
@@ -111,6 +112,7 @@ export class ServerBuilder {
 
         // enable Swagger
         if (this.__enableSwagger && 'info' in this.__swaggerSpec) {
+            const swaggerUi = requireOptional<typeof swaggerUiType>('swagger-ui-express', 'Swagger UI')
             this.express.instance.use(
                 '/docs',
                 swaggerUi.serve,

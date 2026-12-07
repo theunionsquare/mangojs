@@ -8,6 +8,7 @@ BullMQ-based job queue system
 
 ## Classes
 
+<<<<<<< HEAD
 ### Job
 
 Defined in: node\_modules/.pnpm/bullmq@5.66.5/node\_modules/bullmq/dist/esm/classes/job.d.ts:15
@@ -1910,6 +1911,11 @@ Defined in: node\_modules/.pnpm/bullmq@5.66.5/node\_modules/bullmq/dist/esm/clas
 ### QueueClient
 
 Defined in: [packages/core/src/core/queue/QueueClient.ts:20](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueClient.ts#L20)
+=======
+### QueueClient
+
+Defined in: [packages/core/src/core/queue/QueueClient.ts:21](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueClient.ts#L21)
+>>>>>>> origin/main
 
 QueueClient - Wrapper for BullMQ Queue (Producer side)
 Used by API Service to add jobs to queues
@@ -1929,7 +1935,11 @@ No direct BullMQ calls should be made outside this wrapper.
 new QueueClient(redisConfig): QueueClient;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueClient.ts:24](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueClient.ts#L24)
+=======
+Defined in: [packages/core/src/core/queue/QueueClient.ts:25](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueClient.ts#L25)
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -1949,7 +1959,11 @@ Defined in: [packages/core/src/core/queue/QueueClient.ts:24](https://github.com/
 addBulk<T>(queueName, jobs): Promise<string[]>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueClient.ts:71](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueClient.ts#L71)
+=======
+Defined in: [packages/core/src/core/queue/QueueClient.ts:72](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueClient.ts#L72)
+>>>>>>> origin/main
 
 Add multiple jobs to a queue in bulk
 
@@ -1987,7 +2001,11 @@ addJob<T>(
 options?): Promise<string>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueClient.ts:49](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueClient.ts#L49)
+=======
+Defined in: [packages/core/src/core/queue/QueueClient.ts:50](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueClient.ts#L50)
+>>>>>>> origin/main
 
 Add a single job to a queue
 
@@ -2021,7 +2039,11 @@ Add a single job to a queue
 
 ###### Implementation of
 
+<<<<<<< HEAD
 [`IQueueClient`](#iqueueclient).[`addJob`](#addjob-2)
+=======
+[`IQueueClient`](#iqueueclient).[`addJob`](#addjob-1)
+>>>>>>> origin/main
 
 ##### close()
 
@@ -2029,7 +2051,11 @@ Add a single job to a queue
 close(): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueClient.ts:146](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueClient.ts#L146)
+=======
+Defined in: [packages/core/src/core/queue/QueueClient.ts:147](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueClient.ts#L147)
+>>>>>>> origin/main
 
 Close all queue connections
 
@@ -2044,10 +2070,17 @@ Close all queue connections
 ##### getJobStatus()
 
 ```ts
+<<<<<<< HEAD
 getJobStatus(queueName, jobId): Promise<JobStatus>;
 ```
 
 Defined in: [packages/core/src/core/queue/QueueClient.ts:95](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueClient.ts#L95)
+=======
+getJobStatus(queueName, jobId): Promise<JobStatus | null>;
+```
+
+Defined in: [packages/core/src/core/queue/QueueClient.ts:96](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueClient.ts#L96)
+>>>>>>> origin/main
 
 Get the status of a specific job
 
@@ -2063,7 +2096,11 @@ Get the status of a specific job
 
 ###### Returns
 
+<<<<<<< HEAD
 `Promise`\<[`JobStatus`](#jobstatus)\>
+=======
+`Promise`\<[`JobStatus`](#jobstatus) \| `null`\>
+>>>>>>> origin/main
 
 ###### Implementation of
 
@@ -2075,7 +2112,11 @@ Get the status of a specific job
 getQueueStatus(queueName): Promise<QueueStatus>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueClient.ts:121](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueClient.ts#L121)
+=======
+Defined in: [packages/core/src/core/queue/QueueClient.ts:122](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueClient.ts#L122)
+>>>>>>> origin/main
 
 Get queue statistics
 
@@ -2097,7 +2138,11 @@ Get queue statistics
 
 ### QueueManager
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:34](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L34)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:35](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L35)
+>>>>>>> origin/main
 
 QueueManager - Wrapper for BullMQ Worker (Consumer side)
 Used by Worker Service to process jobs from queues
@@ -2113,7 +2158,11 @@ No direct BullMQ calls should be made outside this wrapper.
 new QueueManager(redisConfig): QueueManager;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:40](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L40)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:41](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L41)
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -2136,7 +2185,11 @@ cleanQueue(
 status?): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:306](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L306)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:307](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L307)
+>>>>>>> origin/main
 
 Clean completed/failed jobs from a queue
 
@@ -2164,7 +2217,11 @@ Clean completed/failed jobs from a queue
 close(): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:318](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L318)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:319](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L319)
+>>>>>>> origin/main
 
 Close all workers and connections
 
@@ -2178,7 +2235,11 @@ Close all workers and connections
 getQueueStatus(queueName): Promise<QueueStatus>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:248](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L248)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:249](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L249)
+>>>>>>> origin/main
 
 Get queue status/statistics
 
@@ -2198,7 +2259,11 @@ Get queue status/statistics
 getWorkersStatus(): object[];
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:273](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L273)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:274](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L274)
+>>>>>>> origin/main
 
 Get status of all registered workers
 
@@ -2212,7 +2277,11 @@ Get status of all registered workers
 pauseQueue(queueName): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:290](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L290)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:291](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L291)
+>>>>>>> origin/main
 
 Pause a queue (stops new jobs from being processed)
 
@@ -2232,7 +2301,11 @@ Pause a queue (stops new jobs from being processed)
 register(workerClass): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:72](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L72)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:73](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L73)
+>>>>>>> origin/main
 
 Register a worker class decorated with
 
@@ -2254,7 +2327,11 @@ Register a worker class decorated with
 resumeQueue(queueName): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:298](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L298)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:299](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L299)
+>>>>>>> origin/main
 
 Resume a paused queue
 
@@ -2274,7 +2351,11 @@ Resume a paused queue
 setContainer(container): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:47](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L47)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:48](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L48)
+>>>>>>> origin/main
 
 Set the Inversify container for dependency injection
 
@@ -2294,7 +2375,11 @@ Set the Inversify container for dependency injection
 start(queueName): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:218](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L218)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:219](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L219)
+>>>>>>> origin/main
 
 Start a specific worker by queue name
 
@@ -2314,7 +2399,11 @@ Start a specific worker by queue name
 startAll(): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:192](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L192)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:193](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L193)
+>>>>>>> origin/main
 
 Start all registered workers
 
@@ -2328,7 +2417,11 @@ Start all registered workers
 stop(queueName): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:233](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L233)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:234](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L234)
+>>>>>>> origin/main
 
 Stop a specific worker by queue name
 
@@ -2348,7 +2441,11 @@ Stop a specific worker by queue name
 stopAll(): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/QueueManager.ts:205](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/QueueManager.ts#L205)
+=======
+Defined in: [packages/core/src/core/queue/QueueManager.ts:206](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/QueueManager.ts#L206)
+>>>>>>> origin/main
 
 Stop all registered workers
 
@@ -2360,7 +2457,11 @@ Stop all registered workers
 
 ### IQueueClient
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:134](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L134)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:153](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L153)
+>>>>>>> origin/main
 
 Interface for Queue Client (used by API Service).
 Only responsible for adding jobs to queues - never consumes.
@@ -2373,7 +2474,11 @@ Only responsible for adding jobs to queues - never consumes.
 addBulk<T>(queueName, jobs): Promise<string[]>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:156](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L156)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:175](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L175)
+>>>>>>> origin/main
 
 Add multiple jobs to a queue in bulk
 
@@ -2413,7 +2518,11 @@ addJob<T>(
 options?): Promise<string>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:143](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L143)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:162](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L162)
+>>>>>>> origin/main
 
 Add a single job to a queue
 
@@ -2461,7 +2570,11 @@ Job ID
 close(): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:174](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L174)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:193](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L193)
+>>>>>>> origin/main
 
 Close all connections
 
@@ -2472,10 +2585,17 @@ Close all connections
 ##### getJobStatus()
 
 ```ts
+<<<<<<< HEAD
 getJobStatus(queueName, jobId): Promise<JobStatus>;
 ```
 
 Defined in: [packages/core/src/core/queue/types.ts:163](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L163)
+=======
+getJobStatus(queueName, jobId): Promise<JobStatus | null>;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:182](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L182)
+>>>>>>> origin/main
 
 Get the status of a specific job
 
@@ -2495,7 +2615,11 @@ Job ID
 
 ###### Returns
 
+<<<<<<< HEAD
 `Promise`\<[`JobStatus`](#jobstatus)\>
+=======
+`Promise`\<[`JobStatus`](#jobstatus) \| `null`\>
+>>>>>>> origin/main
 
 ##### getQueueStatus()
 
@@ -2503,7 +2627,11 @@ Job ID
 getQueueStatus(queueName): Promise<QueueStatus>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:169](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L169)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:188](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L188)
+>>>>>>> origin/main
 
 Get queue statistics
 
@@ -2523,7 +2651,11 @@ Name of the queue
 
 ### IQueueWorkerHandler
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:101](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L101)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:120](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L120)
+>>>>>>> origin/main
 
 Interface for queue worker handlers
 
@@ -2541,7 +2673,11 @@ Interface for queue worker handlers
 optional onCompleted(job, result): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:110](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L110)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:129](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L129)
+>>>>>>> origin/main
 
 Called when a job completes successfully
 
@@ -2565,7 +2701,11 @@ Called when a job completes successfully
 optional onFailed(job, error): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:115](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L115)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:134](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L134)
+>>>>>>> origin/main
 
 Called when a job fails
 
@@ -2589,7 +2729,11 @@ Called when a job fails
 optional onProgress(job, progress): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:120](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L120)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:139](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L139)
+>>>>>>> origin/main
 
 Called when job progress is updated
 
@@ -2601,7 +2745,11 @@ Called when job progress is updated
 
 ###### progress
 
+<<<<<<< HEAD
 `number` | `object`
+=======
+[`JobProgress`](#jobprogress-1)
+>>>>>>> origin/main
 
 ###### Returns
 
@@ -2613,7 +2761,11 @@ Called when job progress is updated
 process(job): Promise<any>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:105](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L105)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:124](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L124)
+>>>>>>> origin/main
 
 Process a job from the queue
 
@@ -2629,9 +2781,160 @@ Process a job from the queue
 
 ***
 
+<<<<<<< HEAD
 ### JobData
 
 Defined in: [packages/core/src/core/queue/types.ts:44](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L44)
+=======
+### Job
+
+Defined in: [packages/core/src/core/queue/types.ts:22](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L22)
+
+A job in the queue. Normally jobs are created implicitly when you add one with `Queue.addJob(...)`.
+
+This is a structural subset of BullMQ's `Job`, so these declarations do not require the optional
+`bullmq` types; BullMQ's own `Job` is assignable to it. Cast to BullMQ's `Job` if you need other members.
+
+#### Type Parameters
+
+##### T
+
+`T` = `any`
+
+##### R
+
+`R` = `any`
+
+##### N
+
+`N` *extends* `string` = `string`
+
+#### Properties
+
+##### attemptsMade
+
+```ts
+attemptsMade: number;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:27](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L27)
+
+##### data
+
+```ts
+data: T;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:25](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L25)
+
+##### failedReason
+
+```ts
+failedReason: string;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:31](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L31)
+
+##### id?
+
+```ts
+optional id: string;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:23](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L23)
+
+##### name
+
+```ts
+name: N;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:24](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L24)
+
+##### opts
+
+```ts
+opts: Record<string, any>;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:32](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L32)
+
+##### progress
+
+```ts
+progress: JobProgress;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:29](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L29)
+
+##### queueName
+
+```ts
+queueName: string;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:26](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L26)
+
+##### returnvalue
+
+```ts
+returnvalue: R;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:30](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L30)
+
+##### timestamp
+
+```ts
+timestamp: number;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:28](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L28)
+
+#### Methods
+
+##### log()
+
+```ts
+log(row): Promise<number>;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:34](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L34)
+
+###### Parameters
+
+###### row
+
+`string`
+
+###### Returns
+
+`Promise`\<`number`\>
+
+##### updateProgress()
+
+```ts
+updateProgress(progress): Promise<void>;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:33](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L33)
+
+###### Parameters
+
+###### progress
+
+[`JobProgress`](#jobprogress-1)
+
+###### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### JobData
+
+Defined in: [packages/core/src/core/queue/types.ts:63](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L63)
+>>>>>>> origin/main
 
 Job data structure
 
@@ -2649,7 +2952,11 @@ Job data structure
 data: T;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:46](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L46)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:65](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L65)
+>>>>>>> origin/main
 
 ##### name
 
@@ -2657,7 +2964,11 @@ Defined in: [packages/core/src/core/queue/types.ts:46](https://github.com/theuni
 name: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:45](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L45)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:64](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L64)
+>>>>>>> origin/main
 
 ##### options?
 
@@ -2665,13 +2976,21 @@ Defined in: [packages/core/src/core/queue/types.ts:45](https://github.com/theuni
 optional options: JobOptions;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:47](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L47)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:66](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L66)
+>>>>>>> origin/main
 
 ***
 
 ### JobOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:21](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L21)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:40](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L40)
+>>>>>>> origin/main
 
 Options for adding a job to a queue
 
@@ -2683,7 +3002,11 @@ Options for adding a job to a queue
 optional attempts: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:25](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L25)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:44](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L44)
+>>>>>>> origin/main
 
 Number of retry attempts on failure
 
@@ -2693,7 +3016,11 @@ Number of retry attempts on failure
 optional backoff: object;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:27](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L27)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:46](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L46)
+>>>>>>> origin/main
 
 Backoff strategy for retries
 
@@ -2715,7 +3042,11 @@ type: "fixed" | "exponential";
 optional delay: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:23](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L23)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:42](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L42)
+>>>>>>> origin/main
 
 Delay before the job is processed (ms)
 
@@ -2725,7 +3056,11 @@ Delay before the job is processed (ms)
 optional jobId: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:38](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L38)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:57](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L57)
+>>>>>>> origin/main
 
 Unique job ID (prevents duplicates)
 
@@ -2735,7 +3070,11 @@ Unique job ID (prevents duplicates)
 optional priority: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:32](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L32)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:51](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L51)
+>>>>>>> origin/main
 
 Job priority (lower = higher priority)
 
@@ -2745,7 +3084,11 @@ Job priority (lower = higher priority)
 optional removeOnComplete: number | boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:34](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L34)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:53](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L53)
+>>>>>>> origin/main
 
 Remove job from queue after completion
 
@@ -2755,7 +3098,11 @@ Remove job from queue after completion
 optional removeOnFail: number | boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:36](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L36)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:55](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L55)
+>>>>>>> origin/main
 
 Remove job from queue after failure
 
@@ -2763,7 +3110,11 @@ Remove job from queue after failure
 
 ### JobStatus
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:53](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L53)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:72](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L72)
+>>>>>>> origin/main
 
 Job status information
 
@@ -2775,7 +3126,11 @@ Job status information
 attemptsMade: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:61](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L61)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:80](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L80)
+>>>>>>> origin/main
 
 ##### data
 
@@ -2783,7 +3138,11 @@ Defined in: [packages/core/src/core/queue/types.ts:61](https://github.com/theuni
 data: any;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:58](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L58)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:77](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L77)
+>>>>>>> origin/main
 
 ##### failedReason?
 
@@ -2791,7 +3150,11 @@ Defined in: [packages/core/src/core/queue/types.ts:58](https://github.com/theuni
 optional failedReason: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:60](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L60)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:79](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L79)
+>>>>>>> origin/main
 
 ##### id
 
@@ -2799,7 +3162,11 @@ Defined in: [packages/core/src/core/queue/types.ts:60](https://github.com/theuni
 id: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:54](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L54)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:73](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L73)
+>>>>>>> origin/main
 
 ##### name
 
@@ -2807,7 +3174,11 @@ Defined in: [packages/core/src/core/queue/types.ts:54](https://github.com/theuni
 name: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:55](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L55)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:74](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L74)
+>>>>>>> origin/main
 
 ##### progress
 
@@ -2815,7 +3186,11 @@ Defined in: [packages/core/src/core/queue/types.ts:55](https://github.com/theuni
 progress: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:57](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L57)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:76](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L76)
+>>>>>>> origin/main
 
 ##### returnValue?
 
@@ -2823,7 +3198,11 @@ Defined in: [packages/core/src/core/queue/types.ts:57](https://github.com/theuni
 optional returnValue: any;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:59](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L59)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:78](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L78)
+>>>>>>> origin/main
 
 ##### status
 
@@ -2831,7 +3210,11 @@ Defined in: [packages/core/src/core/queue/types.ts:59](https://github.com/theuni
 status: "waiting" | "active" | "completed" | "failed" | "delayed";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:56](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L56)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:75](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L75)
+>>>>>>> origin/main
 
 ##### timestamp
 
@@ -2839,13 +3222,21 @@ Defined in: [packages/core/src/core/queue/types.ts:56](https://github.com/theuni
 timestamp: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:62](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L62)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:81](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L81)
+>>>>>>> origin/main
 
 ***
 
 ### QueueStatus
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:68](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L68)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:87](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L87)
+>>>>>>> origin/main
 
 Queue status information
 
@@ -2857,7 +3248,11 @@ Queue status information
 active: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:71](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L71)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:90](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L90)
+>>>>>>> origin/main
 
 ##### completed
 
@@ -2865,7 +3260,11 @@ Defined in: [packages/core/src/core/queue/types.ts:71](https://github.com/theuni
 completed: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:72](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L72)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:91](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L91)
+>>>>>>> origin/main
 
 ##### delayed
 
@@ -2873,7 +3272,11 @@ Defined in: [packages/core/src/core/queue/types.ts:72](https://github.com/theuni
 delayed: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:74](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L74)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:93](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L93)
+>>>>>>> origin/main
 
 ##### failed
 
@@ -2881,7 +3284,11 @@ Defined in: [packages/core/src/core/queue/types.ts:74](https://github.com/theuni
 failed: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:73](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L73)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:92](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L92)
+>>>>>>> origin/main
 
 ##### name
 
@@ -2889,7 +3296,11 @@ Defined in: [packages/core/src/core/queue/types.ts:73](https://github.com/theuni
 name: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:69](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L69)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:88](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L88)
+>>>>>>> origin/main
 
 ##### paused
 
@@ -2897,7 +3308,11 @@ Defined in: [packages/core/src/core/queue/types.ts:69](https://github.com/theuni
 paused: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:75](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L75)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:94](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L94)
+>>>>>>> origin/main
 
 ##### waiting
 
@@ -2905,13 +3320,21 @@ Defined in: [packages/core/src/core/queue/types.ts:75](https://github.com/theuni
 waiting: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:70](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L70)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:89](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L89)
+>>>>>>> origin/main
 
 ***
 
 ### QueueWorkerMetadata
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:93](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L93)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:112](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L112)
+>>>>>>> origin/main
 
 Metadata for
 
@@ -2927,7 +3350,11 @@ decorator
 options: WorkerOptions;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:95](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L95)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:114](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L114)
+>>>>>>> origin/main
 
 ##### queueName
 
@@ -2935,13 +3362,21 @@ Defined in: [packages/core/src/core/queue/types.ts:95](https://github.com/theuni
 queueName: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:94](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L94)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:113](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L113)
+>>>>>>> origin/main
 
 ***
 
 ### RedisConfig
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:6](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L6)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:9](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L9)
+>>>>>>> origin/main
 
 Redis connection configuration
 
@@ -2953,7 +3388,11 @@ Redis connection configuration
 optional db: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:10](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L10)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:13](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L13)
+>>>>>>> origin/main
 
 ##### host
 
@@ -2961,7 +3400,11 @@ Defined in: [packages/core/src/core/queue/types.ts:10](https://github.com/theuni
 host: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:7](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L7)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:10](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L10)
+>>>>>>> origin/main
 
 ##### password?
 
@@ -2969,7 +3412,11 @@ Defined in: [packages/core/src/core/queue/types.ts:7](https://github.com/theunio
 optional password: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L9)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:12](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L12)
+>>>>>>> origin/main
 
 ##### port
 
@@ -2977,13 +3424,21 @@ Defined in: [packages/core/src/core/queue/types.ts:9](https://github.com/theunio
 port: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:8](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L8)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:11](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L11)
+>>>>>>> origin/main
 
 ***
 
 ### WorkerOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:81](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L81)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:100](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L100)
+>>>>>>> origin/main
 
 Worker configuration options
 
@@ -2995,7 +3450,11 @@ Worker configuration options
 optional concurrency: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:83](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L83)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:102](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L102)
+>>>>>>> origin/main
 
 Number of concurrent jobs to process
 
@@ -3005,7 +3464,11 @@ Number of concurrent jobs to process
 optional lockDuration: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:85](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L85)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:104](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L104)
+>>>>>>> origin/main
 
 Lock duration for a job (ms)
 
@@ -3015,19 +3478,42 @@ Lock duration for a job (ms)
 optional maxStalledCount: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:87](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L87)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:106](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L106)
+>>>>>>> origin/main
 
 Maximum stalled count before failing
 
 ## Type Aliases
 
+<<<<<<< HEAD
+=======
+### JobProgress
+
+```ts
+type JobProgress = string | boolean | number | object;
+```
+
+Defined in: [packages/core/src/core/queue/types.ts:4](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L4)
+
+Progress value reported by a job (mirrors BullMQ's `JobProgress`).
+
+***
+
+>>>>>>> origin/main
 ### QueueWorkerConstructor()
 
 ```ts
 type QueueWorkerConstructor = (...args) => IQueueWorkerHandler;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/queue/types.ts:126](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/queue/types.ts#L126)
+=======
+Defined in: [packages/core/src/core/queue/types.ts:145](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/queue/types.ts#L145)
+>>>>>>> origin/main
 
 Constructor type for queue worker classes
 

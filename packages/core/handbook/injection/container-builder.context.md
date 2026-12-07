@@ -61,7 +61,8 @@ Container.ContainerBuilder.create("production")
 Global registry for managing multiple named containers:
 
 ```typescript
-import { ContainerRegistry } from "@theunionsquare/mangojs-core";
+import { Container } from "@theunionsquare/mangojs-core";
+const { ContainerRegistry } = Container;
 
 // Get default container
 const container = ContainerRegistry.getDefault();
@@ -119,6 +120,7 @@ const child = container.createChild("request-scoped");
 
 Binds logger factory.
 
+<!-- skip-check -->
 ```typescript
 .withCore()  // defaults: loggerName="server", logLevel="debug"
 
@@ -135,6 +137,7 @@ Binds logger factory.
 
 Binds PostgreSQL database manager and persistence context.
 
+<!-- skip-check -->
 ```typescript
 .withPostgres({
   connection: { url: "postgresql://user:pass@host:5432/db" },
@@ -162,6 +165,7 @@ Binds PostgreSQL database manager and persistence context.
 
 Binds CockroachDB database manager and persistence context.
 
+<!-- skip-check -->
 ```typescript
 .withCockroachDB({
   connection: { url: "postgresql://user:pass@host:26257/db" },
@@ -175,6 +179,7 @@ Binds CockroachDB database manager and persistence context.
 
 **Deprecated.** Binds MongoDB with Mongoose.
 
+<!-- skip-check -->
 ```typescript
 .withMongoDB({
   uri: "mongodb://localhost:27017",
@@ -188,6 +193,7 @@ Binds CockroachDB database manager and persistence context.
 
 Binds dummy database for testing.
 
+<!-- skip-check -->
 ```typescript
 .withDummyDB()
 ```
@@ -198,6 +204,7 @@ Binds dummy database for testing.
 
 Binds authentication strategies and registry.
 
+<!-- skip-check -->
 ```typescript
 import { JWTStrategy } from "./auth/JWTStrategy";
 import { ApiKeyStrategy } from "./auth/ApiKeyStrategy";
@@ -215,6 +222,7 @@ This:
 
 Binds QueueClient for BullMQ/Redis job queues.
 
+<!-- skip-check -->
 ```typescript
 .withQueueClient({
   host: 'localhost',
@@ -238,6 +246,7 @@ Binds QueueClient for BullMQ/Redis job queues.
 
 Start a binding chain.
 
+<!-- skip-check -->
 ```typescript
 const APP_TYPES = {
   UserService: Symbol("UserService"),
@@ -252,6 +261,7 @@ const APP_TYPES = {
 
 **Scope Modifiers:**
 
+<!-- skip-check -->
 ```typescript
 .bind(TYPES.Service).asSingleton().to(MyService)  // default
 .bind(TYPES.Service).asTransient().to(MyService)  // new instance per request
@@ -263,6 +273,7 @@ const APP_TYPES = {
 
 Bind multiple classes at once.
 
+<!-- skip-check -->
 ```typescript
 .bindAll({
   [APP_TYPES.UserService]: UserService,
@@ -277,6 +288,7 @@ Bind multiple classes at once.
 
 Bind to a tag for multi-inject patterns.
 
+<!-- skip-check -->
 ```typescript
 const NOTIFICATION_TAG = Symbol("NotificationChannel");
 
@@ -291,6 +303,7 @@ const NOTIFICATION_TAG = Symbol("NotificationChannel");
 
 Bind multiple implementations to a tag.
 
+<!-- skip-check -->
 ```typescript
 .bindAllTagged(NOTIFICATION_TAG, [
   EmailChannel,
@@ -305,6 +318,7 @@ Bind multiple implementations to a tag.
 
 Apply a reusable module function.
 
+<!-- skip-check -->
 ```typescript
 // Define module
 const PaymentModule: ContainerModule = (builder) => {

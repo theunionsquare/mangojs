@@ -2,7 +2,7 @@ import { inject, injectable } from "inversify";
 import type { IPersistenceContext, Context } from "./types.js";
 import type { IDatabaseManagerFactory } from "../databasemanager/types.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
-import mongoose from "mongoose";
+import type mongoose from "mongoose";
 
 /**
  * CockroachDB persistence context for transaction management.
@@ -11,7 +11,7 @@ import mongoose from "mongoose";
  * within a transaction context.
  */
 @injectable()
-class CockroachPersistenceContext implements IPersistenceContext<mongoose.Connection> {
+class CockroachPersistenceContext implements IPersistenceContext<any> {
     private _databaseManagerFactory!: IDatabaseManagerFactory
 
     public constructor(
@@ -27,7 +27,7 @@ class CockroachPersistenceContext implements IPersistenceContext<mongoose.Connec
      * @param context - Function receiving the mongoose Connection
      * @returns Result of the transaction
      */
-    async inTransaction<R>(context: Context<mongoose.Connection, R>): Promise<R> {
+    async inTransaction<R>(context: Context<any, R>): Promise<R> {
         console.log('Start Cockroach transaction')
         //TO DO: Start transaction and close it once done
         const connection =

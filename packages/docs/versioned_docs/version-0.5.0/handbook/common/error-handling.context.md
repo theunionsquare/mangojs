@@ -74,7 +74,11 @@ public async getUser(req: Request, res: Response): Promise<Response> {
 
 ## Transaction Rollback
 
+<<<<<<< HEAD
 Errors thrown inside `inTransaction()` automatically rollback all changes. See [Service Layer Guide](../service/overview.context.md#3-transaction-management) for transaction patterns.
+=======
+Errors thrown inside `inTransaction()` automatically rollback all changes. See [Service Layer Guide](../service/transactions.context.md) for transaction patterns.
+>>>>>>> origin/main
 
 ---
 

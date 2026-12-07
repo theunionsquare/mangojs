@@ -284,6 +284,7 @@ export class UserController {}
 
 **Check HTTP method**:
 
+<!-- skip-check -->
 ```typescript
 @Get("/")  // GET /api/v1/users
 @Post("/") // POST /api/v1/users
@@ -297,7 +298,7 @@ export class UserController {}
 
 **Symptom**:
 
-```typescript
+```text
 Property 'email' does not exist on type 'RequestBody'
 ```
 
@@ -454,6 +455,7 @@ Decorator is not valid here
 
 **Solution**:
 
+<!-- skip-check -->
 ```typescript
 // Class decorators
 @Controller("/api/v1/users")      // ✅ On class

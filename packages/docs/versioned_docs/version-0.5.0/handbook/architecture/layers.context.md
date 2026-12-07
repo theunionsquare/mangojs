@@ -28,7 +28,11 @@ class UserController {
 }
 ```
 
+<<<<<<< HEAD
 **Full Documentation**: [Controller](../controller/)
+=======
+**Full Documentation**: [Controller](../controller/index.context.md)
+>>>>>>> origin/main
 
 ---
 
@@ -57,7 +61,11 @@ class UserService implements IUserService {
 }
 ```
 
+<<<<<<< HEAD
 **Full Documentation**: [Service](../service/)
+=======
+**Full Documentation**: [Service](../service/index.context.md)
+>>>>>>> origin/main
 
 ---
 
@@ -85,9 +93,17 @@ class User {
 }
 ```
 
+<<<<<<< HEAD
 **Full Documentation**: [Database](../database/overview.context.md)
+=======
+**Full Documentation**: [Database](../database/index.context.md)
+>>>>>>> origin/main
 
 ## Related
 
 - [Onion Architecture](./onion-architecture.context.md) - Architecture overview
+<<<<<<< HEAD
 - [Decorators](./decorators.context.md) - Decorator reference
+=======
+- [Decorators](../decorators/index.context.md) - Decorator reference
+>>>>>>> origin/main

@@ -10,7 +10,15 @@ Dependency injection container (Inversify)
 
 ### ContainerBuilder
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:209](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L209)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:209](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L209)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:209](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L209)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Fluent builder for creating and configuring dependency injection containers.
 
@@ -48,7 +56,15 @@ ContainerBuilder.create("other")
 bind<T>(identifier): BindingBuilder<T>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:251](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L251)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:251](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L251)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:251](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L251)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Start a binding for a service identifier
 
@@ -82,7 +98,15 @@ builder.bind(TYPES.Factory).toFactory(() => new MyClass())
 bindAll(bindings): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:266](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L266)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:266](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L266)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:266](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L266)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Bind multiple classes at once
 
@@ -111,7 +135,15 @@ builder.bindAll({
 bindAllTagged<T>(tag, implementations): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:310](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L310)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:310](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L310)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:310](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L310)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Bind multiple tagged implementations at once
 
@@ -151,7 +183,15 @@ builder.bindAllTagged(AUTH_STRATEGY_TAG, [
 bindTagged<T>(tag, implementation): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:293](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L293)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:293](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L293)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:293](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L293)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Bind a tagged implementation (for multi-inject patterns)
 
@@ -189,7 +229,15 @@ builder
 build(): ContainerManager;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:555](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L555)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:555](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L555)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:553](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L553)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Build and register the configured ContainerManager
 
@@ -203,7 +251,15 @@ Build and register the configured ContainerManager
 setAsDefault(): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:232](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L232)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:232](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L232)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:232](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L232)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Mark this container to be set as the default when built
 
@@ -217,7 +273,15 @@ Mark this container to be set as the default when built
 useModule(module): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:331](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L331)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:331](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L331)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:331](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L331)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Use a custom module to configure bindings
 
@@ -249,7 +313,15 @@ builder.useModule(PaymentModule)
 withAuth(strategies): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:502](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L502)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:502](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L502)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:500](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L500)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Configure authentication with strategies
 
@@ -278,7 +350,15 @@ builder.withAuth([JWTStrategy, ApiKeyStrategy])
 withCockroachDB(options): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:405](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L405)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:405](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L405)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:405](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L405)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Configure CockroachDB database and persistence
 
@@ -307,7 +387,15 @@ builder.withCockroachDB({
 withCore(options?): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:348](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L348)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:348](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L348)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:348](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L348)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Add core framework bindings (logger)
 
@@ -333,7 +421,15 @@ builder.withCore({ loggerName: 'my-app', logLevel: 'info' })
 withDummyDB(): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:475](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L475)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:475](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L475)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:473](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L473)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Configure a dummy/in-memory database (useful for testing)
 
@@ -347,13 +443,25 @@ Configure a dummy/in-memory database (useful for testing)
 builder.withDummyDB()
 ```
 
+<<<<<<< HEAD
 ##### ~~withMongoDB()~~
+=======
+##### withMongoDB()
+>>>>>>> origin/main
 
 ```ts
 withMongoDB(options): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:440](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L440)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:440](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L440)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:438](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L438)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Configure MongoDB database and persistence
 
@@ -367,10 +475,13 @@ Configure MongoDB database and persistence
 
 `this`
 
+<<<<<<< HEAD
 ###### Deprecated
 
 MongoDB support is deprecated. Use PostgreSQL or CockroachDB instead.
 
+=======
+>>>>>>> origin/main
 ###### Example
 
 ```typescript
@@ -386,7 +497,15 @@ builder.withMongoDB({
 withPostgres(options): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:372](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L372)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:372](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L372)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:372](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L372)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Configure PostgreSQL database and persistence
 
@@ -416,7 +535,15 @@ builder.withPostgres({
 withQueueClient(options): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:533](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L533)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:533](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L533)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:531](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L531)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Configure QueueClient with Redis connection
 
@@ -447,7 +574,15 @@ builder.withQueueClient({
 static create(name?, parent?): ContainerBuilder;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:225](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L225)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:225](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L225)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:225](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L225)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Create a new ContainerBuilder
 
@@ -473,7 +608,15 @@ Optional parent container for hierarchical DI
 
 ### ContainerManager
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:19](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L19)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:19](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L19)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:19](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L19)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Wrapper class for an Inversify container.
 
@@ -497,7 +640,15 @@ if (containerManager.isBound(TYPES.MyService)) { ... }
 new ContainerManager(container, name): ContainerManager;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:23](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L23)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:23](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L23)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:23](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L23)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -521,7 +672,15 @@ Defined in: [packages/core/src/core/container/ContainerManager.ts:23](https://gi
 createChild(childName): ContainerManager;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:66](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L66)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:66](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L66)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:66](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L66)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Create a child container
 
@@ -541,7 +700,15 @@ Create a child container
 get<T>(serviceIdentifier, options?): T;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:31](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L31)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:31](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L31)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:31](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L31)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Get a service from this container
 
@@ -571,7 +738,15 @@ Get a service from this container
 getAll<T>(serviceIdentifier, options?): T[];
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:45](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L45)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:45](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L45)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:45](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L45)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Get all services bound to an identifier
 
@@ -601,7 +776,15 @@ Get all services bound to an identifier
 getName(): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:59](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L59)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:59](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L59)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:59](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L59)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Get the container name
 
@@ -615,7 +798,15 @@ Get the container name
 getRawContainer(): Container;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:52](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L52)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:52](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L52)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:52](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L52)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Get the underlying Inversify container
 
@@ -629,7 +820,15 @@ Get the underlying Inversify container
 isBound(serviceIdentifier): boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerManager.ts:38](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L38)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerManager.ts:38](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerManager.ts#L38)
+========
+Defined in: [packages/core/src/core/container/ContainerManager.ts:38](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerManager.ts#L38)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Check if a service is bound
 
@@ -647,7 +846,15 @@ Check if a service is bound
 
 ### CockroachDBOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:76](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L76)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:76](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L76)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:76](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L76)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Options for CockroachDB connection
 
@@ -659,7 +866,15 @@ Options for CockroachDB connection
 connection: CockroachUrl | CockroachConnection;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:77](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L77)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:77](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L77)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:77](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L77)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ##### entities
 
@@ -667,7 +882,15 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:77](https://gi
 entities: any[];
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:78](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L78)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:78](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L78)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:78](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L78)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ##### logging?
 
@@ -675,7 +898,15 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:78](https://gi
 optional logging: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:80](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L80)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:80](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L80)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:80](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L80)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ##### synchronize?
 
@@ -683,13 +914,29 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:80](https://gi
 optional synchronize: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:79](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L79)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:79](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L79)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:79](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L79)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ***
 
 ### CoreOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:48](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L48)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:48](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L48)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:48](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L48)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Options for core module
 
@@ -701,7 +948,15 @@ Options for core module
 optional loggerName: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:50](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L50)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:50](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L50)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:50](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L50)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Logger name (default: 'server')
 
@@ -711,7 +966,15 @@ Logger name (default: 'server')
 optional logLevel: "error" | "debug" | "info" | "warn";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:52](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L52)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:52](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L52)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:52](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L52)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Log level (default: 'debug')
 
@@ -719,7 +982,15 @@ Log level (default: 'debug')
 
 ### MongoDBOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:58](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L58)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:58](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L58)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:58](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L58)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Options for MongoDB connection
 
@@ -731,7 +1002,15 @@ Options for MongoDB connection
 databaseName: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:60](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L60)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:60](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L60)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:60](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L60)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ##### uri
 
@@ -739,13 +1018,29 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:60](https://gi
 uri: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:59](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L59)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:59](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L59)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:59](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L59)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ***
 
 ### PostgresOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:66](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L66)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:66](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L66)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:66](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L66)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Options for Postgres connection
 
@@ -757,7 +1052,15 @@ Options for Postgres connection
 connection: PostgresUrl | PostgresConnection;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:67](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L67)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:67](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L67)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:67](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L67)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ##### entities
 
@@ -765,7 +1068,15 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:67](https://gi
 entities: any[];
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:68](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L68)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:68](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L68)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:68](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L68)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ##### logging?
 
@@ -773,7 +1084,15 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:68](https://gi
 optional logging: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:70](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L70)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:70](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L70)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:70](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L70)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ##### synchronize?
 
@@ -781,7 +1100,15 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:70](https://gi
 optional synchronize: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:69](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L69)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:69](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L69)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:69](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L69)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 ## Type Aliases
 
@@ -791,7 +1118,15 @@ Defined in: [packages/core/src/core/container/ContainerBuilder.ts:69](https://gi
 type ContainerModule = (builder) => void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerBuilder.ts:100](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L100)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:100](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerBuilder.ts#L100)
+========
+Defined in: [packages/core/src/core/container/ContainerBuilder.ts:100](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerBuilder.ts#L100)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Container module function type
 
@@ -817,7 +1152,15 @@ type ServiceIdentifier<TInstance> =
 | AbstractNewable<TInstance>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/types.ts:8](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/types.ts#L8)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/types.ts:8](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/types.ts#L8)
+========
+Defined in: [packages/core/src/core/container/types.ts:8](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/types.ts#L8)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Service identifier for dependency injection.
 Can be a string, symbol, constructor, or abstract constructor.
@@ -838,6 +1181,14 @@ The type of the service instance
 const ContainerRegistry: ContainerRegistryImpl;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/container/ContainerRegistry.ts:104](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerRegistry.ts#L104)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Container/index.md
+Defined in: [packages/core/src/core/container/ContainerRegistry.ts:104](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/container/ContainerRegistry.ts#L104)
+========
+Defined in: [packages/core/src/core/container/ContainerRegistry.ts:104](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/container/ContainerRegistry.ts#L104)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Container/index.md
+>>>>>>> origin/main
 
 Singleton instance

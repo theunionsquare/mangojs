@@ -1,4 +1,5 @@
-import { Queue } from "bullmq";
+import type { Queue } from "bullmq";
+import { loadBullMQ } from "./bullmq.js";
 import { injectable } from "inversify";
 import type {
   IQueueClient,
@@ -30,7 +31,7 @@ export class QueueClient implements IQueueClient {
      */
     private getQueue(queueName: string): Queue {
         if (!this.queues.has(queueName)) {
-            const queue = new Queue(queueName, {
+            const queue = new (loadBullMQ().Queue)(queueName, {
                 connection: {
                     host: this.redisConfig.host,
                     port: this.redisConfig.port,

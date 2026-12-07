@@ -9,6 +9,6 @@ export interface AuthUserBase {
 }
 
 export interface AuthUser extends AuthUserBase {
-  userType: enums.AuthUserType;
+  userType: string;
   status: enums.UserStatus | enums.AdminUserStatus | enums.PartnerUserStatus;
 }

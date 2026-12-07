@@ -188,18 +188,17 @@ Container.ContainerBuilder.create()
 ```typescript
 import "reflect-metadata";
 import "./inversify.config"; // Initialize container first
-import { ServerBuilder, Container } from "@theunionsquare/mangojs-core";
+import { Builders } from "@theunionsquare/mangojs-core";
+const { ServerBuilder } = Builders;
 import { routes } from "./routes";
 
 async function bootstrap() {
-  const server = new ServerBuilder()
-    .setContainer(Container.ContainerRegistry.getDefault())
+  const server = await new ServerBuilder()
     .setPort(3000)
-    .registerControllers(routes)
+    .setRoutes(routes)
     .build();
 
-  await server.start();
-  console.log("Server running on http://localhost:3000");
+  server.run(); // listens on the configured port
 }
 
 bootstrap();

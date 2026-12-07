@@ -10,7 +10,15 @@ Builder patterns
 
 ### ServerBuilder
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:37](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L37)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:37](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L37)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:38](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L38)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 ServerBuilder - Builder pattern for Express HTTP server configuration.
 
@@ -40,7 +48,15 @@ server.run()
 new ServerBuilder(): ServerBuilder;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:51](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L51)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:51](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L51)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:52](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L52)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 ###### Returns
 
@@ -51,10 +67,23 @@ Defined in: [packages/core/src/core/builders/ServerBuilder.ts:51](https://github
 ##### express
 
 ```ts
+<<<<<<< HEAD
 express: ApplicationExpress;
 ```
 
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:49](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L49)
+=======
+express: 
+  | ApplicationExpress
+  | undefined;
+```
+
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:49](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L49)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:50](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L50)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 #### Methods
 
@@ -64,7 +93,15 @@ Defined in: [packages/core/src/core/builders/ServerBuilder.ts:49](https://github
 build(): Promise<ServerBuilder>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:78](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L78)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:78](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L78)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:79](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L79)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Build the server with all configured options.
 Must be called before run().
@@ -79,7 +116,15 @@ Must be called before run().
 enableSwagger(enable): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:199](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L199)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:199](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L199)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:201](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L201)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Enable or disable Swagger documentation.
 
@@ -101,7 +146,15 @@ Whether to enable Swagger UI at /docs
 expressUse(handler): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:69](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L69)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:69](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L69)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:70](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L70)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Add an Express middleware handler.
 
@@ -120,16 +173,34 @@ Express middleware function
 ##### getScheduleRegistry()
 
 ```ts
+<<<<<<< HEAD
 getScheduleRegistry(): ScheduleRegistry;
 ```
 
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:182](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L182)
+=======
+getScheduleRegistry(): 
+  | ScheduleRegistry
+  | undefined;
+```
+
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:182](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L182)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:184](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L184)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Get the schedule registry instance.
 
 ###### Returns
 
+<<<<<<< HEAD
 [`ScheduleRegistry`](../Scheduler/index.md#scheduleregistry)
+=======
+  \| [`ScheduleRegistry`](../Scheduler/index.md#scheduleregistry)
+  \| `undefined`
+>>>>>>> origin/main
 
 ##### run()
 
@@ -137,7 +208,15 @@ Get the schedule registry instance.
 run(): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:58](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L58)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:58](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L58)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:59](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L59)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Start the HTTP server and begin listening for requests.
 
@@ -151,7 +230,15 @@ Start the HTTP server and begin listening for requests.
 setCheck(check): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:138](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L138)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:138](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L138)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:140](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L140)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set pre-flight check handler.
 
@@ -173,7 +260,15 @@ Application pre-check instance
 setName(name): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:156](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L156)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:156](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L156)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:158](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L158)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set the server name for logging.
 
@@ -195,7 +290,15 @@ Server name
 setPort(port): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:147](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L147)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:147](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L147)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:149](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L149)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set the server port.
 
@@ -217,7 +320,15 @@ Port number to listen on
 setRoutes(routes): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:165](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L165)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:165](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L165)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:167](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L167)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set controller classes for route registration.
 
@@ -241,7 +352,15 @@ Array of controller classes decorated with
 setSecurityHeaders(options): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:222](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L222)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:222](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L222)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:224](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L224)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Configure HTTP security headers (CSP, HSTS, X-Frame-Options, etc.).
 Applied by default with a strict policy even if this is never called —
@@ -268,7 +387,15 @@ Security header overrides, or `false` to disable
 setSwaggerSpec(swaggerSpec): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:208](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L208)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:208](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L208)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:210](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L210)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set the Swagger/OpenAPI specification.
 
@@ -290,7 +417,15 @@ OpenAPI specification object
 setTasks(tasks): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:174](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L174)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:174](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L174)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:176](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L176)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set scheduled task classes.
 
@@ -314,7 +449,15 @@ Array of task classes decorated with
 setUserAuthentication(enable): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/ServerBuilder.ts:190](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L190)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:190](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/ServerBuilder.ts#L190)
+========
+Defined in: [packages/core/src/core/builders/ServerBuilder.ts:192](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/ServerBuilder.ts#L192)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Enable or disable user authentication middleware.
 
@@ -334,7 +477,15 @@ Whether to enable authentication
 
 ### WorkerBuilder
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:22](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L22)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:22](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L22)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:22](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L22)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 WorkerBuilder - Builder for Worker Service
 Similar to ServerBuilder but for queue workers
@@ -360,7 +511,15 @@ workerBuilder.run()
 new WorkerBuilder(): WorkerBuilder;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:30](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L30)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:30](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L30)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:30](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L30)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 ###### Returns
 
@@ -374,7 +533,15 @@ Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:30](https://github
 build(): Promise<WorkerBuilder>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:60](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L60)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:60](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L60)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:60](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L60)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Build the worker service
 
@@ -385,16 +552,31 @@ Build the worker service
 ##### getQueueManager()
 
 ```ts
+<<<<<<< HEAD
 getQueueManager(): QueueManager;
 ```
 
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:139](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L139)
+=======
+getQueueManager(): QueueManager | undefined;
+```
+
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:139](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L139)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:139](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L139)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Get the queue manager instance
 
 ###### Returns
 
+<<<<<<< HEAD
 [`QueueManager`](../Queue/index.md#queuemanager)
+=======
+[`QueueManager`](../Queue/index.md#queuemanager) \| `undefined`
+>>>>>>> origin/main
 
 ##### run()
 
@@ -402,7 +584,15 @@ Get the queue manager instance
 run(): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:35](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L35)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:35](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L35)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:35](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L35)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Start the worker service
 
@@ -416,7 +606,15 @@ Start the worker service
 setCheck(check): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:99](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L99)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:99](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L99)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:99](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L99)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set pre-check handler
 
@@ -436,7 +634,15 @@ Set pre-check handler
 setContainer(container): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:131](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L131)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:131](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L131)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:131](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L131)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set Inversify container for dependency injection
 
@@ -456,7 +662,15 @@ Set Inversify container for dependency injection
 setName(name): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:107](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L107)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:107](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L107)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:107](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L107)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set the worker service name
 
@@ -476,7 +690,15 @@ Set the worker service name
 setRedisConfig(config): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:115](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L115)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:115](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L115)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:115](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L115)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set Redis configuration
 
@@ -496,7 +718,15 @@ Set Redis configuration
 setWorkers(workers): this;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:123](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L123)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:123](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L123)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:123](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L123)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Set worker classes to register
 
@@ -516,7 +746,15 @@ Set worker classes to register
 shutdown(): Promise<void>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:89](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L89)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Builders/index.md
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:89](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/builders/WorkerBuilder.ts#L89)
+========
+Defined in: [packages/core/src/core/builders/WorkerBuilder.ts:89](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/builders/WorkerBuilder.ts#L89)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Builders/index.md
+>>>>>>> origin/main
 
 Gracefully shutdown all workers
 

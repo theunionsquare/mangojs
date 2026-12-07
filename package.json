@@ -7,9 +7,6 @@
     "type": "git",
     "url": "https://github.com/theunionsquare/mangojs.git"
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  },
   "scripts": {
     "build": "pnpm --filter @theunionsquare/mangojs-core build",
     "build:docs": "pnpm --filter @mangojs/docs build",
@@ -29,7 +26,7 @@
   "author": "",
   "license": "MIT",
   "engines": {
-    "node": ">=23.0.0",
+    "node": ">=22.0.0",
     "pnpm": ">=10.0.0"
   },
   "packageManager": "pnpm@10.0.0",

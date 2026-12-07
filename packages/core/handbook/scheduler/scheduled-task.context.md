@@ -189,6 +189,7 @@ export class MyTask extends ScheduledTask {
 
 ## Complete Example
 
+<!-- skip-types -->
 ```typescript
 import {
   Schedule,
@@ -220,7 +221,7 @@ export class NightlyCleanupTask extends Scheduler.ScheduledTask {
   private metrics: CleanupMetrics;
 
   onStart(): void {
-    this.logger = this.loggerFactory.createLogger('NightlyCleanup');
+    this.logger = this.loggerFactory.getLogger();
     this.startTime = new Date();
     this.logger.info('Starting nightly cleanup');
   }
@@ -320,6 +321,6 @@ export class RetryAwareTask extends ScheduledTask {
 ## Related
 
 - [Decorators](./decorators.context.md) - `@Schedule` decorator
-- [Schedule Registry](./schedule-registry.context.md) - Managing tasks
+- [Schedule Registry](./server-builder-schedule.context.md) - Managing tasks
 - [Types Reference](./types.context.md) - Full type definitions
 - [Examples](./examples.context.md) - More usage patterns

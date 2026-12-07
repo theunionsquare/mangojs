@@ -12,14 +12,14 @@
 </p>
 
 <p align="center">
-  <code>~3kb</code> core size &nbsp;•&nbsp; <code>1ms</code> routing &nbsp;•&nbsp; <code>100%</code> TypeScript
+  Written in TypeScript (strict mode) &nbsp;•&nbsp; ships <code>.d.ts</code> &nbsp;•&nbsp; ESM-only &nbsp;•&nbsp; Status: 0.x, API may change
 </p>
 
 ---
 
 ## Why MangoJS?
 
-MangoJS is designed for the AI era. Describe your services in plain English, and let AI generate production-ready code following battle-tested patterns.
+MangoJS is designed for the AI era. Describe your services in plain English, and let an AI assistant generate code that follows the framework's documented patterns.
 
 ```
 "Create a user authentication service with JWT tokens and role-based permissions"
@@ -36,8 +36,8 @@ MangoJS + AI = Complete service architecture with controllers, services, and dat
 | **AI-First Development**  | Built-in handbook and patterns optimized for AI code generation |
 | **Onion Architecture**    | Clean separation: Controllers → Services → Database             |
 | **Dependency Injection**  | Powered by Inversify for testable, maintainable code            |
-| **Type Safety**           | 100% TypeScript with strict typing throughout                   |
-| **Database Agnostic**     | Use any database with TypeORM integration                       |
+| **Type Safety**           | Written in TypeScript, ships type declarations                  |
+| **Databases**             | Factories for PostgreSQL, CockroachDB and MongoDB (Mongoose) |
 | **Production Ready**      | Auto-generated Swagger docs, error handling, logging            |
 | **Microservice Patterns** | Distributed systems support out of the box                      |
 | **Built-in Auth**         | Decorators for authentication and permissions                   |
@@ -119,6 +119,25 @@ your-app/
 ```
 
 ---
+
+## Requirements
+
+Node.js 22 or newer. Import `reflect-metadata` once, before any file that uses MangoJS decorators (`import "reflect-metadata";`). See the root README for the support policy.
+
+## Supported databases
+
+Connection factories exist for **PostgreSQL**, **CockroachDB** (both via TypeORM) and **MongoDB** (Mongoose, plus an embedded in-memory MongoDB for development). MySQL, SQLite and other databases have no factory and are not documented. The factories are currently covered by type checking only, not integration tests.
+
+## Status
+
+MangoJS is pre-1.0 (0.x): the public API may change between minor versions. The package is ESM-only (`"type": "module"`).
+
+## When not to use MangoJS
+
+- You need a CommonJS build or a non-ESM toolchain.
+- You need an HTTP layer other than Express, or a database without a factory here (see supported databases above).
+- You need a stable, frozen API today: the 0.x line still introduces breaking changes.
+- You need published benchmark numbers: none are claimed, routing is Express's.
 
 ## Documentation
 

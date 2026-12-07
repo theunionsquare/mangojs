@@ -1,0 +1,5 @@
+{
+  "id": "create-item",
+  "prompt": "Add POST /api/v1/items that accepts a JSON body { \"name\": string }. A non-empty name responds 201 with { ok: true, data: { id, name } } (id is a number you assign). A missing or empty name must respond 400 using MangoJS's APIError and errorHandler with errorCode \"VALIDATION-ERROR\". Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": { "method": "POST", "path": "/api/v1/items", "body": {}, "status": 400, "json": { "ok": false, "errorCode": "VALIDATION-ERROR" } }
+}

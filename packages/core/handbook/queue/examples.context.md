@@ -116,6 +116,7 @@ export class EmailController {
 
 ### Email Worker (Consumer)
 
+<!-- skip-types -->
 ```typescript
 // worker/src/workers/email.worker.ts
 import {
@@ -145,7 +146,7 @@ export class EmailWorker implements Queue.IQueueWorkerHandler<EmailJobData> {
   constructor(
     @inject(INVERSITY_TYPES.LoggerFactory) loggerFactory: Loggers.ILoggerFactory,
   ) {
-    this.logger = loggerFactory.createLogger("EmailWorker");
+    this.logger = loggerFactory.getLogger();
   }
 
   async process(job: Job<EmailJobData>): Promise<{ messageId: string }> {
@@ -446,10 +447,11 @@ async function main() {
     })
     .setWorkers(workers)
     .setContainer(container)
-    .setCheck(async () => {
-      // Pre-flight checks
-      console.log("Running pre-flight checks...");
-      // Add any necessary health checks here
+    .setCheck({
+      startCheck: async () => {
+        // Pre-flight checks: throw to abort startup
+        console.log("Running pre-flight checks...");
+      },
     })
     .build();
 

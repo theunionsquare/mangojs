@@ -1,0 +1,13 @@
+{
+  "id": "sum-validation",
+  "prompt": "Add GET /api/v1/sum?a=<number>&b=<number> responding 200 with { ok: true, result: a + b }. If a or b is missing or not a number, respond 400 using MangoJS's APIError and errorHandler with errorCode \"VALIDATION-ERROR\". Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": {
+    "method": "GET",
+    "path": "/api/v1/sum?a=2",
+    "status": 400,
+    "json": {
+      "ok": false,
+      "errorCode": "VALIDATION-ERROR"
+    }
+  }
+}

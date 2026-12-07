@@ -1,15 +1,14 @@
 import { inject, injectable } from "inversify";
 import { IDatabaseManagerFactory } from "./types.js";
-import mongoose, { Mongoose } from "mongoose";
+import type mongoose from "mongoose";
+import type { Mongoose } from "mongoose";
+import { requireOptional } from "../utils/optionalDependency.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
 import { Loggers } from "../index.js";
 import { ConnectionError } from "../errors/databaseErrors.js";
 
 /**
  * Mongoose database manager factory for MongoDB connections.
- *
- * @deprecated This class will be removed in a future version.
- * Use PostgresDBManagerFactory or CockRoachDBManagerFactory instead.
  */
 @injectable()
 export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
@@ -36,13 +35,15 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
 
   dbConnection(): void {}
 
-  async getConnection(): Promise<Mongoose> {
+  async getConnection(): Promise<any> {
+    // Outside the try: a missing peer must surface as such, not as a connection failure
+    const m = requireOptional<typeof mongoose>("mongoose", "MongoDB support");
     try {
       this.logger.debug(
         { mongoURI: this.mongoURI, mongoDB: this.databaseName },
         "MONGOOSE-START-CONNECTION"
       );
-      const connection = await mongoose.connect(
+      const connection = await m.connect(
         `${this.mongoURI}/${this.databaseName}`,
         this.connectOptions
       );
@@ -57,6 +58,7 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
   }
 
   async getStatus() {
-    return mongoose.STATES[mongoose.connection.readyState];
+    const m = requireOptional<typeof mongoose>("mongoose", "MongoDB support");
+    return m.STATES[m.connection.readyState];
   }
 }

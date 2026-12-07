@@ -32,5 +32,3 @@ export { MongoosePersistenceContext } from "./PersistenceContext.mongoose.js";
 export { PostgresPersistenceContext } from "./PersistenceContext.postgres.js";
 export { DummyPersistenceContext } from "./PersistenceContext.dummy.js";
 
-/** @deprecated Use MongoosePersistenceContext instead */
-export { PersistenceContext2 } from "./PersistenceContext.js";

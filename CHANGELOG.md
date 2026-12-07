@@ -1,0 +1,73 @@
+# Changelog
+
+All notable changes to `@theunionsquare/mangojs-core`. Format based on
+[Keep a Changelog](https://keepachangelog.com/); versions follow SemVer (0.x: API may change).
+
+## [Unreleased]
+
+- Fixed (#84): the sources and tests of `create-mangojs`, `@theunionsquare/mangojs-mcp` and `@theunionsquare/eslint-plugin-mangojs` (and the evals scoring test) were never committed because the root `.gitignore` ignored every `*.js`. The blanket `*.js`, `*.d.ts`, `*.test.js` and `*.spec.js` rules are removed (stray compiler output next to `packages/core/src` stays ignored). New guard `scripts/check-package-files.mjs` (bin/main/exports exist, test globs match files) and a `clean-clone` CI job (install without ENOENT, `pnpm -r test`, eval reference run).
+- New route decorators `@Patch`, `@Head` and `@Options` (and `Methods.PATCH/HEAD/OPTIONS`) (#87). `@Patch` works with `@Use`, auth and rate limiting like the other verbs. Express already answers HEAD from a `@Get` route, so `@Head` is only for custom handlers (declare it before the `@Get`); MangoJS has no CORS module, `@Options` is for custom handling. New eval task `partial-update-patch`.
+- Root `docs/` folder with a redirect page and `.nojekyll` so the repository's GitHub Pages build (source: `/docs`) stops failing; it redirects to mangojs.tech/docs (#56).
+- Handbook snippets that import from the package are now type-checked against the built API (`check:handbook-types`, ratchet; #58 child 6). It found and this release fixes documentation that used nonexistent APIs: `ServerBuilder`/`ContainerRegistry`/`AuthConfig`/`ScheduledTask` imported from the package root, `getLogger(name)`, `setControllers`/`registerControllers` (the API is `setRoutes`), `setContainer` on `ServerBuilder`, `server.start()`/`server.shutdown()` (use `build()` then `run()`), `setCheck(fn)` (takes `{ startCheck }`). `IPersistenceContext` now defaults its type parameter to `any`, so the documented `inTransaction(async (em: EntityManager) => ...)` compiles under `strict`.
+- New private workspace package `@mangojs/evals` (#58, child 1): eval harness scoring an assistant's change on compile + layering + behaviour; 13 tasks, reference solutions pass 13/13. No assistant results yet (needs an API key and a decision on cost). The generated starter now reads `PORT`.
+- `create-mangojs` gains per-file generators `mangojs-g controller|service|entity|worker <name>` (#58); the MCP `scaffold` tool now shares this code and supports `worker`.
+- MCP server gains `validate_project` (#58); the layering check is shared with the ESLint plugin (`checkSource` export).
+- Benchmark now also measures NestJS (Express adapter) (#58); about 0.9x MangoJS throughput on a hello endpoint in the documented run.
+- New workspace package `create-mangojs` (#58, child 2): `npm create mangojs <dir>` scaffolds a layered service plus `CLAUDE.md`, `AGENTS.md` and `.cursor/rules` pointing at the packaged handbook. Verified: the generated project compiles strict against the packed core tarball and serves a request. Not published yet; `mangojs g ...` per-file generators are available as the MCP `scaffold` tool only.
+- New workspace package `@theunionsquare/mangojs-mcp` (#58, child 3): MCP server with `list_handbook_topics`, `get_handbook_topic`, `get_api_surface` (reads `mangojs.manifest.json`) and `scaffold`. Not published yet.
+- Optional integration tests against real Redis (`REDIS_URL`), MongoDB (`MONGO_URL`) and PostgreSQL (`PG_URL`), skipped when unset, plus an optional non-blocking `integration` CI job with service containers (#65). Fixed `test`/`test:coverage` globs to be quoted so Node expands them (the shell expansion silently narrowed the run as soon as `test/<dir>/*.test.ts` existed).
+- New workspace package `@theunionsquare/eslint-plugin-mangojs` (#58, child 4): rule `mangojs/layering` enforces Controllers -> Services -> Entities on relative imports. Not published yet.
+- Unit tests for `@QueueWorker`, `QueueClient` lifecycle and the database factories (#65); coverage gate raised to 69%.
+- Benchmark now includes a plain Fastify reference (#58): about 3x MangoJS throughput on a hello endpoint, documented in `benchmark/README.md`. NestJS is still missing.
+- Tests for routing/controllers, error wire format, JWT auth and the scheduler registry (#53); line-coverage gate (68%, ratchet upward) in `test:coverage`. Queue and database-manager tests tracked in #65.
+- Fixed: stacking several `@Use` middlewares on one handler silently kept only the last; `JWTStrategy.verifyToken` now honours issuer, audience, clock tolerance and `ignoreExpiration` like `authenticate`; the route table is no longer printed when `MANGOJS_SILENT_ROUTES` or the node test runner is active (it corrupted test-runner output, the cause of the earlier flaky `uncaughtException`).
+- Every optional peer is now smoke-tested (#54): the packed-tarball test asserts an actionable "install X" error for each absent peer (bullmq, swagger-ui-express, ioredis, mongoose, typeorm) and then installs all six at their declared ranges and checks they load (CJS `require` for bullmq/ioredis/mongoose/node-schedule/swagger-ui-express, `import()` for ESM-only typeorm 1.x), serve `/docs/`, and schedule. Fixed: a missing `mongoose`/`typeorm` was reported as "Can't connect" (and the Postgres/Cockroach path crashed on the logger lookup); it now throws the install hint.
+- Published `.d.ts` files no longer import the optional peers' types (#57): `Queue.Job`/`JobProgress` and the scheduler job handle are local structural types, and `inTransaction` contexts/`getConnection()` of the Postgres, Cockroach and Mongoose classes are typed `any` (annotate your callback, e.g. `(em: EntityManager) => ...`, to keep full typing). A strict TypeScript consumer without the peers compiles without `skipLibCheck`. `@types/jsonwebtoken` moved to `devDependencies`.
+- The package now compiles with `"strict": true` (no `noImplicitAny` / `strictPropertyInitialization` overrides) (#51). `IQueueWorkerHandler.onProgress` takes BullMQ's `JobProgress` (a superset of the previous `number | object`).
+
+## [0.5.0] - 2026-12-05
+
+Breaking release. 0.4.4 was never published; its fixes ship here (see "Fixes and tooling" below).
+
+### Breaking: removal of deprecated exports (#17)
+
+Removed (#17):
+
+| Removed | Replacement |
+|---|---|
+| root `Databases`, `BaseRepository` | TypeORM repositories with `PostgresDBManagerFactory`/`CockRoachDBManagerFactory` |
+| root `Mappers` | `BaseMapper` from `Utils` |
+| root `IPersistenceContext`, `PersistenceContext2` (and `persistence/PersistenceContext`) | `Persistence.IPersistenceContext`, `MongoosePersistenceContext` |
+| root `Request`/`Response`, `Types.v1` | `Types.api.Request` / `Types.api.Response` |
+| `Clients` (`ClientAPI`) | use `axios` directly |
+| `EmailServiceBrevo`, `EmailServiceDummy`, `IEmailService` | `BrevoProvider`/`DummyProvider` with `EmailServiceFactory`, `IEmailProvider` |
+| `Errors.DecoratorErrors`, `Errors.utils` | `AuthorizationError`; native `instanceof Error` |
+| `loggedMethod` decorator | the `Loggers` module |
+| `ControllerInterface`, `ExpressDecoratorFunction`, `randomString` | decorators; Express types; `generateRandomString` |
+| `INVERSITY_TYPES.AuthorizationContext` token | `INVERSITY_TYPES.AuthStrategyRegistry` |
+| re-export shims (`Context.generics`, `IPersistenceContext`, `IQueueClient`, `queue/decorators`, `scheduler/schedule.decorator`, `IEmailProvider`) | the module `types.js` / `decorators/*` |
+
+Also removed (#17): the `Types.enums.AuthUserType` enum (use plain strings; `RequiresAccess`, `ClassHasUserType` and `IAuthUser.userType` accept any string), `databases/` (`IRead`, `IWrite`, `BaseRepository`, `MongoSetUpDatabaseAction`), the `loggers/ILoggerFactory` shim.
+
+Deprecations retracted: `INVERSITY_TYPES` (primary DI token export), `Types.apiResponses` (real error wire format), the Mongoose/Embedded/Dummy DB managers and `ContainerBuilder.withMongo` (MongoDB through Mongoose is the supported Mongo path), `SetUpDatabaseAction`. No `@deprecated` symbol remains in `src`.
+
+Removed so far (#9): `MongoDBEntityManagerFactory` and the direct `mongodb` dependency. MongoDB is now accessed only through Mongoose, so a single driver is installed. Migration: use `MongooseDBManagerFactory`.
+
+Changed (#10, slices 1-2): `bullmq`, `node-schedule`, `swagger-ui-express`, `typeorm`, `mongoose` and `ioredis` are now optional peer dependencies, loaded lazily with an actionable error. Install the ones you use (queues, `@Schedule`, Swagger UI, Postgres/Cockroach, MongoDB, Redis rate limiting). Apps that use `QueueClient`, `QueueManager` or `WorkerBuilder` must `npm install bullmq`; others no longer install it. Packed install of a minimal app: 110 packages / 22 MB (was ~250 / 126 MB). (Update: since #57 the declarations no longer import any peer types, so `skipLibCheck` is not needed.)
+
+Open before removal: several handbook pages (database, queue, quick-start) still show `Databases.*`/`Mappers.*`; update them first.
+
+### Fixes and tooling (formerly planned as 0.4.4)
+
+#### Fixed
+- `JWTStrategy` threw under ESM because it used `require()` (#6).
+- `ScheduleRegistry`/`TaskRunner` threw `__dirname is not defined`; `task.worker.js` is now shipped (#6).
+- Removed leftover debug logging of the JWT payload.
+
+#### Changed
+- `engines.node` is now `>=22` (#13).
+- `typeorm` bumped to 1.x; removed unused dependencies (`passport`, `swagger-jsdoc`, `cookie-parser`, `cookie-session`, `dotenv`, `openapi-types`) (#7, #8).
+- `exports` lists `types` first.
+
+#### Added
+- CI (Node 22/24), packed-tarball smoke test, `knip`, `publint`, `attw`.

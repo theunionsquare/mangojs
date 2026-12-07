@@ -320,6 +320,10 @@ export class RetryAwareTask extends ScheduledTask {
 ## Related
 
 - [Decorators](./decorators.context.md) - `@Schedule` decorator
+<<<<<<< HEAD
 - [Schedule Registry](./schedule-registry.context.md) - Managing tasks
+=======
+- [Schedule Registry](./server-builder-schedule.context.md) - Managing tasks
+>>>>>>> origin/main
 - [Types Reference](./types.context.md) - Full type definitions
 - [Examples](./examples.context.md) - More usage patterns

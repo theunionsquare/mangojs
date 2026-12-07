@@ -10,7 +10,15 @@ Utility functions and base classes
 
 ### MetadataKeys
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:1](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L1)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:1](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L1)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:1](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L1)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 #### Enumeration Members
 
@@ -20,7 +28,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:1](https://github.com
 AUTHENTICATION_HANDLERS: "auth:authentication";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:14](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L14)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:14](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L14)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:14](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L14)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### AUTHORIZATION
 
@@ -28,7 +44,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:14](https://github.co
 AUTHORIZATION: "server:authorization";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:11](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L11)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:11](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L11)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:11](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L11)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### AUTHORIZATION\_OR\_MODE
 
@@ -36,7 +60,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:11](https://github.co
 AUTHORIZATION_OR_MODE: "server:authorization:or_mode";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L12)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L12)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:12](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L12)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### AUTHORIZATION\_VALIDATORS
 
@@ -44,7 +76,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:12](https://github.co
 AUTHORIZATION_VALIDATORS: "server:authorization:validators";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:13](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L13)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:13](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L13)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:13](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L13)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### BASE\_PATH
 
@@ -52,7 +92,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:13](https://github.co
 BASE_PATH: "express:base_path";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:3](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L3)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:3](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L3)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:3](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L3)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### EXPRESS\_USE\_HANDLERS
 
@@ -60,7 +108,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:3](https://github.com
 EXPRESS_USE_HANDLERS: "express:handlers";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:7](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L7)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:7](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L7)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:7](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L7)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### MIDDLEWARE
 
@@ -68,7 +124,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:7](https://github.com
 MIDDLEWARE: "express:middleware";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L9)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L9)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:9](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L9)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### ROUTERS
 
@@ -76,7 +140,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:9](https://github.com
 ROUTERS: "express:routers";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L5)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L5)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:5](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L5)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### SCHEDULE\_CRON
 
@@ -84,7 +156,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:5](https://github.com
 SCHEDULE_CRON: "scheduler:cron";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:16](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L16)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:16](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L16)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:16](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L16)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### SCHEDULE\_METADATA
 
@@ -92,7 +172,15 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:16](https://github.co
 SCHEDULE_METADATA: "scheduler:metadata";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:18](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L18)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:18](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L18)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:18](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L18)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### SCHEDULE\_OPTIONS
 
@@ -100,13 +188,29 @@ Defined in: [packages/core/src/core/utils/metadata.keys.ts:18](https://github.co
 SCHEDULE_OPTIONS: "scheduler:options";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/metadata.keys.ts:17](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L17)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:17](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/metadata.keys.ts#L17)
+========
+Defined in: [packages/core/src/core/utils/metadata.keys.ts:17](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/metadata.keys.ts#L17)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ## Classes
 
 ### `abstract` BaseMapper
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/base.mapper.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L5)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/base.mapper.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L5)
+========
+Defined in: [packages/core/src/core/utils/base.mapper.ts:5](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/base.mapper.ts#L5)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Base mapper class for bidirectional entity-DTO transformation
 Provides generic mapping functionality that can be extended by specific mappers
@@ -141,7 +245,15 @@ new BaseMapper<Entity, DTO>(): BaseMapper<Entity, DTO>;
 abstract fromDTO(dto): Partial<Entity>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/base.mapper.ts:18](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L18)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/base.mapper.ts:18](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L18)
+========
+Defined in: [packages/core/src/core/utils/base.mapper.ts:18](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/base.mapper.ts#L18)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Maps a DTO to its entity representation
 
@@ -165,7 +277,15 @@ The mapped entity (partial or complete depending on implementation)
 fromDTOList(dtos): Partial<Entity>[];
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/base.mapper.ts:34](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L34)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/base.mapper.ts:34](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L34)
+========
+Defined in: [packages/core/src/core/utils/base.mapper.ts:34](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/base.mapper.ts#L34)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Maps an array of DTOs to their entity representations
 
@@ -186,10 +306,21 @@ Array of mapped entities
 ##### fromDTOOrNull()
 
 ```ts
+<<<<<<< HEAD
 fromDTOOrNull(dto): Partial<Entity>;
 ```
 
 Defined in: [packages/core/src/core/utils/base.mapper.ts:52](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L52)
+=======
+fromDTOOrNull(dto): Partial<Entity> | null;
+```
+
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/base.mapper.ts:52](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L52)
+========
+Defined in: [packages/core/src/core/utils/base.mapper.ts:52](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/base.mapper.ts#L52)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Maps a single DTO to entity, returning null if DTO is null/undefined
 
@@ -197,6 +328,7 @@ Maps a single DTO to entity, returning null if DTO is null/undefined
 
 ###### dto
 
+<<<<<<< HEAD
 `DTO`
 
 The DTO to map (can be null/undefined)
@@ -204,6 +336,15 @@ The DTO to map (can be null/undefined)
 ###### Returns
 
 `Partial`\<`Entity`\>
+=======
+The DTO to map (can be null/undefined)
+
+`DTO` | `null` | `undefined`
+
+###### Returns
+
+`Partial`\<`Entity`\> \| `null`
+>>>>>>> origin/main
 
 The mapped entity or null
 
@@ -213,7 +354,15 @@ The mapped entity or null
 abstract toDTO(entity): DTO;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/base.mapper.ts:11](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L11)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/base.mapper.ts:11](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L11)
+========
+Defined in: [packages/core/src/core/utils/base.mapper.ts:11](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/base.mapper.ts#L11)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Maps a single entity to its DTO representation
 
@@ -237,7 +386,15 @@ The mapped DTO
 toDTOList(entities): DTO[];
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/base.mapper.ts:25](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L25)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/base.mapper.ts:25](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L25)
+========
+Defined in: [packages/core/src/core/utils/base.mapper.ts:25](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/base.mapper.ts#L25)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Maps an array of entities to their DTO representations
 
@@ -258,10 +415,21 @@ Array of mapped DTOs
 ##### toDTOOrNull()
 
 ```ts
+<<<<<<< HEAD
 toDTOOrNull(entity): DTO;
 ```
 
 Defined in: [packages/core/src/core/utils/base.mapper.ts:43](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L43)
+=======
+toDTOOrNull(entity): DTO | null;
+```
+
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/base.mapper.ts:43](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/base.mapper.ts#L43)
+========
+Defined in: [packages/core/src/core/utils/base.mapper.ts:43](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/base.mapper.ts#L43)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Maps a single entity to DTO, returning null if entity is null/undefined
 
@@ -269,6 +437,7 @@ Maps a single entity to DTO, returning null if entity is null/undefined
 
 ###### entity
 
+<<<<<<< HEAD
 `Entity`
 
 The entity to map (can be null/undefined)
@@ -276,6 +445,15 @@ The entity to map (can be null/undefined)
 ###### Returns
 
 `DTO`
+=======
+The entity to map (can be null/undefined)
+
+`Entity` | `null` | `undefined`
+
+###### Returns
+
+`DTO` \| `null`
+>>>>>>> origin/main
 
 The mapped DTO or null
 
@@ -283,7 +461,15 @@ The mapped DTO or null
 
 ### LogRequest
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/logRequest.ts:17](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L17)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/logRequest.ts:17](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L17)
+========
+Defined in: [packages/core/src/core/utils/logRequest.ts:17](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/logRequest.ts#L17)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Adds request tracking headers to a response.
 
@@ -308,7 +494,15 @@ app.use((req, res, next) => {
 new LogRequest(res): LogRequest;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/logRequest.ts:21](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L21)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/logRequest.ts:21](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L21)
+========
+Defined in: [packages/core/src/core/utils/logRequest.ts:21](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/logRequest.ts#L21)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -328,7 +522,15 @@ Defined in: [packages/core/src/core/utils/logRequest.ts:21](https://github.com/t
 requestId: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/logRequest.ts:19](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L19)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/logRequest.ts:19](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L19)
+========
+Defined in: [packages/core/src/core/utils/logRequest.ts:19](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/logRequest.ts#L19)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ##### timestamp
 
@@ -336,7 +538,15 @@ Defined in: [packages/core/src/core/utils/logRequest.ts:19](https://github.com/t
 timestamp: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/logRequest.ts:18](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L18)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/logRequest.ts:18](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/logRequest.ts#L18)
+========
+Defined in: [packages/core/src/core/utils/logRequest.ts:18](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/logRequest.ts#L18)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 ## Functions
 
@@ -346,7 +556,15 @@ Defined in: [packages/core/src/core/utils/logRequest.ts:18](https://github.com/t
 function generateMagicLink(size?): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/generics.ts:54](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L54)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/generics.ts:54](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L54)
+========
+Defined in: [packages/core/src/core/utils/generics.ts:54](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/generics.ts#L54)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Generates a magic link token for passwordless authentication.
 
@@ -372,7 +590,15 @@ Random token string
 function generateRandomPassword(length?): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/generics.ts:44](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L44)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/generics.ts:44](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L44)
+========
+Defined in: [packages/core/src/core/utils/generics.ts:44](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/generics.ts#L44)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Generates a random password.
 
@@ -398,7 +624,15 @@ Random alphanumeric password
 function generateRandomString(length?): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/generics.ts:25](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L25)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/generics.ts:25](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L25)
+========
+Defined in: [packages/core/src/core/utils/generics.ts:25](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/generics.ts#L25)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Generates a random alphanumeric string.
 
@@ -430,7 +664,15 @@ const token = generateRandomString(20);
 function generateUUID(): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/generics.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L12)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/generics.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/generics.ts#L12)
+========
+Defined in: [packages/core/src/core/utils/generics.ts:12](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/generics.ts#L12)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Generates a UUID v4 string.
 
@@ -455,7 +697,15 @@ const id = generateUUID();
 function hashedPassword(password): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/crypto.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/crypto.ts#L12)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/crypto.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/crypto.ts#L12)
+========
+Defined in: [packages/core/src/core/utils/crypto.ts:12](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/crypto.ts#L12)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Hashes a password using SHA-256.
 
@@ -487,7 +737,15 @@ const hash = hashedPassword('mypassword');
 function loadSecret(envVarName): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/loadSecrets.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/loadSecrets.ts#L9)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/loadSecrets.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/loadSecrets.ts#L9)
+========
+Defined in: [packages/core/src/core/utils/loadSecrets.ts:9](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/loadSecrets.ts#L9)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Load a secret from a file or environment variable
 Use this function to load Docker mounts
@@ -514,7 +772,15 @@ The secret value as a string
 function processSetUpDataBaseService(fileList, setUpDatabaseAction): void;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/processSetUpDataBaseFiles.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/processSetUpDataBaseFiles.ts#L5)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/processSetUpDataBaseFiles.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/processSetUpDataBaseFiles.ts#L5)
+========
+Defined in: [packages/core/src/core/utils/processSetUpDataBaseFiles.ts:5](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/processSetUpDataBaseFiles.ts#L5)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 #### Parameters
 
@@ -538,7 +804,15 @@ Defined in: [packages/core/src/core/utils/processSetUpDataBaseFiles.ts:5](https:
 function renderHtmlTemplate(template, data): string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/utils/renderHtmlTemplate.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/renderHtmlTemplate.ts#L15)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Utils/index.md
+Defined in: [packages/core/src/core/utils/renderHtmlTemplate.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/utils/renderHtmlTemplate.ts#L15)
+========
+Defined in: [packages/core/src/core/utils/renderHtmlTemplate.ts:15](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/utils/renderHtmlTemplate.ts#L15)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Utils/index.md
+>>>>>>> origin/main
 
 Renders an HTML template by replacing `{{placeholder}}` with actual data.
 

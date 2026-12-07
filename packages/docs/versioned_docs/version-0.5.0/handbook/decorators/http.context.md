@@ -31,6 +31,10 @@ export class UserController {
 
 Handle HTTP GET requests.
 
+<<<<<<< HEAD
+=======
+<!-- skip-check -->
+>>>>>>> origin/main
 ```typescript
 @Get("/")           // GET /api/v1/users/
 @Get("/:id")        // GET /api/v1/users/:id
@@ -41,6 +45,10 @@ Handle HTTP GET requests.
 
 Handle HTTP POST requests.
 
+<<<<<<< HEAD
+=======
+<!-- skip-check -->
+>>>>>>> origin/main
 ```typescript
 @Post("/")          // POST /api/v1/users/
 @Post("/batch")     // POST /api/v1/users/batch
@@ -50,6 +58,10 @@ Handle HTTP POST requests.
 
 Handle HTTP PUT requests.
 
+<<<<<<< HEAD
+=======
+<!-- skip-check -->
+>>>>>>> origin/main
 ```typescript
 @Put("/:id")        // PUT /api/v1/users/:id
 ```
@@ -58,6 +70,10 @@ Handle HTTP PUT requests.
 
 Handle HTTP DELETE requests.
 
+<<<<<<< HEAD
+=======
+<!-- skip-check -->
+>>>>>>> origin/main
 ```typescript
 @Delete("/:id")     // DELETE /api/v1/users/:id
 ```
@@ -91,6 +107,7 @@ export class UserController {
 
 ## Utility Decorators
 
+<<<<<<< HEAD
 ### @loggedMethod()
 
 Automatically log method calls with timestamp.
@@ -103,6 +120,8 @@ async getUsers(req: Request, res: Response) {
 }
 ```
 
+=======
+>>>>>>> origin/main
 ### @Use(handler)
 
 Apply a generic request handler.
@@ -125,14 +144,20 @@ import {
   Put,
   Delete,
   Middleware,
+<<<<<<< HEAD
   loggedMethod,
+=======
+>>>>>>> origin/main
 } from "@theunionsquare/mangojs-core";
 import { Request, Response } from "express";
 
 @Controller("/api/v1/products")
 export class ProductController {
   @Get("/")
+<<<<<<< HEAD
   @loggedMethod()
+=======
+>>>>>>> origin/main
   async listProducts(req: Request, res: Response) {
     return res.json({ products: [] });
   }

@@ -43,6 +43,7 @@ export { CleanupTask, ReportTask, NotificationTask };
 
 ## Complete Database Cleanup Task
 
+<!-- skip-types -->
 ```typescript
 // src/tasks/cleanup.task.ts
 import {
@@ -74,7 +75,7 @@ export class CleanupTask extends Scheduler.ScheduledTask {
   private result: CleanupResult;
 
   onStart(): void {
-    this.logger = this.loggerFactory.createLogger('CleanupTask');
+    this.logger = this.loggerFactory.getLogger();
     this.startTime = new Date();
     this.logger.info('Starting database cleanup');
   }
@@ -290,7 +291,7 @@ export class ExternalSyncTask extends Scheduler.ScheduledTask {
   private logger: Loggers.ILogger;
 
   onStart(): void {
-    this.logger = this.loggerFactory.createLogger('ExternalSync');
+    this.logger = this.loggerFactory.getLogger();
   }
 
   async run(): Promise<void> {
@@ -386,8 +387,7 @@ async function main() {
   const server = await new Builders.ServerBuilder()
     .setName('my-api')
     .setPort(parseInt(process.env.PORT || '3000'))
-    .setControllers(controllers)
-    .setContainer(container)
+    .setRoutes(controllers)
     .build();
 
   // Start scheduled tasks
@@ -405,8 +405,7 @@ async function main() {
     scheduler.stopAll();
     console.log('Scheduler stopped');
 
-    await server.shutdown();
-    console.log('Server stopped');
+    // ServerBuilder has no shutdown(): exiting the process closes the HTTP server
 
     process.exit(0);
   };
@@ -459,7 +458,7 @@ export class SchedulerController {
 
   @Get('/tasks/:name')
   getTask(req: Request, res: Response): Response {
-    const task = this.scheduler.getTask(req.params.name);
+    const task = this.scheduler.getTask(String(req.params.name));
 
     if (!task) {
       return res.status(404).json({ error: 'Task not found' });
@@ -471,10 +470,10 @@ export class SchedulerController {
   @Post('/tasks/:name/start')
   startTask(req: Request, res: Response): Response {
     try {
-      this.scheduler.start(req.params.name);
+      this.scheduler.start(String(req.params.name));
       return res.json({
         message: 'Task started',
-        task: this.scheduler.getTask(req.params.name),
+        task: this.scheduler.getTask(String(req.params.name)),
       });
     } catch (error) {
       return res.status(400).json({ error: error.message });
@@ -484,10 +483,10 @@ export class SchedulerController {
   @Post('/tasks/:name/stop')
   stopTask(req: Request, res: Response): Response {
     try {
-      this.scheduler.stop(req.params.name);
+      this.scheduler.stop(String(req.params.name));
       return res.json({
         message: 'Task stopped',
-        task: this.scheduler.getTask(req.params.name),
+        task: this.scheduler.getTask(String(req.params.name)),
       });
     } catch (error) {
       return res.status(400).json({ error: error.message });
@@ -501,5 +500,5 @@ export class SchedulerController {
 - [Architecture](./architecture.context.md) - System architecture overview
 - [Decorators](./decorators.context.md) - `@Schedule` decorator details
 - [Scheduled Task](./scheduled-task.context.md) - Base class and lifecycle
-- [Schedule Registry](./schedule-registry.context.md) - Registry API
+- [Schedule Registry](./server-builder-schedule.context.md) - Registry API
 - [Types Reference](./types.context.md) - Complete type definitions

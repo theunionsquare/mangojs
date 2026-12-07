@@ -38,7 +38,11 @@ import { Request, Response } from "express";
 @Controller("/api/v1/users")
 export class UserController {
   @Get("/")
+<<<<<<< HEAD
   @Decorators.auth.HasUserType([Types.enums.AuthUserType.ADMIN])
+=======
+  @Decorators.auth.HasUserType(["ADMIN"])
+>>>>>>> origin/main
   public async getUsers(req: Request, res: Response) {
     return res.status(200).json({ users: [] });
   }

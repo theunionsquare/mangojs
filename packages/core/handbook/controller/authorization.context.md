@@ -18,7 +18,7 @@ public async adminOnly() {}
 ### Require Specific User Type
 
 ```typescript
-@Decorators.auth.HasUserType([Types.enums.AuthUserType.ADMIN])
+@Decorators.auth.HasUserType(["ADMIN"])
 public async typeRestricted() {}
 ```
 
@@ -87,4 +87,4 @@ public async publicEndpoint() {}
 ## Related
 
 - [Authentication](../authentication/index.context.md) - Authentication system
-- [Decorators](../architecture/decorators.context.md) - Complete decorator reference
+- [Decorators](../decorators/index.context.md) - Complete decorator reference

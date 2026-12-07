@@ -12,7 +12,15 @@ Authorization decorators for Express route protection.
 
 ### OwnershipOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:33](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L33)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:33](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L33)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:33](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L33)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Configuration options for the RequiresOwnership decorator
 
@@ -28,7 +36,15 @@ Configuration options for the RequiresOwnership decorator
 optional arrayKey: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:74](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L74)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:74](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L74)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:74](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L74)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 When the resolved user field value is an array of objects (e.g.
 membership records) rather than scalar IDs, the key within each object
@@ -58,7 +74,15 @@ property to compare.
 optional auditLog: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/authz/authConfig.ts:120](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L120)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/authz/authConfig.ts:120](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L120)
+========
+Defined in: [packages/core/src/core/authz/authConfig.ts:120](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/authz/authConfig.ts#L120)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Enable audit logging for this endpoint
 Overrides global setting
@@ -73,7 +97,15 @@ Overrides global setting
 optional cache: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/authz/authConfig.ts:126](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L126)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/authz/authConfig.ts:126](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L126)
+========
+Defined in: [packages/core/src/core/authz/authConfig.ts:126](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/authz/authConfig.ts#L126)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Enable caching for this endpoint
 Overrides global setting
@@ -88,7 +120,15 @@ Overrides global setting
 optional cacheTTL: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/authz/authConfig.ts:132](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L132)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/authz/authConfig.ts:132](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L132)
+========
+Defined in: [packages/core/src/core/authz/authConfig.ts:132](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/authz/authConfig.ts#L132)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Cache TTL for this endpoint in milliseconds
 Overrides global setting
@@ -103,7 +143,15 @@ Overrides global setting
 optional customValidator: OwnershipValidator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:80](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L80)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:80](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L80)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:80](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L80)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Custom validation function for complex ownership logic
 If provided, overrides the default equality/array checks
@@ -114,7 +162,15 @@ If provided, overrides the default equality/array checks
 optional disabled: boolean;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/authz/authConfig.ts:142](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L142)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/authz/authConfig.ts:142](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L142)
+========
+Defined in: [packages/core/src/core/authz/authConfig.ts:142](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/authz/authConfig.ts#L142)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Disable this auth check (useful for testing)
 
@@ -128,7 +184,15 @@ Disable this auth check (useful for testing)
 optional errorHandler: AuthErrorHandler;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/authz/authConfig.ts:137](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L137)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/authz/authConfig.ts:137](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L137)
+========
+Defined in: [packages/core/src/core/authz/authConfig.ts:137](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/authz/authConfig.ts#L137)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Custom error handler for this endpoint
 
@@ -142,7 +206,15 @@ Custom error handler for this endpoint
 optional errorMessage: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/authz/authConfig.ts:114](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L114)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/authz/authConfig.ts:114](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/authz/authConfig.ts#L114)
+========
+Defined in: [packages/core/src/core/authz/authConfig.ts:114](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/authz/authConfig.ts#L114)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Custom error message for this endpoint
 
@@ -156,7 +228,15 @@ Custom error message for this endpoint
 optional paramName: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:44](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L44)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:44](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L44)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:44](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L44)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Parameter name in the request (params/query/body)
 
@@ -170,7 +250,15 @@ Parameter name in the request (params/query/body)
 optional paramSource: ParameterSource;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:50](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L50)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:50](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L50)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:50](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L50)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Source of the parameter in the request
 
@@ -186,7 +274,15 @@ Source of the parameter in the request
 optional userField: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:38](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L38)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:38](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L38)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:38](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L38)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Field name in the user context to check
 
@@ -202,7 +298,15 @@ Field name in the user context to check
 type OwnershipValidator = (userValue, resourceValue, req) => boolean | Promise<boolean>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:24](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L24)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:24](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L24)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:24](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L24)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Custom ownership validator function
 
@@ -240,7 +344,15 @@ true if user owns the resource, false otherwise
 type ParameterSource = "params" | "query" | "body";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L15)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L15)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:15](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L15)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Source of the resource identifier in the request
 
@@ -252,7 +364,15 @@ Source of the resource identifier in the request
 function ClassHasUserType(userTypes): ClassDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/classHasUserType.decorator.ts:43](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/classHasUserType.decorator.ts#L43)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/classHasUserType.decorator.ts:43](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/classHasUserType.decorator.ts#L43)
+========
+Defined in: [packages/core/src/core/decorators/auth/classHasUserType.decorator.ts:44](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/classHasUserType.decorator.ts#L44)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Class decorator that applies user type authorization to all methods in a class.
 
@@ -264,7 +384,11 @@ decorators like
 
 ##### userTypes
 
+<<<<<<< HEAD
 [`AuthUserType`](../../../Types/namespaces/enums/index.md#authusertype)[]
+=======
+`string`[]
+>>>>>>> origin/main
 
 Array of user types that are allowed to access all methods in the class
 
@@ -282,7 +406,11 @@ or @NoAuth.
 
 ```typescript
 @Controller("/api/iam/v1/partners/users")
+<<<<<<< HEAD
 @ClassHasUserType([AuthUserType.ADMIN, AuthUserType.PARTNER])
+=======
+@ClassHasUserType(["ADMIN", "PARTNER"])
+>>>>>>> origin/main
 export class PartnerUserController {
   @Get("/")
   async getPartnerUsers(req: Request, res: Response) {
@@ -296,7 +424,11 @@ export class PartnerUserController {
 
   @Get("/admin-only")
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.ADMIN]: ["admin_*"]
+=======
+    ["ADMIN"]: ["admin_*"]
+>>>>>>> origin/main
   })
   async adminOnlyEndpoint(req: Request, res: Response) {
     // Override: Only ADMIN with specific groups
@@ -320,7 +452,15 @@ export class PartnerUserController {
 function HasGroups(groups, options?): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/hasGroups.decorator.ts:100](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/hasGroups.decorator.ts#L100)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/hasGroups.decorator.ts:100](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/hasGroups.decorator.ts#L100)
+========
+Defined in: [packages/core/src/core/decorators/auth/hasGroups.decorator.ts:100](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/hasGroups.decorator.ts#L100)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Method decorator that restricts access to routes based on user groups.
 
@@ -389,7 +529,11 @@ class UserController {
   async testEndpoint(req: Request, res: Response) {}
 
   // AND logic (default): Must be PARTNER AND have partner_admin group
+<<<<<<< HEAD
   @HasUserType([AuthUserType.PARTNER])
+=======
+  @HasUserType(["PARTNER"])
+>>>>>>> origin/main
   @HasGroups(["partner_admin"])
   async restrictedEndpoint(req: Request, res: Response) {
     // User must be PARTNER AND have partner_admin group
@@ -405,7 +549,11 @@ class UserController {
 
   // OR logic: ADMIN user OR user with special_access group
   @OrAuth()
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN])
+=======
+  @HasUserType(["ADMIN"])
+>>>>>>> origin/main
   @HasGroups(["special_access"])
   async specialEndpoint(req: Request, res: Response) {
     // ADMIN (any group) OR any user with special_access group
@@ -437,7 +585,15 @@ instead
 function HasPermissions(permissions, options?): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/hasPermissions.decorator.ts:93](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/hasPermissions.decorator.ts#L93)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/hasPermissions.decorator.ts:93](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/hasPermissions.decorator.ts#L93)
+========
+Defined in: [packages/core/src/core/decorators/auth/hasPermissions.decorator.ts:93](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/hasPermissions.decorator.ts#L93)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Method decorator that restricts access to routes based on user permissions.
 
@@ -500,7 +656,11 @@ class UserController {
   }
 
   // Combined with other decorators (AND logic by default)
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN])
+=======
+  @HasUserType(["ADMIN"])
+>>>>>>> origin/main
   @HasPermissions(["system:config:write"])
   async updateConfig(req: Request, res: Response) {
     // Must be ADMIN AND have system:config:write permission
@@ -536,7 +696,15 @@ class UserController {
 function HasUserType(userTypes, options?): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/hasUserType.decorator.ts:92](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/hasUserType.decorator.ts#L92)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/hasUserType.decorator.ts:92](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/hasUserType.decorator.ts#L92)
+========
+Defined in: [packages/core/src/core/decorators/auth/hasUserType.decorator.ts:92](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/hasUserType.decorator.ts#L92)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Method decorator that restricts access to routes based on user type.
 
@@ -573,25 +741,41 @@ A method decorator that adds authorization middleware to the target method
 ```typescript
 class UserController {
   // Basic usage: User must be ADMIN
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN])
+=======
+  @HasUserType(["ADMIN"])
+>>>>>>> origin/main
   async deleteUser(req: Request, res: Response) {
     // Only accessible by users with ADMIN type
   }
 
   // Multiple user types in one decorator (OR within decorator)
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN, AuthUserType.MODERATOR])
+=======
+  @HasUserType(["ADMIN", "MODERATOR"])
+>>>>>>> origin/main
   async updateUser(req: Request, res: Response) {
     // Accessible by users with ADMIN or MODERATOR type
   }
 
   // With custom error message
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN], {
+=======
+  @HasUserType(["ADMIN"], {
+>>>>>>> origin/main
     errorMessage: "Only administrators can access this endpoint"
   })
   async adminOnlyEndpoint(req: Request, res: Response) {}
 
   // With custom error handler
+<<<<<<< HEAD
   @HasUserType([AuthUserType.PARTNER], {
+=======
+  @HasUserType(["PARTNER"], {
+>>>>>>> origin/main
     errorHandler: (res, error) => {
       res.status(403).json({ error: "Partner access required" });
     }
@@ -599,13 +783,21 @@ class UserController {
   async partnerEndpoint(req: Request, res: Response) {}
 
   // Disabled for testing
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN], {
+=======
+  @HasUserType(["ADMIN"], {
+>>>>>>> origin/main
     disabled: process.env.NODE_ENV === "test"
   })
   async testEndpoint(req: Request, res: Response) {}
 
   // AND logic (default): Must be PARTNER AND have partner_admin group
+<<<<<<< HEAD
   @HasUserType([AuthUserType.PARTNER])
+=======
+  @HasUserType(["PARTNER"])
+>>>>>>> origin/main
   @HasGroups(["partner_admin"])
   async getPartnerData(req: Request, res: Response) {
     // User must be PARTNER AND have partner_admin group
@@ -613,8 +805,13 @@ class UserController {
 
   // OR logic: Must be ADMIN OR PARTNER
   @OrAuth()
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN])
   @HasUserType([AuthUserType.PARTNER])
+=======
+  @HasUserType(["ADMIN"])
+  @HasUserType(["PARTNER"])
+>>>>>>> origin/main
   async flexibleAccess(req: Request, res: Response) {
     // User can be ADMIN OR PARTNER (at least one must match)
   }
@@ -643,7 +840,15 @@ class UserController {
 function NoAuth(): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/noAuth.decorator.ts:35](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/noAuth.decorator.ts#L35)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/noAuth.decorator.ts:35](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/noAuth.decorator.ts#L35)
+========
+Defined in: [packages/core/src/core/decorators/auth/noAuth.decorator.ts:35](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/noAuth.decorator.ts#L35)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Method decorator that removes all authorization requirements from a method.
 
@@ -661,7 +866,11 @@ A method decorator that clears all authorization middleware
 
 ```typescript
 @Controller("/api/iam/v1/partners/users")
+<<<<<<< HEAD
 @ClassHasUserType([AuthUserType.PARTNER])
+=======
+@ClassHasUserType(["PARTNER"])
+>>>>>>> origin/main
 export class PartnerUserController {
   @Get("/")
   async getPartnerUsers(req: Request, res: Response) {
@@ -690,7 +899,15 @@ export class PartnerUserController {
 function OrAuth(): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/orAuth.decorator.ts:44](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/orAuth.decorator.ts#L44)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/orAuth.decorator.ts:44](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/orAuth.decorator.ts#L44)
+========
+Defined in: [packages/core/src/core/decorators/auth/orAuth.decorator.ts:45](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/orAuth.decorator.ts#L45)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Method decorator that enables OR logic for multiple authorization decorators.
 
@@ -715,7 +932,11 @@ A method decorator that enables OR mode for authorization
 ```typescript
 class PartnerUserController {
   // AND logic (default): Must be PARTNER AND have partner_admin group
+<<<<<<< HEAD
   @HasUserType([AuthUserType.PARTNER])
+=======
+  @HasUserType(["PARTNER"])
+>>>>>>> origin/main
   @HasGroups(["partner_admin"])
   async strictEndpoint(req: Request, res: Response) {
     // Both conditions must be true
@@ -723,8 +944,13 @@ class PartnerUserController {
 
   // OR logic: Must be ADMIN OR (PARTNER with partner_admin group)
   @OrAuth()  // MUST be at the top!
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN])
   @RequiresAccess({ [AuthUserType.PARTNER]: ["partner_admin"] })
+=======
+  @HasUserType(["ADMIN"])
+  @RequiresAccess({ ["PARTNER"]: ["partner_admin"] })
+>>>>>>> origin/main
   async flexibleEndpoint(req: Request, res: Response) {
     // At least one condition must be true
   }
@@ -746,7 +972,15 @@ class PartnerUserController {
 function RequiresAccess(accessMap, options?): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresAccess.decorator.ts:188](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresAccess.decorator.ts#L188)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresAccess.decorator.ts:188](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresAccess.decorator.ts#L188)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresAccess.decorator.ts:188](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresAccess.decorator.ts#L188)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Method decorator that restricts access to routes based on user type and group combinations.
 
@@ -791,8 +1025,13 @@ A method decorator that adds authorization middleware to the target method
 class PartnerUserController {
   // Single decorator with user type + group validation
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.ADMIN]: ["admin_*"],           // Any admin group
     [AuthUserType.PARTNER]: ["partner_admin"]    // Exact match
+=======
+    ["ADMIN"]: ["admin_*"],           // Any admin group
+    ["PARTNER"]: ["partner_admin"]    // Exact match
+>>>>>>> origin/main
   })
   async getPartnerUsers(req: Request, res: Response) {
     // Accessible by:
@@ -803,7 +1042,11 @@ class PartnerUserController {
 
   // Allow any group for ADMIN users
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.ADMIN]: ["*"]
+=======
+    ["ADMIN"]: ["*"]
+>>>>>>> origin/main
   })
   async adminOnlyEndpoint(req: Request, res: Response) {
     // ADMIN users with any group can access
@@ -811,8 +1054,13 @@ class PartnerUserController {
 
   // With custom error message
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.ADMIN]: ["admin_*"],
     [AuthUserType.PARTNER]: ["partner_admin"]
+=======
+    ["ADMIN"]: ["admin_*"],
+    ["PARTNER"]: ["partner_admin"]
+>>>>>>> origin/main
   }, {
     errorMessage: "Access restricted to admins and partner admins only"
   })
@@ -820,7 +1068,11 @@ class PartnerUserController {
 
   // With custom error handler
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.PARTNER]: ["partner_*"]
+=======
+    ["PARTNER"]: ["partner_*"]
+>>>>>>> origin/main
   }, {
     errorHandler: (res, error) => {
       res.status(403).json({ error: "Partner access required" });
@@ -830,7 +1082,11 @@ class PartnerUserController {
 
   // Disabled for testing
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.ADMIN]: ["admin_*"]
+=======
+    ["ADMIN"]: ["admin_*"]
+>>>>>>> origin/main
   }, {
     disabled: process.env.NODE_ENV === "test"
   })
@@ -838,8 +1094,13 @@ class PartnerUserController {
 
   // Wildcard patterns
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.PARTNER]: ["partner_*"],       // Any partner group
     [AuthUserType.USER]: ["*_premium"]           // Any premium group
+=======
+    ["PARTNER"]: ["partner_*"],       // Any partner group
+    ["USER"]: ["*_premium"]           // Any premium group
+>>>>>>> origin/main
   })
   async premiumContent(req: Request, res: Response) {
     // PARTNER with any partner_* group OR USER with any *_premium group
@@ -848,10 +1109,17 @@ class PartnerUserController {
   // OR logic: Multiple access patterns
   @OrAuth()
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.ADMIN]: ["admin_*"]
   })
   @RequiresAccess({
     [AuthUserType.PARTNER]: ["partner_admin", "partner_superuser"]
+=======
+    ["ADMIN"]: ["admin_*"]
+  })
+  @RequiresAccess({
+    ["PARTNER"]: ["partner_admin", "partner_superuser"]
+>>>>>>> origin/main
   })
   async flexibleAccess(req: Request, res: Response) {
     // Passes if ANY of these are true:
@@ -863,9 +1131,15 @@ class PartnerUserController {
   // Combining with other decorators using OR logic
   @OrAuth()
   @RequiresAccess({
+<<<<<<< HEAD
     [AuthUserType.PARTNER]: ["partner_admin"]
   })
   @HasUserType([AuthUserType.SYSTEM])
+=======
+    ["PARTNER"]: ["partner_admin"]
+  })
+  @HasUserType(["SYSTEM"])
+>>>>>>> origin/main
   async systemOrPartnerAdmin(req: Request, res: Response) {
     // PARTNER with partner_admin group OR any SYSTEM user
   }
@@ -902,7 +1176,15 @@ decorators use AND logic by default
 function RequiresOwnership(resourceName, options?): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:206](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L206)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:206](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L206)
+========
+Defined in: [packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts:206](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/auth/requiresOwnership.decorator.ts#L206)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Decorators/namespaces/Auth/index.md
+>>>>>>> origin/main
 
 Method decorator that validates resource ownership based on user context.
 
@@ -948,7 +1230,11 @@ class PartnerController {
 
   // Admin bypass with OR logic
   @OrAuth()
+<<<<<<< HEAD
   @HasUserType([AuthUserType.ADMIN])
+=======
+  @HasUserType(["ADMIN"])
+>>>>>>> origin/main
   @RequiresOwnership("partner")
   async updatePartner(@Param("partnerId") partnerId: string) {
     // Admin OR owner can update

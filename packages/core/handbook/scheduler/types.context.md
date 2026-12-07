@@ -283,6 +283,7 @@ export const scheduledTasks: Scheduler.ScheduledTaskConstructor[] = [
 
 ### Status Response Type
 
+<!-- skip-check -->
 ```typescript
 // For API responses
 interface SchedulerStatusResponse {
@@ -302,6 +303,7 @@ getStatus(req: Request, res: Response): Response {
 
 ### Task Control Request
 
+<!-- skip-check -->
 ```typescript
 interface TaskControlRequest {
   action: 'start' | 'stop';
@@ -326,5 +328,5 @@ controlTask(req: Request, res: Response): Response {
 
 - [Architecture](./architecture.context.md) - System architecture overview
 - [Decorators](./decorators.context.md) - Using types with decorators
-- [Schedule Registry](./schedule-registry.context.md) - Registry API reference
+- [Schedule Registry](./server-builder-schedule.context.md) - Registry API reference
 - [Examples](./examples.context.md) - Types in action

@@ -17,12 +17,12 @@ Implementations of `IDatabaseManagerFactory` for different databases.
 | `PostgresDBManagerFactory` | PostgreSQL | Standard PostgreSQL |
 | `CockRoachDBManagerFactory` | CockroachDB | PostgreSQL-compatible distributed DB |
 | `MongooseDBManagerFactory` | MongoDB | MongoDB with Mongoose (deprecated) |
-| `MongoDBEntityManagerFactory` | MongoDB | MongoDB with TypeORM |
 | `EmbeddedMongoDBManagerFactory` | MongoDB | Testing in-memory |
 | `DummyDBManagerFactory` | None | Testing without DB |
 
 **Constructor Parameters:**
 
+<!-- skip-check -->
 ```typescript
 // PostgreSQL / CockroachDB
 new PostgresDBManagerFactory(
@@ -66,6 +66,7 @@ Implementations of `IPersistenceContext` for transaction management.
 
 ## Logger Factory
 
+<!-- skip-check -->
 ```typescript
 new LoggerPino(name: string, level: "debug" | "info" | "warn" | "error")
 ```

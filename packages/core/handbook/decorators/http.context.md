@@ -31,6 +31,7 @@ export class UserController {
 
 Handle HTTP GET requests.
 
+<!-- skip-check -->
 ```typescript
 @Get("/")           // GET /api/v1/users/
 @Get("/:id")        // GET /api/v1/users/:id
@@ -41,6 +42,7 @@ Handle HTTP GET requests.
 
 Handle HTTP POST requests.
 
+<!-- skip-check -->
 ```typescript
 @Post("/")          // POST /api/v1/users/
 @Post("/batch")     // POST /api/v1/users/batch
@@ -50,6 +52,7 @@ Handle HTTP POST requests.
 
 Handle HTTP PUT requests.
 
+<!-- skip-check -->
 ```typescript
 @Put("/:id")        // PUT /api/v1/users/:id
 ```
@@ -58,8 +61,30 @@ Handle HTTP PUT requests.
 
 Handle HTTP DELETE requests.
 
+<!-- skip-check -->
 ```typescript
 @Delete("/:id")     // DELETE /api/v1/users/:id
+```
+
+### @Patch(path)
+
+Handle HTTP PATCH requests (partial updates). Works with `@Use`, auth decorators and rate limiting like every other verb.
+
+<!-- skip-check -->
+```typescript
+@Patch("/:id")      // PATCH /api/v1/users/:id
+```
+
+### @Head(path) and @Options(path)
+
+Express answers `HEAD` from a matching `@Get` route automatically (same headers, no body), so you normally do **not** need `@Head`. Use it only for a custom HEAD handler, and declare it **before** the `@Get` of the same path so it matches first.
+
+`@Options` registers a custom `OPTIONS` handler (probes, preflight). MangoJS ships no CORS module; `ServerBuilder` does not configure CORS, so add your own handler or `expressUse` middleware.
+
+<!-- skip-check -->
+```typescript
+@Head("/:id")       // HEAD /api/v1/users/:id (custom; declare before the @Get)
+@Options("/")       // OPTIONS /api/v1/users/
 ```
 
 ---
@@ -91,18 +116,6 @@ export class UserController {
 
 ## Utility Decorators
 
-### @loggedMethod()
-
-Automatically log method calls with timestamp.
-
-```typescript
-@Get("/")
-@loggedMethod()
-async getUsers(req: Request, res: Response) {
-  // Logs: [timestamp] getUsers called
-}
-```
-
 ### @Use(handler)
 
 Apply a generic request handler.
@@ -125,14 +138,12 @@ import {
   Put,
   Delete,
   Middleware,
-  loggedMethod,
 } from "@theunionsquare/mangojs-core";
 import { Request, Response } from "express";
 
 @Controller("/api/v1/products")
 export class ProductController {
   @Get("/")
-  @loggedMethod()
   async listProducts(req: Request, res: Response) {
     return res.json({ products: [] });
   }

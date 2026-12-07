@@ -10,6 +10,10 @@ The `@Schedule` decorator marks a class as a scheduled task. It registers the cl
 
 ### Signature
 
+<<<<<<< HEAD
+=======
+<!-- skip-check -->
+>>>>>>> origin/main
 ```typescript
 @Schedule(cron: string, options?: ScheduleOptions)
 ```
@@ -209,6 +213,10 @@ registry.start('health-check');
 ## Related
 
 - [Scheduled Task](./scheduled-task.context.md) - Base class and lifecycle hooks
+<<<<<<< HEAD
 - [Schedule Registry](./schedule-registry.context.md) - Registering and managing tasks
+=======
+- [Schedule Registry](./server-builder-schedule.context.md) - Registering and managing tasks
+>>>>>>> origin/main
 - [Types Reference](./types.context.md) - Full type definitions
 - [Examples](./examples.context.md) - More usage patterns

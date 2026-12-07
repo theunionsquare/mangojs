@@ -1,4 +1,5 @@
 import { MetadataKeys } from "../../utils/metadata.keys.js";
+import { createAuthOrchestrator } from "../../authz/authOrchestrator.js";
 
 /**
  * Method decorator that enables OR logic for multiple authorization decorators.
@@ -19,7 +20,7 @@ import { MetadataKeys } from "../../utils/metadata.keys.js";
  * ```typescript
  * class PartnerUserController {
  *   // AND logic (default): Must be PARTNER AND have partner_admin group
- *   @HasUserType([AuthUserType.PARTNER])
+ *   @HasUserType(["PARTNER"])
  *   @HasGroups(["partner_admin"])
  *   async strictEndpoint(req: Request, res: Response) {
  *     // Both conditions must be true
@@ -27,8 +28,8 @@ import { MetadataKeys } from "../../utils/metadata.keys.js";
  *
  *   // OR logic: Must be ADMIN OR (PARTNER with partner_admin group)
  *   @OrAuth()  // MUST be at the top!
- *   @HasUserType([AuthUserType.ADMIN])
- *   @RequiresAccess({ [AuthUserType.PARTNER]: ["partner_admin"] })
+ *   @HasUserType(["ADMIN"])
+ *   @RequiresAccess({ ["PARTNER"]: ["partner_admin"] })
  *   async flexibleEndpoint(req: Request, res: Response) {
  *     // At least one condition must be true
  *   }
@@ -71,11 +72,6 @@ export function OrAuth(): MethodDecorator {
       console.log(
         `[OrAuth] Found ${validators.length} validators, creating OR orchestrator`,
       );
-
-      // Import the orchestrator
-      const {
-        createAuthOrchestrator,
-      } = require("../../authz/authOrchestrator");
 
       // Replace the middleware stack with the OR orchestrator
       const orchestratorMiddleware = createAuthOrchestrator(

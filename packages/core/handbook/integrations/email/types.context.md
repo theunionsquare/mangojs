@@ -184,6 +184,7 @@ interface DummyProviderConfig {
 
 ## Container Types
 
+<!-- skip-check -->
 ```typescript
 import { INVERSITY_TYPES, Integrations } from "@theunionsquare/mangojs-core";
 

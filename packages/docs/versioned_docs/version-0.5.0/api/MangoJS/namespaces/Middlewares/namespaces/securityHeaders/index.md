@@ -8,7 +8,15 @@ sidebar_label: securityHeaders
 
 ### SecurityHeadersOptions
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:8](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L8)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:8](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L8)
+========
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:8](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/middlewares/securityHeaders.ts#L8)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+>>>>>>> origin/main
 
 Configuration for MangoJS's HTTP security headers.
 
@@ -20,7 +28,15 @@ Configuration for MangoJS's HTTP security headers.
 optional api: false | HelmetOptions;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L15)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L15)
+========
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:15](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/middlewares/securityHeaders.ts#L15)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+>>>>>>> origin/main
 
 Helmet options applied to every request outside of `docsPath`. Passed
 straight through to `helmet()` with no narrowing, so every directive and
@@ -33,7 +49,15 @@ headers on API routes entirely.
 optional docs: false | HelmetOptions;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:22](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L22)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:22](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L22)
+========
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:22](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/middlewares/securityHeaders.ts#L22)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+>>>>>>> origin/main
 
 Helmet options applied only to requests under `docsPath`, relaxed enough
 for `swagger-ui-express` to render (it bootstraps via inline scripts and
@@ -46,7 +70,15 @@ to apply the `api` policy there too.
 optional docsPath: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:27](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L27)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:27](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L27)
+========
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:27](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/middlewares/securityHeaders.ts#L27)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+>>>>>>> origin/main
 
 Path prefix routed to the `docs` policy instead of `api`. Defaults to
 the path `ServerBuilder` mounts Swagger UI at.
@@ -59,7 +91,15 @@ the path `ServerBuilder` mounts Swagger UI at.
 function createSecurityHeaders(options?): RequestHandler;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:98](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L98)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:98](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/securityHeaders.ts#L98)
+========
+Defined in: [packages/core/src/core/middlewares/securityHeaders.ts:98](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/middlewares/securityHeaders.ts#L98)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Middlewares/namespaces/securityHeaders/index.md
+>>>>>>> origin/main
 
 Creates a route-aware HTTP security-headers middleware (CSP, HSTS,
 X-Content-Type-Options, X-Frame-Options, etc. — see the `helmet` package).

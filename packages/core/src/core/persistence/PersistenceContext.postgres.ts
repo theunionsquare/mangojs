@@ -2,7 +2,7 @@ import { inject, injectable } from "inversify";
 import type { IPersistenceContext, Context } from "./types.js";
 import type { IDatabaseManagerFactory } from "../databasemanager/types.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
-import { EntityManager } from "typeorm";
+import type { EntityManager } from "typeorm";
 
 const DEBUG = false;
 /**
@@ -17,7 +17,7 @@ const DEBUG = false;
  * });
  */
 @injectable()
-class PostgresPersistenceContext implements IPersistenceContext<EntityManager> {
+class PostgresPersistenceContext implements IPersistenceContext<any> {
   private _databaseManagerFactory!: IDatabaseManagerFactory;
 
   public constructor(
@@ -33,7 +33,7 @@ class PostgresPersistenceContext implements IPersistenceContext<EntityManager> {
    * @param context - Function receiving the EntityManager
    * @returns Result of the transaction
    */
-  async inTransaction<R>(context: Context<EntityManager, R>): Promise<R> {
+  async inTransaction<R>(context: Context<any, R>): Promise<R> {
     const connection =
       (await this._databaseManagerFactory.getConnection()) as EntityManager;
 
@@ -43,7 +43,7 @@ class PostgresPersistenceContext implements IPersistenceContext<EntityManager> {
         "SELECT pg_backend_pid() as pid",
       );
       const pid = pidResult[0]?.pid;
-      const dataSourceName = connection.connection?.name || "unknown";
+      const dataSourceName = (connection.connection as { name?: string })?.name || "unknown";
       console.log(
         `[PostgresPersistenceContext] Starting transaction on connection: ${dataSourceName}, PID: ${pid}`,
       );

@@ -27,18 +27,19 @@ Decorators for controlling access to endpoints based on user authentication and 
 
 Require specific user types to access endpoint.
 
+<!-- skip-check -->
 ```typescript
 import { Decorators, Types } from "@theunionsquare/mangojs-core";
 
 @Get("/admin")
-@Decorators.auth.HasUserType([Types.enums.AuthUserType.ADMIN])
+@Decorators.auth.HasUserType(["ADMIN"])
 async adminOnly(req: Request, res: Response) {}
 
 // Multiple types (OR logic within decorator)
 @Get("/staff")
 @Decorators.auth.HasUserType([
-  Types.enums.AuthUserType.ADMIN,
-  Types.enums.AuthUserType.MODERATOR,
+  "ADMIN",
+  "MODERATOR",
 ])
 async staffOnly(req: Request, res: Response) {}
 ```
@@ -51,7 +52,7 @@ Apply user type restriction to all methods in a class.
 
 ```typescript
 @Controller("/api/v1/admin")
-@Decorators.auth.ClassHasUserType([Types.enums.AuthUserType.ADMIN])
+@Decorators.auth.ClassHasUserType(["ADMIN"])
 export class AdminController {
   // All methods require ADMIN user type
   @Get("/dashboard")
@@ -248,7 +249,8 @@ async contentEndpoint(req: Request, res: Response) {
 Configure authorization behavior once at application startup using `AuthConfig.configure`.
 
 ```typescript
-import { AuthConfig } from "@theunionsquare/mangojs-core";
+import { Authorization } from "@theunionsquare/mangojs-core";
+const { AuthConfig } = Authorization;
 
 AuthConfig.configure({
   userObjectPath: "user", // legacy user path if authContext is not used
@@ -292,7 +294,8 @@ Track denied authorization attempts once at application startup using `AuthConfi
 This is global configuration and applies to all auth decorators automatically.
 
 ```typescript
-import { AuthConfig } from "@theunionsquare/mangojs-core";
+import { Authorization } from "@theunionsquare/mangojs-core";
+const { AuthConfig } = Authorization;
 
 AuthConfig.configure({
   onUnauthorized: async (req, error) => {

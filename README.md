@@ -1,6 +1,6 @@
 <h1 align="center">🥭 MangoJS</h1>
 
-<p align="center"><strong>The AI-First Backend Framework for Node.js.<br>Describe your service in plain English, get a production-ready API.</strong></p>
+<p align="center"><strong>The AI-First Backend Framework for Node.js.<br>Describe your service in plain English; get a scaffolded API that follows the framework's conventions.</strong></p>
 
 <p align="center"><strong><a href="https://mangojs.tech">mangojs.tech</a></strong> · <a href="https://mangojs.tech/docs">Docs</a> · <a href="#packages">Packages</a> · <a href="https://github.com/theunionsquare/mangojs/issues">Issues</a></p>
 
@@ -47,6 +47,41 @@ pnpm add @theunionsquare/mangojs-core
 
 A mirror is also published to [GitHub Packages](https://github.com/theunionsquare/mangojs/packages) (private, requires a GitHub token with `read:packages` scope) for internal/private consumers.
 
+## Supported Node.js Versions
+
+| Node.js | Status |
+|---------|--------|
+| 24 (Active LTS) | Supported |
+| 22 (Maintenance LTS) | Supported (minimum, `engines.node >= 22`) |
+| 23 and older, odd-numbered releases | Not supported |
+
+Policy: MangoJS supports the Node.js LTS lines that have not reached end of life. The minimum version is raised only in a minor release, after the old line goes EOL. Odd-numbered (non-LTS) releases may work but are not tested.
+
+## Optional Integrations
+
+| Feature | Install |
+|---------|---------|
+| Queues and workers (`Queue`, `WorkerBuilder`, `@QueueWorker`) | `npm install bullmq` |
+| Scheduled tasks (`@Schedule`) | `npm install node-schedule` |
+| Swagger UI (`ServerBuilder` swagger option) | `npm install swagger-ui-express` |
+| PostgreSQL / CockroachDB (`withPostgres`, `withCockroachDB`) | `npm install typeorm` (plus your database driver, e.g. `pg`) |
+| MongoDB (`withMongoDB`, Mongoose) | `npm install mongoose` |
+| Redis-backed rate limiting | `npm install ioredis` |
+
+A minimal app (Controller + Service) installs without any of these: 110 packages / 22 MB (was ~250 / 126 MB). Missing peers fail with an "install X" message when the feature is first used.
+
+## Project Policies
+
+See [ROADMAP.md](ROADMAP.md) (semver, deprecation and Node policies, path to 1.0), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). Only the latest 0.x minor receives fixes.
+
+## Performance
+
+No performance claims are made beyond a reproducible overhead benchmark against plain Express: see [`packages/core/benchmark`](packages/core/benchmark/README.md) (`pnpm --filter @theunionsquare/mangojs-core benchmark`).
+
+## Module Format
+
+`@theunionsquare/mangojs-core` is **ESM-only** (no CommonJS build). Decision: a dual build would load two copies of the decorator and DI metadata, which breaks Inversify container identity. CommonJS projects on Node 22+ can load it with `require()` of ESM or `await import()`; `reflect-metadata` must be imported before your decorated files. Only the entry points in `exports` (`.` and `./types/enums`) are public API; `publint` and `attw` run in CI.
+
 ## Why MangoJS
 
 | Feature | Description |
@@ -54,8 +89,8 @@ A mirror is also published to [GitHub Packages](https://github.com/theunionsquar
 | **AI-First Development** | Built-in handbook and patterns optimized for AI code generation |
 | **Onion Architecture** | Clean separation: Controllers → Services → Database |
 | **Dependency Injection** | Powered by Inversify for testable, maintainable code |
-| **Type Safety** | 100% TypeScript with strict typing throughout |
-| **Database Agnostic** | Use any database via TypeORM integration |
+| **Type Safety** | Written in TypeScript, ships type declarations |
+| **Databases** | Built-in connection factories for PostgreSQL, CockroachDB and MongoDB (via Mongoose); other databases are not wired up |
 | **Production Ready** | Auto-generated Swagger docs, error handling, logging |
 | **Built-in Auth** | Decorators for authentication and permissions |
 | **Background Jobs** | BullMQ queues and cron scheduling included |

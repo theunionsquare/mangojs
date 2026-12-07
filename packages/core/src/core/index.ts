@@ -63,7 +63,6 @@ export * as Authorization from "./authz/index.js";
 export * as Integrations from "./integrations/index.js";
 
 /** HTTP and external service clients */
-export * as Clients from "./clients/index.js";
 
 /** Utility functions and base classes */
 export * as Utils from "./utils/index.js";
@@ -83,7 +82,7 @@ export * as Builders from "./builders/index.js";
 
 // HTTP Decorators
 export { Controller } from "./decorators/http/controller.decorator.js";
-export { Get, Post, Put, Delete, Use, Methods } from "./decorators/http/handlers.decorator.js";
+export { Get, Post, Put, Delete, Patch, Head, Options, Use, Methods } from "./decorators/http/handlers.decorator.js";
 export type { IRouter } from "./decorators/http/handlers.decorator.js";
 export { Middleware } from "./decorators/http/middleware.decorator.js";
 
@@ -92,44 +91,6 @@ export { Schedule } from "./decorators/scheduler/index.js";
 export { QueueWorker } from "./decorators/queue/index.js";
 
 // =============================================================================
-// DEPRECATED EXPORTS
+// Root-level alias kept as the primary DI token export (the spelling is historical).
 // =============================================================================
-
-/**
- * @deprecated Use DatabaseManager instead.
- * This module will be removed in a future version.
- */
-export * as Databases from "./databases/index.js";
-
-/**
- * @deprecated Import BaseMapper from Utils instead.
- * @see Utils
- */
-export * as Mappers from "./mappers/index.js";
-
-/**
- * @deprecated Use Persistence namespace instead.
- * Individual persistence exports maintained for backwards compatibility.
- */
-export type { IPersistenceContext } from "./persistence/index.js";
-export { PersistenceContext2 } from "./persistence/index.js";
-
-/**
- * @deprecated Use Container.INVERSITY_TYPES or import from types directly.
- */
 export { INVERSITY_TYPES } from "./types/inversifyTypes.js";
-
-/**
- * @deprecated Use Types.api.Request instead.
- */
-export type { Request } from "./types/v1/api/index.js";
-
-/**
- * @deprecated Use Types.api.Response instead.
- */
-export type { Response } from "./types/v1/api/index.js";
-
-/**
- * @deprecated Use Databases namespace instead.
- */
-export { BaseRepository } from "./databases/interfaces/BaseRepository.js";

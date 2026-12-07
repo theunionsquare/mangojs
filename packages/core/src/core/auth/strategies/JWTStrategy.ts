@@ -1,4 +1,5 @@
 import { injectable } from "inversify";
+import jwt from "jsonwebtoken";
 import { Request } from "express";
 import { BaseAuthStrategy } from "./BaseAuthStrategy.js";
 import type {
@@ -15,13 +16,6 @@ import { AuthenticationError } from "../errors/AuthenticationError.js";
  * @description Type definitions for authentication module, including user and context interfaces, token generation payload, and strategy configuration options.
  */
 
-// Dynamic import for jsonwebtoken - it's an optional peer dependency
-let jwt: typeof import("jsonwebtoken") | null = null;
-try {
-  jwt = require("jsonwebtoken");
-} catch {
-  // jsonwebtoken not installed - will throw on first use
-}
 
 /**
  * Default JWT strategy options
@@ -123,12 +117,6 @@ export class JWTStrategy extends BaseAuthStrategy {
   }
 
   private validateOptions(): void {
-    if (!jwt) {
-      throw new Error(
-        "JWTStrategy requires 'jsonwebtoken' package. Install it with: npm install jsonwebtoken",
-      );
-    }
-
     const algo = this.options.algorithm;
     const isSymmetric = algo.startsWith("HS");
     const isAsymmetric = algo.startsWith("RS") || algo.startsWith("ES");
@@ -177,34 +165,9 @@ export class JWTStrategy extends BaseAuthStrategy {
     if (!token) return null;
 
     try {
-      const verifyOptions: import("jsonwebtoken").VerifyOptions = {
-        algorithms: [
-          this.options.algorithm as import("jsonwebtoken").Algorithm,
-        ],
-        clockTolerance: this.options.clockTolerance,
-        ignoreExpiration: this.options.ignoreExpiration,
-      };
-
-      if (this.options.issuer) {
-        verifyOptions.issuer = this.options.issuer;
-      }
-
-      if (
-        this.options.audience &&
-        (Array.isArray(this.options.audience)
-          ? this.options.audience.length > 0
-          : true)
-      ) {
-        const audience = this.options.audience;
-        if (Array.isArray(audience) && audience.length > 0) {
-          verifyOptions.audience = audience as [string, ...string[]];
-        } else if (typeof audience === "string") {
-          verifyOptions.audience = audience;
-        }
-      }
-
+      const verifyOptions = this.buildVerifyOptions();
       const secret = this.getVerificationKey();
-      const decoded = jwt!.verify(
+      const decoded = jwt.verify(
         token,
         secret,
         verifyOptions,
@@ -249,10 +212,6 @@ export class JWTStrategy extends BaseAuthStrategy {
     payload: GenerateTokenPayload,
     options?: { expiresIn?: number },
   ): Promise<AuthCredentials> {
-    if (!jwt) {
-      throw new Error("JWTStrategy requires 'jsonwebtoken' package");
-    }
-
     const signingKey = this.getSigningKey();
     const expiresIn = options?.expiresIn ?? this.options.expiresIn;
 
@@ -331,21 +290,47 @@ export class JWTStrategy extends BaseAuthStrategy {
     return result;
   }
 
+  /** Verification options shared by authenticate() and verifyToken() */
+  private buildVerifyOptions(): import("jsonwebtoken").VerifyOptions {
+    const verifyOptions: import("jsonwebtoken").VerifyOptions = {
+      algorithms: [
+        this.options.algorithm as import("jsonwebtoken").Algorithm,
+      ],
+      clockTolerance: this.options.clockTolerance,
+      ignoreExpiration: this.options.ignoreExpiration,
+    };
+
+    if (this.options.issuer) {
+      verifyOptions.issuer = this.options.issuer;
+    }
+
+    if (
+      this.options.audience &&
+      (Array.isArray(this.options.audience)
+        ? this.options.audience.length > 0
+        : true)
+    ) {
+      const audience = this.options.audience;
+      if (Array.isArray(audience) && audience.length > 0) {
+        verifyOptions.audience = audience as [string, ...string[]];
+      } else if (typeof audience === "string") {
+        verifyOptions.audience = audience;
+      }
+    }
+    return verifyOptions;
+  }
+
   /**
    * Verify a token without request context
    */
   async verifyToken(token: string): Promise<IAuthUser | null> {
-    if (!jwt) {
-      throw new Error("JWTStrategy requires 'jsonwebtoken' package");
-    }
-
     try {
       const secret = this.getVerificationKey();
-      const decoded = jwt.verify(token, secret, {
-        algorithms: [
-          this.options.algorithm as import("jsonwebtoken").Algorithm,
-        ],
-      }) as import("jsonwebtoken").JwtPayload;
+      const decoded = jwt.verify(
+        token,
+        secret,
+        this.buildVerifyOptions(),
+      ) as import("jsonwebtoken").JwtPayload;
 
       return this.mapPayloadToUser(decoded);
     } catch {
@@ -405,17 +390,6 @@ export class JWTStrategy extends BaseAuthStrategy {
   private mapPayloadToUser(
     payload: import("jsonwebtoken").JwtPayload,
   ): IAuthUser {
-    // DEBUG: Log the raw JWT payload
-    console.log(
-      "[JWTStrategy DEBUG] Raw payload:",
-      JSON.stringify(payload, null, 2),
-    );
-    console.log(
-      "[JWTStrategy DEBUG] payload.permissions:",
-      payload.permissions,
-    );
-    console.log("[JWTStrategy DEBUG] payload.roles:", payload.roles);
-
     return {
       id: payload.sub || payload.id || payload.uid || "",
       userType: payload.userType || payload.type || payload.role || "user",

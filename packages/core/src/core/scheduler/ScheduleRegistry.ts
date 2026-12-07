@@ -1,5 +1,6 @@
 import { injectable } from 'inversify'
-import * as schedule from 'node-schedule'
+import type * as scheduleType from 'node-schedule'
+import { requireOptional } from '../utils/optionalDependency.js'
 import { MetadataKeys } from '../utils/metadata.keys.js'
 import {
     IScheduleRegistry,
@@ -72,8 +73,9 @@ export class ScheduleRegistry implements IScheduleRegistry {
             entry.instance = this.taskRunner.createInstance(entry.taskClass, entry.metadata)
         }
 
-        // Create cron job using node-schedule
-        const jobOptions: schedule.RecurrenceSpecObjLit = {}
+        // Create cron job using node-schedule (optional peer dependency)
+        const schedule = requireOptional<typeof scheduleType>('node-schedule', 'Scheduled tasks')
+        const jobOptions: scheduleType.RecurrenceSpecObjLit = {}
         if (entry.metadata.options.timezone) {
             jobOptions.tz = entry.metadata.options.timezone
         }

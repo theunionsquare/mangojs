@@ -32,25 +32,25 @@ import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
  * ```typescript
  * class UserController {
  *   // Basic usage: User must be ADMIN
- *   @HasUserType([AuthUserType.ADMIN])
+ *   @HasUserType(["ADMIN"])
  *   async deleteUser(req: Request, res: Response) {
  *     // Only accessible by users with ADMIN type
  *   }
  *
  *   // Multiple user types in one decorator (OR within decorator)
- *   @HasUserType([AuthUserType.ADMIN, AuthUserType.MODERATOR])
+ *   @HasUserType(["ADMIN", "MODERATOR"])
  *   async updateUser(req: Request, res: Response) {
  *     // Accessible by users with ADMIN or MODERATOR type
  *   }
  *
  *   // With custom error message
- *   @HasUserType([AuthUserType.ADMIN], {
+ *   @HasUserType(["ADMIN"], {
  *     errorMessage: "Only administrators can access this endpoint"
  *   })
  *   async adminOnlyEndpoint(req: Request, res: Response) {}
  *
  *   // With custom error handler
- *   @HasUserType([AuthUserType.PARTNER], {
+ *   @HasUserType(["PARTNER"], {
  *     errorHandler: (res, error) => {
  *       res.status(403).json({ error: "Partner access required" });
  *     }
@@ -58,13 +58,13 @@ import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
  *   async partnerEndpoint(req: Request, res: Response) {}
  *
  *   // Disabled for testing
- *   @HasUserType([AuthUserType.ADMIN], {
+ *   @HasUserType(["ADMIN"], {
  *     disabled: process.env.NODE_ENV === "test"
  *   })
  *   async testEndpoint(req: Request, res: Response) {}
  *
  *   // AND logic (default): Must be PARTNER AND have partner_admin group
- *   @HasUserType([AuthUserType.PARTNER])
+ *   @HasUserType(["PARTNER"])
  *   @HasGroups(["partner_admin"])
  *   async getPartnerData(req: Request, res: Response) {
  *     // User must be PARTNER AND have partner_admin group
@@ -72,8 +72,8 @@ import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
  *
  *   // OR logic: Must be ADMIN OR PARTNER
  *   @OrAuth()
- *   @HasUserType([AuthUserType.ADMIN])
- *   @HasUserType([AuthUserType.PARTNER])
+ *   @HasUserType(["ADMIN"])
+ *   @HasUserType(["PARTNER"])
  *   async flexibleAccess(req: Request, res: Response) {
  *     // User can be ADMIN OR PARTNER (at least one must match)
  *   }

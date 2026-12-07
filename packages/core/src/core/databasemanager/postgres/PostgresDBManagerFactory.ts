@@ -4,7 +4,7 @@ import { ContainerRegistry } from "../../container/index.js";
 import { INVERSITY_TYPES } from "../../types/inversifyTypes.js";
 import { Loggers } from "../../index.js";
 import { ConnectionError } from "../../errors/databaseErrors.js";
-import { DataSource } from "typeorm";
+import type { DataSource } from "typeorm";
 import { URL } from "url";
 
 import type {
@@ -50,9 +50,11 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
 
   private get logger(): Loggers.ILogger {
     if (!this._logger) {
-      this._logger = ContainerRegistry.getDefault()
+      const logger: Loggers.ILogger = ContainerRegistry.getDefault()
         .get<Loggers.ILoggerFactory>(INVERSITY_TYPES.LoggerFactory)
         .getLogger();
+      this._logger = logger;
+      return logger;
     }
     return this._logger;
   }
@@ -98,6 +100,8 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
    * Initialize the DataSource (called only once)
    */
   private async initializeDataSource(): Promise<DataSource> {
+    // Outside the try: a missing peer must surface as such, not as a connection failure
+    const typeorm = await loadTypeorm();
     try {
       let dataSource: DataSource;
 
@@ -106,7 +110,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
         dbUrl.searchParams.delete("options");
         this.logger.debug(`POSTGRES-URL: ${dbUrl.toString()}`);
 
-        dataSource = new DataSource({
+        dataSource = new typeorm.DataSource({
           type: "postgres",
           url: this.connection.url,
           ssl: true,
@@ -115,7 +119,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
           logging: this.logging,
         });
       } else {
-        dataSource = new DataSource({
+        dataSource = new typeorm.DataSource({
           ...this.connection,
           ...{
             type: "postgres",
@@ -131,7 +135,8 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
 
       return dataSource;
     } catch (e) {
-      const message = `Can't connect to ${this.connection["host"]}: ${e}`;
+      const target = "url" in this.connection ? "the configured URL" : this.connection.host;
+      const message = `Can't connect to ${target}: ${e}`;
       this.logger.error(message);
       throw new ConnectionError(message);
     }
@@ -139,5 +144,17 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
 
   async getStatus() {
     return true;
+  }
+}
+
+/** typeorm is an optional peer dependency (ESM-only), loaded on first connection. */
+async function loadTypeorm(): Promise<typeof import("typeorm")> {
+  try {
+    return await import("typeorm");
+  } catch (e) {
+    throw Object.assign(
+      new Error("PostgreSQL/CockroachDB support requires the optional peer dependency 'typeorm'. Install it with: npm install typeorm"),
+      { cause: e },
+    );
   }
 }

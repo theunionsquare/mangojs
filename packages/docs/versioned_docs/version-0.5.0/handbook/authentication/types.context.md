@@ -232,6 +232,10 @@ type Permission = (typeof Permissions)[keyof typeof Permissions];
 
 ### Typed Request
 
+<<<<<<< HEAD
+=======
+<!-- skip-check -->
+>>>>>>> origin/main
 ```typescript
 import { Request, IAuthContext } from "@mangojs/core";
 

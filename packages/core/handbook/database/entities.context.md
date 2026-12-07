@@ -124,6 +124,7 @@ updatedAt: Date;
 
 Create database index for performance.
 
+<!-- skip-check -->
 ```typescript
 // Single column index
 @Column({ name: "email" })

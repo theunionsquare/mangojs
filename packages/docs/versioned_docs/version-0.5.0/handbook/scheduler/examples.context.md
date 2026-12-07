@@ -501,5 +501,9 @@ export class SchedulerController {
 - [Architecture](./architecture.context.md) - System architecture overview
 - [Decorators](./decorators.context.md) - `@Schedule` decorator details
 - [Scheduled Task](./scheduled-task.context.md) - Base class and lifecycle
+<<<<<<< HEAD
 - [Schedule Registry](./schedule-registry.context.md) - Registry API
+=======
+- [Schedule Registry](./server-builder-schedule.context.md) - Registry API
+>>>>>>> origin/main
 - [Types Reference](./types.context.md) - Complete type definitions

@@ -1,0 +1,16 @@
+{
+  "id": "conflict-409",
+  "prompt": "Add POST /api/v1/users with JSON body { \"email\": string }. The email \"taken@example.com\" is already registered: respond 409 using APIError/errorHandler with errorCode \"EMAIL-TAKEN\". Any other email responds 201 with { ok: true, data: { email } }. Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": {
+    "method": "POST",
+    "path": "/api/v1/users",
+    "body": {
+      "email": "taken@example.com"
+    },
+    "status": 409,
+    "json": {
+      "ok": false,
+      "errorCode": "EMAIL-TAKEN"
+    }
+  }
+}

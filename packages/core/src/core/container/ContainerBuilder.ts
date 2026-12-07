@@ -427,8 +427,6 @@ export class ContainerBuilder {
   /**
    * Configure MongoDB database and persistence
    *
-   * @deprecated MongoDB support is deprecated. Use PostgreSQL or CockroachDB instead.
-   *
    * @example
    * ```typescript
    * builder.withMongoDB({

@@ -4,7 +4,7 @@ import { ContainerRegistry } from "../../container/index.js";
 import { INVERSITY_TYPES } from "../../types/inversifyTypes.js";
 import { Loggers } from "../../index.js";
 import { ConnectionError } from "../../errors/databaseErrors.js";
-import { DataSource } from "typeorm";
+import type { DataSource } from "typeorm";
 import { URL } from "url";
 
 import type {
@@ -43,9 +43,11 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
 
   private get logger(): Loggers.ILogger {
     if (!this._logger) {
-      this._logger = ContainerRegistry.getDefault()
+      const logger: Loggers.ILogger = ContainerRegistry.getDefault()
         .get<Loggers.ILoggerFactory>(INVERSITY_TYPES.LoggerFactory)
         .getLogger();
+      this._logger = logger;
+      return logger;
     }
     return this._logger;
   }
@@ -65,6 +67,8 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
   dbConnection(): void {}
 
   async getConnection(): Promise<{}> {
+    // Outside the try: a missing peer must surface as such, not as a connection failure
+    const typeorm = await loadTypeorm();
     try {
       this.logger.debug("COCKROACH-START-CONNECTION");
 
@@ -73,7 +77,7 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
         const dbUrl = new URL(this.connection.url);
         dbUrl.searchParams.delete("options");
         this.logger.debug(`COCKROACH-URL: ${dbUrl.toString()}`);
-        const AppDataSource = new DataSource({
+        const AppDataSource = new typeorm.DataSource({
           type: "cockroachdb",
           url: this.connection.url,
           ssl: true,
@@ -86,7 +90,7 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
 
         return AppDataSource.manager;
       } else {
-        const AppDataSource = new DataSource({
+        const AppDataSource = new typeorm.DataSource({
           ...this.connection,
           ...{
             type: "cockroachdb",
@@ -110,5 +114,17 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
 
   async getStatus() {
     return true;
+  }
+}
+
+/** typeorm is an optional peer dependency (ESM-only), loaded on first connection. */
+async function loadTypeorm(): Promise<typeof import("typeorm")> {
+  try {
+    return await import("typeorm");
+  } catch (e) {
+    throw Object.assign(
+      new Error("PostgreSQL/CockroachDB support requires the optional peer dependency 'typeorm'. Install it with: npm install typeorm"),
+      { cause: e },
+    );
   }
 }

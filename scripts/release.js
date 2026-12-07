@@ -11,7 +11,13 @@
  * 1. Updates @mangojs/core version
  * 2. Creates Docusaurus version snapshot
  * 3. Commits and tags the release
- * 4. Optionally publishes to public npm and private GitHub Packages
+ * 4. Optionally publishes the GitHub Packages mirror (--mirror); npm is published by CI
+ *
+ * Publish path (see also .github/workflows/publish.yml):
+ *   - npmjs.org is the primary registry (packages/core publishConfig). CI publishes
+ *     it on a `v*` tag with --provenance (requires the NPM_TOKEN secret).
+ *   - GitHub Packages is a secondary mirror, published only by this script.
+ *   - The root package.json is private and has no publishConfig.
  */
 
 const { execSync } = require('child_process');
@@ -35,7 +41,7 @@ function main() {
   const version = process.argv[2];
   const flags = process.argv.slice(3);
   const dryRun = flags.includes('--dry-run');
-  const skipPublish = flags.includes('--skip-publish');
+  const mirror = flags.includes('--mirror');
   const skipGit = flags.includes('--skip-git');
   const skipDocs = flags.includes('--skip-docs');
 
@@ -48,14 +54,14 @@ Arguments:
 
 Options:
   --dry-run      Show what would be done without making changes
-  --skip-publish Skip npm publish
+  --mirror       Also publish to the GitHub Packages mirror (npm is published by CI on tag push)
   --skip-git     Skip git commit and tag
   --skip-docs     Skip Docusaurus version snapshot
 
 Examples:
   pnpm release 1.0.0
   pnpm release 1.0.0-beta.1 --dry-run
-  pnpm release 1.0.0 --skip-publish
+  pnpm release 1.0.0 --mirror
 `);
     process.exit(1);
   }
@@ -68,7 +74,7 @@ Examples:
   }
 
   console.log(`\n🥭 MangoJS Release v${version}\n`);
-  console.log(`Options: ${dryRun ? 'DRY RUN' : 'LIVE'}, publish: ${!skipPublish}, git: ${!skipGit}`);
+  console.log(`Options: ${dryRun ? 'DRY RUN' : 'LIVE'}, mirror: ${mirror}, git: ${!skipGit}`);
 
   if (dryRun) {
     console.log('\n⚠️  DRY RUN - No changes will be made\n');
@@ -113,16 +119,17 @@ Examples:
     console.log(`   Committed and tagged: v${version}`);
   }
 
-  // Step 5: Publish package to public npm and private GitHub Packages
-  if (!skipPublish) {
-    console.log('\n🚀 Step 5: Publishing package...');
+  // Step 5: npm publishing is done by CI (.github/workflows/publish.yml) when the
+  // v* tag is pushed, so the release has provenance, release notes and green tests.
+  // The GitHub Packages mirror is published from here only on request (--mirror).
+  if (mirror) {
+    console.log('\n🚀 Step 5: Publishing to the GitHub Packages mirror...');
     if (!dryRun) {
-      exec('pnpm --filter @theunionsquare/mangojs-core publish --no-git-checks');
       exec(
         'pnpm --filter @theunionsquare/mangojs-core publish --no-git-checks --registry https://npm.pkg.github.com'
       );
     }
-    console.log(`   Published @theunionsquare/mangojs-core@${version} to npm (public) and GitHub Packages (private)`);
+    console.log(`   Published @theunionsquare/mangojs-core@${version} to GitHub Packages`);
   }
 
   // Summary
@@ -131,7 +138,7 @@ Examples:
 
 Next steps:
 ${!skipGit ? '  • Push changes: git push && git push --tags' : ''}
-${skipPublish ? '  • Publish manually: pnpm --filter @mangojs/core publish' : ''}
+  • Publish to npm: push the tag (CI publishes under the next dist-tag), then run the Promote workflow
   • Build Docker: docker build -t mangojs-web .
   • Deploy: docker-compose up -d
 `);

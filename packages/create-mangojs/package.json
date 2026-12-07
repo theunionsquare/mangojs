@@ -1,0 +1,27 @@
+{
+  "name": "create-mangojs",
+  "version": "0.1.0",
+  "description": "Scaffold a MangoJS service: npm create mangojs my-service",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "create-mangojs": "./bin.js",
+    "mangojs-g": "./generate.js"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "bin.js",
+    "generate.js",
+    "index.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

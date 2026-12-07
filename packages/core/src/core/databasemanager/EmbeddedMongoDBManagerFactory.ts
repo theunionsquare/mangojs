@@ -1,13 +1,11 @@
 import { injectable } from 'inversify'
 import { IDatabaseManagerFactory } from './types.js'
-import mongoose from 'mongoose'
+import type mongoose from 'mongoose'
+import { requireOptional } from '../utils/optionalDependency.js'
 import { ConnectionError } from '../errors/databaseErrors.js'
 
 /**
  * Embedded MongoDB manager factory for testing purposes.
- *
- * @deprecated This class will be removed in a future version.
- * Use PostgresDBManagerFactory or CockRoachDBManagerFactory instead.
  */
 @injectable()
 export class EmbeddedMongoDBManagerFactory implements IDatabaseManagerFactory {
@@ -29,10 +27,11 @@ export class EmbeddedMongoDBManagerFactory implements IDatabaseManagerFactory {
         // return this._mongooseConn;
     }
 
-    async getConnection(): Promise<typeof mongoose> {
+    async getConnection(): Promise<any> {
+        const m = requireOptional<typeof mongoose>('mongoose', 'MongoDB support')
         try {
             console.log(`${this.signature}-GET-CONNECTION`)
-            const connection = await mongoose.connect('')
+            const connection = await m.connect('')
             console.log(
                 `${this.signature}:Successfully connected to ${'asdas'}`
             )

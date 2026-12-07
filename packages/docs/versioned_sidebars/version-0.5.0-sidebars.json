@@ -158,6 +158,10 @@
       "type": "category",
       "label": "Guides",
       "items": [
+<<<<<<< HEAD
+=======
+        "handbook/guides/requirements.context",
+>>>>>>> origin/main
         "handbook/guides/troubleshooting.context"
       ]
     },

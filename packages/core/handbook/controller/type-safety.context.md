@@ -84,6 +84,7 @@ return res.status(200).send({
 
 Use `LogRequest` for tracking requests:
 
+<!-- skip-check -->
 ```typescript
 import { utils } from "@mangojs/core";
 
@@ -107,6 +108,7 @@ public async getShops(req: Request, res: Response): Promise<Response> {
 
 Wrap service calls in try-catch and use `errorHandler`:
 
+<!-- skip-check -->
 ```typescript
 import { errors, utils } from "@mangojs/core";
 

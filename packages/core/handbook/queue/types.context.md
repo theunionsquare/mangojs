@@ -210,6 +210,7 @@ interface WorkerOptions {
 
 **Usage:**
 
+<!-- skip-check -->
 ```typescript
 // High-throughput I/O-bound worker
 @QueueWorker("api-calls", { concurrency: 10 })

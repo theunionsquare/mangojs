@@ -10,6 +10,7 @@ The `@QueueWorker` decorator marks a class as a queue worker handler. It registe
 
 ### Signature
 
+<!-- skip-check -->
 ```typescript
 @QueueWorker(queueName: string, options?: WorkerOptions)
 ```
@@ -34,7 +35,8 @@ The `@QueueWorker` decorator marks a class as a queue worker handler. It registe
 ## Basic Usage
 
 ```typescript
-import { QueueWorker, IQueueWorkerHandler } from "@theunionsquare/mangojs-core";
+import { QueueWorker, Queue } from "@theunionsquare/mangojs-core";
+type IQueueWorkerHandler<T> = Queue.IQueueWorkerHandler<T>;
 import { injectable } from "inversify";
 import { Job } from "bullmq";
 

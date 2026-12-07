@@ -12,7 +12,7 @@ import { MetadataKeys } from "../../utils/metadata.keys.js";
  * @example
  * ```typescript
  * @Controller("/api/iam/v1/partners/users")
- * @ClassHasUserType([AuthUserType.PARTNER])
+ * @ClassHasUserType(["PARTNER"])
  * export class PartnerUserController {
  *   @Get("/")
  *   async getPartnerUsers(req: Request, res: Response) {

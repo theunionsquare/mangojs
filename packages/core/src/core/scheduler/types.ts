@@ -1,4 +1,3 @@
-import { Job } from 'node-schedule'
 
 /**
  * Options for the @Schedule decorator
@@ -115,9 +114,18 @@ export interface TaskEntry {
     name: string
     taskClass: ScheduledTaskConstructor
     instance?: IScheduledTask
-    cronJob?: Job
+    cronJob?: ScheduledJobHandle
     metadata: ScheduleMetadata
     status: TaskStatus
     lastRun?: Date
     lastError?: Error
+}
+
+/**
+ * Minimal structural view of a `node-schedule` Job, so these declarations do not
+ * depend on the optional `node-schedule` types being installed.
+ */
+export interface ScheduledJobHandle {
+    cancel(reschedule?: boolean): boolean
+    nextInvocation(): Date | null | undefined
 }

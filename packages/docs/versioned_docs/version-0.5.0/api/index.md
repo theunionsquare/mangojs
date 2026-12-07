@@ -11,15 +11,23 @@ sidebar_label: MangoJS
 - [Authorization](MangoJS/namespaces/Authorization/index.md)
 - [Builders](MangoJS/namespaces/Builders/index.md)
 - [Cache](MangoJS/namespaces/Cache/index.md)
+<<<<<<< HEAD
 - [Clients](MangoJS/namespaces/Clients/index.md)
 - [Container](MangoJS/namespaces/Container/index.md)
 - [DatabaseManager](MangoJS/namespaces/DatabaseManager/index.md)
 - [~~Databases~~](MangoJS/namespaces/Databases/index.md)
+=======
+- [Container](MangoJS/namespaces/Container/index.md)
+- [DatabaseManager](MangoJS/namespaces/DatabaseManager/index.md)
+>>>>>>> origin/main
 - [Decorators](MangoJS/namespaces/Decorators/index.md)
 - [Errors](MangoJS/namespaces/Errors/index.md)
 - [Integrations](MangoJS/namespaces/Integrations/index.md)
 - [Loggers](MangoJS/namespaces/Loggers/index.md)
+<<<<<<< HEAD
 - [~~Mappers~~](MangoJS/namespaces/Mappers/index.md)
+=======
+>>>>>>> origin/main
 - [Middlewares](MangoJS/namespaces/Middlewares/index.md)
 - [Persistence](MangoJS/namespaces/Persistence/index.md)
 - [Queue](MangoJS/namespaces/Queue/index.md)
@@ -31,7 +39,11 @@ sidebar_label: MangoJS
 
 ### Methods
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:6](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L6)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:6](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L6)
+>>>>>>> origin/main
 
 HTTP VERB ENUM
 
@@ -43,7 +55,11 @@ HTTP VERB ENUM
 DELETE: "delete";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:10](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L10)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:10](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L10)
+>>>>>>> origin/main
 
 ##### GET
 
@@ -51,7 +67,11 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:10](ht
 GET: "get";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:7](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L7)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:7](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L7)
+>>>>>>> origin/main
 
 ##### POST
 
@@ -59,7 +79,11 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:7](htt
 POST: "post";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:8](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L8)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:8](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L8)
+>>>>>>> origin/main
 
 ##### PUT
 
@@ -67,6 +91,7 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:8](htt
 PUT: "put";
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L9)
 
 ## Classes
@@ -328,12 +353,19 @@ Result of the transaction
 ###### Implementation of
 
 [`IPersistenceContext`](MangoJS/namespaces/Persistence/index.md#ipersistencecontext).[`inTransaction`](MangoJS/namespaces/Persistence/index.md#intransaction-4)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:9](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L9)
+>>>>>>> origin/main
 
 ## Interfaces
 
 ### IRouter
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:16](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L16)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:16](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L16)
+>>>>>>> origin/main
 
 Router interface
 
@@ -345,7 +377,11 @@ Router interface
 handlerName: string | symbol;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:19](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L19)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:19](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L19)
+>>>>>>> origin/main
 
 ##### method
 
@@ -353,7 +389,11 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:19](ht
 method: Methods;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:17](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L17)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:17](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L17)
+>>>>>>> origin/main
 
 ##### path
 
@@ -361,6 +401,7 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:17](ht
 path: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:18](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L18)
 
 ***
@@ -10954,6 +10995,9 @@ v10.0.0
 ```ts
 ExpressResponse.writeProcessing
 ```
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:18](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L18)
+>>>>>>> origin/main
 
 ## Variables
 
@@ -10963,7 +11007,11 @@ ExpressResponse.writeProcessing
 const Delete: (path) => MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:58](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L58)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:58](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L58)
+>>>>>>> origin/main
 
 #### Parameters
 
@@ -10983,7 +11031,11 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:58](ht
 const Get: (path) => MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:52](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L52)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:52](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L52)
+>>>>>>> origin/main
 
 #### Parameters
 
@@ -10997,22 +11049,35 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:52](ht
 
 ***
 
+<<<<<<< HEAD
 ### ~~INVERSITY\_TYPES~~
+=======
+### INVERSITY\_TYPES
+>>>>>>> origin/main
 
 ```ts
 const INVERSITY_TYPES: object;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/types/inversifyTypes.ts:1](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/types/inversifyTypes.ts#L1)
 
 #### Type Declaration
 
 ##### ~~ApplicationPreCheck~~
+=======
+Defined in: [packages/core/src/core/types/inversifyTypes.ts:1](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/types/inversifyTypes.ts#L1)
+
+#### Type Declaration
+
+##### ApplicationPreCheck
+>>>>>>> origin/main
 
 ```ts
 ApplicationPreCheck: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~AuthorizationContext~~
 
 ```ts
@@ -11024,6 +11089,9 @@ AuthorizationContext: symbol;
 Use AuthStrategyRegistry instead
 
 ##### ~~AuthStrategyRegistry~~
+=======
+##### AuthStrategyRegistry
+>>>>>>> origin/main
 
 ```ts
 AuthStrategyRegistry: symbol;
@@ -11033,58 +11101,93 @@ Registry that collects all auth strategies via
 
 ###### Multi Inject
 
+<<<<<<< HEAD
 ##### ~~DatabaseManagerFactory~~
+=======
+##### DatabaseManagerFactory
+>>>>>>> origin/main
 
 ```ts
 DatabaseManagerFactory: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~EmailServiceFactory~~
+=======
+##### EmailServiceFactory
+>>>>>>> origin/main
 
 ```ts
 EmailServiceFactory: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~LoggerFactory~~
+=======
+##### LoggerFactory
+>>>>>>> origin/main
 
 ```ts
 LoggerFactory: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~PersistenceContext~~
+=======
+##### PersistenceContext
+>>>>>>> origin/main
 
 ```ts
 PersistenceContext: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~QueueClient~~
+=======
+##### QueueClient
+>>>>>>> origin/main
 
 ```ts
 QueueClient: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~QueueManager~~
+=======
+##### QueueManager
+>>>>>>> origin/main
 
 ```ts
 QueueManager: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~ScheduleRegistry~~
+=======
+##### ScheduleRegistry
+>>>>>>> origin/main
 
 ```ts
 ScheduleRegistry: symbol;
 ```
 
+<<<<<<< HEAD
 ##### ~~SetUpDatabaseAction~~
+=======
+##### SetUpDatabaseAction
+>>>>>>> origin/main
 
 ```ts
 SetUpDatabaseAction: symbol;
 ```
 
+<<<<<<< HEAD
 #### Deprecated
 
 Use Container.INVERSITY_TYPES or import from types directly.
 
+=======
+>>>>>>> origin/main
 ***
 
 ### Post()
@@ -11093,7 +11196,11 @@ Use Container.INVERSITY_TYPES or import from types directly.
 const Post: (path) => MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:54](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L54)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:54](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L54)
+>>>>>>> origin/main
 
 #### Parameters
 
@@ -11113,7 +11220,11 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:54](ht
 const Put: (path) => MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:56](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L56)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:56](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L56)
+>>>>>>> origin/main
 
 #### Parameters
 
@@ -11133,7 +11244,11 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:56](ht
 const Use: (handler) => MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:82](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/handlers.decorator.ts#L82)
+=======
+Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:83](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/handlers.decorator.ts#L83)
+>>>>>>> origin/main
 
 #### Parameters
 
@@ -11153,7 +11268,11 @@ Defined in: [packages/core/src/core/decorators/http/handlers.decorator.ts:82](ht
 function Controller(basePath): ClassDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/controller.decorator.ts:8](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/controller.decorator.ts#L8)
+=======
+Defined in: [packages/core/src/core/decorators/http/controller.decorator.ts:8](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/controller.decorator.ts#L8)
+>>>>>>> origin/main
 
 Define the base API address
 
@@ -11177,7 +11296,11 @@ string
 function Middleware(middleware): MethodDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/http/middleware.decorator.ts:11](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/http/middleware.decorator.ts#L11)
+=======
+Defined in: [packages/core/src/core/decorators/http/middleware.decorator.ts:11](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/http/middleware.decorator.ts#L11)
+>>>>>>> origin/main
 
 Generic Middleware decoratoor
 
@@ -11203,7 +11326,11 @@ function in the form (req: Request, res: Response, next: NextFunction) =\> \{
 function QueueWorker(queueName, options?): <T>(target) => T;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/queue/queueWorker.decorator.ts:24](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/queue/queueWorker.decorator.ts#L24)
+=======
+Defined in: [packages/core/src/core/decorators/queue/queueWorker.decorator.ts:24](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/queue/queueWorker.decorator.ts#L24)
+>>>>>>> origin/main
 
 #### Parameters
 
@@ -11265,7 +11392,11 @@ export class EmailWorker implements IQueueWorkerHandler {
 function Schedule(cron, options?): ClassDecorator;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/decorators/scheduler/schedule.decorator.ts:32](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/decorators/scheduler/schedule.decorator.ts#L32)
+=======
+Defined in: [packages/core/src/core/decorators/scheduler/schedule.decorator.ts:32](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/decorators/scheduler/schedule.decorator.ts#L32)
+>>>>>>> origin/main
 
 Decorator to mark a class as a scheduled task.
 
@@ -11308,9 +11439,12 @@ export class DailyTask extends ScheduledTask {
   }
 }
 ```
+<<<<<<< HEAD
 
 ## References
 
 ### ~~IPersistenceContext~~
 
 Re-exports [IPersistenceContext](MangoJS/namespaces/Persistence/index.md#ipersistencecontext)
+=======
+>>>>>>> origin/main

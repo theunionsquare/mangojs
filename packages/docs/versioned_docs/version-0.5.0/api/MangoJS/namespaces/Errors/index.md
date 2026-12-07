@@ -9,14 +9,25 @@ Error types and handling
 ## Namespaces
 
 - [DatabaseErrors](namespaces/DatabaseErrors/index.md)
+<<<<<<< HEAD
 - [~~DecoratorErrors~~](namespaces/DecoratorErrors/index.md)
 - [~~utils~~](namespaces/utils/index.md)
+=======
+>>>>>>> origin/main
 
 ## Classes
 
 ### APIError
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/baseErrors.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L9)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/baseErrors.ts:9](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L9)
+========
+Defined in: [packages/core/src/core/errors/baseErrors.ts:9](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/baseErrors.ts#L9)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 Base API error class for HTTP error responses.
 
@@ -30,10 +41,13 @@ throw new APIError(404, 'NOT_FOUND', 'Resource not found');
 
 - `Error`
 
+<<<<<<< HEAD
 #### Extended by
 
 - [`Unauthorized`](namespaces/DecoratorErrors/index.md#unauthorized)
 
+=======
+>>>>>>> origin/main
 #### Constructors
 
 ##### Constructor
@@ -45,7 +59,15 @@ new APIError(
    errorMessage): APIError;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/baseErrors.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L15)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/baseErrors.ts:15](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L15)
+========
+Defined in: [packages/core/src/core/errors/baseErrors.ts:15](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/baseErrors.ts#L15)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -79,7 +101,15 @@ Error.constructor
 readonly errorCode: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/baseErrors.ts:11](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L11)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/baseErrors.ts:11](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L11)
+========
+Defined in: [packages/core/src/core/errors/baseErrors.ts:11](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/baseErrors.ts#L11)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 ##### errorMessage
 
@@ -87,7 +117,15 @@ Defined in: [packages/core/src/core/errors/baseErrors.ts:11](https://github.com/
 readonly errorMessage: string;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/baseErrors.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L12)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/baseErrors.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L12)
+========
+Defined in: [packages/core/src/core/errors/baseErrors.ts:12](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/baseErrors.ts#L12)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 ##### errorName
 
@@ -95,7 +133,15 @@ Defined in: [packages/core/src/core/errors/baseErrors.ts:12](https://github.com/
 readonly errorName: string = 'APIError';
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/baseErrors.ts:13](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L13)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/baseErrors.ts:13](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L13)
+========
+Defined in: [packages/core/src/core/errors/baseErrors.ts:13](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/baseErrors.ts#L13)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 ##### message
 
@@ -145,7 +191,15 @@ Error.stack
 readonly statusCode: number;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/baseErrors.ts:10](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L10)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/baseErrors.ts:10](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/baseErrors.ts#L10)
+========
+Defined in: [packages/core/src/core/errors/baseErrors.ts:10](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/baseErrors.ts#L10)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 ##### stackTraceLimit
 
@@ -153,7 +207,11 @@ Defined in: [packages/core/src/core/errors/baseErrors.ts:10](https://github.com/
 static stackTraceLimit: number;
 ```
 
+<<<<<<< HEAD
 Defined in: node\_modules/.pnpm/@types+node@24.10.9/node\_modules/@types/node/globals.d.ts:68
+=======
+Defined in: node\_modules/.pnpm/@types+node@22.20.7/node\_modules/@types/node/globals.d.ts:68
+>>>>>>> origin/main
 
 The `Error.stackTraceLimit` property specifies the number of stack frames
 collected by a stack trace (whether generated by `new Error().stack` or
@@ -179,7 +237,11 @@ Error.stackTraceLimit
 static captureStackTrace(targetObject, constructorOpt?): void;
 ```
 
+<<<<<<< HEAD
 Defined in: node\_modules/.pnpm/@types+node@24.10.9/node\_modules/@types/node/globals.d.ts:52
+=======
+Defined in: node\_modules/.pnpm/@types+node@22.20.7/node\_modules/@types/node/globals.d.ts:52
+>>>>>>> origin/main
 
 Creates a `.stack` property on `targetObject`, which when accessed returns
 a string representing the location in the code at which
@@ -251,7 +313,11 @@ Error.captureStackTrace
 static prepareStackTrace(err, stackTraces): any;
 ```
 
+<<<<<<< HEAD
 Defined in: node\_modules/.pnpm/@types+node@24.10.9/node\_modules/@types/node/globals.d.ts:56
+=======
+Defined in: node\_modules/.pnpm/@types+node@22.20.7/node\_modules/@types/node/globals.d.ts:56
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -281,7 +347,15 @@ Error.prepareStackTrace
 
 ### ConnectionError
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/databaseErrors.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/databaseErrors.ts#L5)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/databaseErrors.ts:5](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/databaseErrors.ts#L5)
+========
+Defined in: [packages/core/src/core/errors/databaseErrors.ts:5](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/databaseErrors.ts#L5)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 Database connection error.
 Thrown when database connection fails.
@@ -298,7 +372,15 @@ Thrown when database connection fails.
 new ConnectionError(message): ConnectionError;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/databaseErrors.ts:6](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/databaseErrors.ts#L6)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/databaseErrors.ts:6](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/databaseErrors.ts#L6)
+========
+Defined in: [packages/core/src/core/errors/databaseErrors.ts:6](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/databaseErrors.ts#L6)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -366,7 +448,11 @@ Error.stack
 static stackTraceLimit: number;
 ```
 
+<<<<<<< HEAD
 Defined in: node\_modules/.pnpm/@types+node@24.10.9/node\_modules/@types/node/globals.d.ts:68
+=======
+Defined in: node\_modules/.pnpm/@types+node@22.20.7/node\_modules/@types/node/globals.d.ts:68
+>>>>>>> origin/main
 
 The `Error.stackTraceLimit` property specifies the number of stack frames
 collected by a stack trace (whether generated by `new Error().stack` or
@@ -392,7 +478,11 @@ Error.stackTraceLimit
 static captureStackTrace(targetObject, constructorOpt?): void;
 ```
 
+<<<<<<< HEAD
 Defined in: node\_modules/.pnpm/@types+node@24.10.9/node\_modules/@types/node/globals.d.ts:52
+=======
+Defined in: node\_modules/.pnpm/@types+node@22.20.7/node\_modules/@types/node/globals.d.ts:52
+>>>>>>> origin/main
 
 Creates a `.stack` property on `targetObject`, which when accessed returns
 a string representing the location in the code at which
@@ -464,7 +554,11 @@ Error.captureStackTrace
 static prepareStackTrace(err, stackTraces): any;
 ```
 
+<<<<<<< HEAD
 Defined in: node\_modules/.pnpm/@types+node@24.10.9/node\_modules/@types/node/globals.d.ts:56
+=======
+Defined in: node\_modules/.pnpm/@types+node@22.20.7/node\_modules/@types/node/globals.d.ts:56
+>>>>>>> origin/main
 
 ###### Parameters
 
@@ -498,7 +592,15 @@ Error.prepareStackTrace
 function errorHandler(res, error): Response<any, Record<string, any>>;
 ```
 
+<<<<<<< HEAD
 Defined in: [packages/core/src/core/errors/errorHandler.ts:21](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/errorHandler.ts#L21)
+=======
+<<<<<<<< HEAD:packages/docs/docs/api/MangoJS/namespaces/Errors/index.md
+Defined in: [packages/core/src/core/errors/errorHandler.ts:21](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/errorHandler.ts#L21)
+========
+Defined in: [packages/core/src/core/errors/errorHandler.ts:21](https://github.com/theunionsquare/mangojs/blob/f7b224f75ffa2daca22096098985eed07e8948f5/packages/core/src/core/errors/errorHandler.ts#L21)
+>>>>>>>> origin/main:packages/docs/versioned_docs/version-0.5.0/api/MangoJS/namespaces/Errors/index.md
+>>>>>>> origin/main
 
 Express error handler that formats API error responses.
 

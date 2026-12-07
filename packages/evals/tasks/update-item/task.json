@@ -1,0 +1,15 @@
+{
+  "id": "update-item",
+  "prompt": "Add PUT /api/v1/items/:id with JSON body { \"name\": string } over an in-memory list of items with ids 1..3. Existing id responds 200 with { ok: true, data: { id, name } }. Unknown id responds 404 using APIError/errorHandler with errorCode \"ITEM-NOT-FOUND\". Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": {
+    "method": "PUT",
+    "path": "/api/v1/items/1",
+    "body": {
+      "name": "renamed"
+    },
+    "status": 200,
+    "json": {
+      "ok": true
+    }
+  }
+}

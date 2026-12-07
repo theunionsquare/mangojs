@@ -187,4 +187,8 @@ server.listen(3000);
 - [Architecture](./architecture.context.md) - System overview
 - [Strategies](./strategies.context.md) - Strategy configuration
 - [Types](./types.context.md) - Type definitions
+<<<<<<< HEAD
 - [Decorators](../architecture/decorators.context.md) - `@HasUserType`, `@HasGroups`, `@RequiresAccess`
+=======
+- [Decorators](../decorators/index.context.md) - `@HasUserType`, `@HasGroups`, `@RequiresAccess`
+>>>>>>> origin/main

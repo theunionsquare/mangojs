@@ -10,6 +10,7 @@ Decorators for controlling access to endpoints based on user authentication and 
 
 ## Quick Reference
 
+<<<<<<< HEAD
 | Decorator | Description |
 |-----------|-------------|
 | `@HasUserType(types[])` | Require specific user types |
@@ -20,6 +21,18 @@ Decorators for controlling access to endpoints based on user authentication and 
 | `@RequiresOwnership(options)` | Verify user owns the resource |
 | `@NoAuth()` | Mark endpoint as public |
 | `@OrAuth()` | Apply OR logic to auth decorators |
+=======
+| Decorator                           | Description                                       |
+| ----------------------------------- | ------------------------------------------------- |
+| `@HasUserType(types[])`             | Require specific user types                       |
+| `@ClassHasUserType(types[])`        | Apply user type to all methods                    |
+| `@HasGroups(groups[])`              | Require user in specific groups                   |
+| `@HasPermissions(perms[])`          | Require specific permissions (wildcard supported) |
+| `@RequiresAccess(resource, action)` | Check resource/action permission                  |
+| `@RequiresOwnership(options)`       | Verify user owns the resource                     |
+| `@NoAuth()`                         | Mark endpoint as public                           |
+| `@OrAuth()`                         | Apply OR logic to auth decorators                 |
+>>>>>>> origin/main
 
 ---
 
@@ -27,18 +40,31 @@ Decorators for controlling access to endpoints based on user authentication and 
 
 Require specific user types to access endpoint.
 
+<<<<<<< HEAD
+=======
+<!-- skip-check -->
+>>>>>>> origin/main
 ```typescript
 import { Decorators, Types } from "@theunionsquare/mangojs-core";
 
 @Get("/admin")
+<<<<<<< HEAD
 @Decorators.auth.HasUserType([Types.enums.AuthUserType.ADMIN])
+=======
+@Decorators.auth.HasUserType(["ADMIN"])
+>>>>>>> origin/main
 async adminOnly(req: Request, res: Response) {}
 
 // Multiple types (OR logic within decorator)
 @Get("/staff")
 @Decorators.auth.HasUserType([
+<<<<<<< HEAD
   Types.enums.AuthUserType.ADMIN,
   Types.enums.AuthUserType.MODERATOR,
+=======
+  "ADMIN",
+  "MODERATOR",
+>>>>>>> origin/main
 ])
 async staffOnly(req: Request, res: Response) {}
 ```
@@ -51,7 +77,11 @@ Apply user type restriction to all methods in a class.
 
 ```typescript
 @Controller("/api/v1/admin")
+<<<<<<< HEAD
 @Decorators.auth.ClassHasUserType([Types.enums.AuthUserType.ADMIN])
+=======
+@Decorators.auth.ClassHasUserType(["ADMIN"])
+>>>>>>> origin/main
 export class AdminController {
   // All methods require ADMIN user type
   @Get("/dashboard")
@@ -169,11 +199,19 @@ Verify user owns the resource being accessed.
 async updateOwnProfile(req: Request, res: Response) {}
 ```
 
+<<<<<<< HEAD
 | Option | Type | Description |
 |--------|------|-------------|
 | `resourceIdParam` | `string` | Request param containing resource ID |
 | `userIdField` | `string` | Field on resource containing owner ID |
 | `resourceLoader` | `function` | Async function to load the resource |
+=======
+| Option            | Type       | Description                           |
+| ----------------- | ---------- | ------------------------------------- |
+| `resourceIdParam` | `string`   | Request param containing resource ID  |
+| `userIdField`     | `string`   | Field on resource containing owner ID |
+| `resourceLoader`  | `function` | Async function to load the resource   |
+>>>>>>> origin/main
 
 ---
 
@@ -243,6 +281,86 @@ async contentEndpoint(req: Request, res: Response) {
 
 ---
 
+<<<<<<< HEAD
+=======
+## Configure Authorization Module
+
+Configure authorization behavior once at application startup using `AuthConfig.configure`.
+
+```typescript
+import { AuthConfig } from "@theunionsquare/mangojs-core";
+
+AuthConfig.configure({
+  userObjectPath: "user", // legacy user path if authContext is not used
+  enableAuditLog: false,
+  cacheValidationResults: true,
+  cacheTTL: 60_000,
+  cacheMaxSize: 1000,
+  onUnauthorized: async (req, error) => {
+    await auditRepository.insert({
+      path: req.originalUrl,
+      method: req.method,
+      validator: error.details.failedValidator,
+      code: error.code,
+      at: new Date().toISOString(),
+    });
+  },
+});
+```
+
+| Option                   | Type                                    | Description                                                   |
+| ------------------------ | --------------------------------------- | ------------------------------------------------------------- |
+| `userObjectPath`         | `string`                                | Dot path for legacy user extraction (example: `session.user`) |
+| `userContextExtractor`   | `(req) => context \| null`              | Custom user extraction strategy                               |
+| `errorHandler`           | `(res, error) => void`                  | Global handler for authorization errors                       |
+| `enableAuditLog`         | `boolean`                               | Enable built-in auth decision logs                            |
+| `cacheValidationResults` | `boolean`                               | Cache validator results                                       |
+| `cacheTTL`               | `number`                                | Cache entry TTL in milliseconds                               |
+| `cacheMaxSize`           | `number`                                | Maximum number of cache entries                               |
+| `onUnauthorized`         | `(req, error) => void \| Promise<void>` | Hook called on denied authorization requests                  |
+
+### Notes
+
+- Configuration is global and shared by all auth decorators.
+- `AuthConfig.reset()` restores defaults (useful in tests).
+
+---
+
+## Unauthorized Request Tracking (Global)
+
+Track denied authorization attempts once at application startup using `AuthConfig.configure`.
+This is global configuration and applies to all auth decorators automatically.
+
+```typescript
+import { AuthConfig } from "@theunionsquare/mangojs-core";
+
+AuthConfig.configure({
+  onUnauthorized: async (req, error) => {
+    // Example: write an audit entry to DB or external logging system
+    await auditRepository.insert({
+      userId: (req as any).authContext?.user?.id ?? null,
+      method: req.method,
+      path: req.originalUrl,
+      ip: req.ip,
+      code: error.code,
+      validator: error.details.failedValidator,
+      required: error.details.required,
+      actual: error.details.actual,
+      timestamp: new Date().toISOString(),
+    });
+  },
+});
+```
+
+### Notes
+
+- `onUnauthorized` runs when access is denied by auth decorators.
+- Tracking failures do not block the HTTP response flow.
+- You do not need to configure tracking on each endpoint.
+
+---
+
+>>>>>>> origin/main
 ## See Also
 
 - [Decorators Overview](./index.context.md)

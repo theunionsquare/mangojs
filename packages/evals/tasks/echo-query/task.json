@@ -1,0 +1,13 @@
+{
+  "id": "echo-query",
+  "prompt": "Add GET /api/v1/echo that responds 200 with { ok: true, message: <value of query param msg, default \"hello\"> }. Follow the MangoJS layering and register the controller in src/index.ts.",
+  "check": {
+    "method": "GET",
+    "path": "/api/v1/echo?msg=hi",
+    "status": 200,
+    "json": {
+      "ok": true,
+      "message": "hi"
+    }
+  }
+}

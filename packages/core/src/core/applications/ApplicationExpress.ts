@@ -56,12 +56,12 @@ export class ApplicationExpress {
 
       const basePath: string = Reflect.getMetadata(
         MetadataKeys.BASE_PATH,
-        routeClass
+        routeClass as object
       );
 
       const routers: IRouter[] = Reflect.getMetadata(
         MetadataKeys.ROUTERS,
-        routeClass
+        routeClass as object
       );
 
       if (routers) {
@@ -138,6 +138,9 @@ export class ApplicationExpress {
       }
     });
 
-    this._apiTable.printTable();
+    // Skippable: the table's ANSI/box output interleaves with node:test's stdout protocol
+    if (!process.env.MANGOJS_SILENT_ROUTES && !process.env.NODE_TEST_CONTEXT) {
+      this._apiTable.printTable();
+    }
   }
 }
