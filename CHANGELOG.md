@@ -5,6 +5,20 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+### Upgrading from 0.5.1
+
+Changed defaults, in order of impact:
+
+1. **Routes deny by default** with `setUserAuthentication(true)`: undecorated routes return 401 to anonymous users. Add `@NoAuth()` to every public route (health, login, webhooks); `Utils.getRoutes(Controller)` lists routes still on the default (`auth: "default"`). Temporary escape hatch: `setUserAuthentication(true, { defaultRouteAccess: "public" })`.
+2. **Auth errors are 401/403/503**, not `400 GENERIC-ERROR`: anonymous → 401 `AUTHENTICATION_REQUIRED` (or the strategy's code, e.g. `TOKEN_EXPIRED`), forbidden → 403 `NOT_AUTHORIZED`, identity provider down → 503 with `Retry-After`. Update clients that branched on 400.
+3. **`synchronize` defaults to `false`** in `withPostgres()` / `withCockroachDB()`: run migrations, or pass `synchronize: true` for local development.
+4. **Cookies are parsed by default** into `req.cookies` (string values only). `setCookieParser(false)` if you install your own parser.
+5. **`withPostgres()` production options**: `ssl` (`true` or `{ ca, cert, key, rejectUnauthorized, servername }`), `pool: { max, min, idleTimeoutMs, connectionTimeoutMs }`, `statementTimeoutMs`, `applicationName`, `migrations`, `migrationsRun`, `migrationsTableName`, `namingStrategy`, `uuidExtension`, and `typeormOptions` for anything else (`parseInt8`, `installExtensions`, ...). URL connections default to TLS; connection objects do not, so set `ssl` there.
+6. **Logs**: framework code no longer writes to `console`; output goes through the container's logger (`withCore({ logLevel })`). The startup route table is now `debug` lines.
+7. `inTransaction()` is now a real transaction: only work through the `em` it passes is transactional.
+
+### Changes
+
 - `JWTStrategy`: configurable claim mapping. `claims: { id, userType, groups, permissions, email }` (claim name, dot path such as `realm_access.roles`, or a list tried in order), `defaultUserType`, and `mapClaims(payload)` for full control. An array `userType` claim gives its first string; a space-separated `scope` claim now fills `permissions` when `permissions`/`scopes` are absent. Defaults are unchanged otherwise.
 - `JWTStrategy`: JWKS support. `jwksUri` (with RS*/ES* algorithms) instead of `publicKey`: keys are fetched with Node's `fetch`, cached (`jwks: { cacheTtlMs, cooldownMs, timeoutMs }`), selected by `kid`, and kept in use while the provider is down; with no cached key the request gets 503 `AUTH_PROVIDER_UNAVAILABLE`. No new dependency.
 - Handbook: 11 pages imported from `@mangojs/core` and used `Auth.*`, `Containers.getContainer()`, lowercase `errors`/`utils` and non-exported root names; they now use `@theunionsquare/mangojs-core`, `Authentication`, `Container.ContainerRegistry`, `Errors`, `Utils`, `Types.api.Request`. These blocks are now type-checked, which found `ServerBuilder.useContainer()` (does not exist) in the auth example; the example's raw inversify container was also never seen by `middlewareAuthContext` and is replaced with `ContainerBuilder`. New page `guides/server-builder.context.md` (middleware order, request ID, cookies, raw body, auth status codes, rate limiting, shutdown). The package README names the handbook entry point (`handbook/index.context.md`).
