@@ -33,6 +33,29 @@ server.run();
 3. Calls `startAll()` to start all tasks
 4. Logs: `Scheduler started with N task(s)`
 
+Tasks are resolved from the default container (`ServerBuilder`) or the container given to `WorkerBuilder.setContainer()`, so `@inject()` constructor parameters work. A task class that is not bound is bound to itself as a singleton. `WorkerBuilder.setTasks()` works the same way.
+
+---
+
+## Several Instances: Run Each Tick Once
+
+Every instance runs its own schedule. To run a task once per tick across instances, set a task lock:
+
+```typescript
+import { Builders, Scheduler } from "@theunionsquare/mangojs-core";
+
+const server = await new Builders.ServerBuilder()
+  .setTasks([CleanupTask, ReportTask])
+  .setTaskLock(Scheduler.createRedisTaskLock({ url: process.env.REDIS_URL! }))
+  .build();
+```
+
+- Each run is locked on `<task name>:<scheduled fire time>` (`SET NX PX`); the instance that gets it runs, the others skip.
+- The lock is kept for `ttlMs` (default 10 minutes; `@Schedule(cron, { lock: { ttlMs } })`), which must exceed the clock skew between instances. It is not released early, so a fast run cannot be repeated by a slower instance.
+- `@Schedule(cron, { lock: false })` runs a task on every instance (e.g. local cache refresh).
+- `runOnStart` runs are not locked.
+- If Redis is unreachable the run is **skipped** (logged), not duplicated.
+
 ---
 
 ## Task Organization

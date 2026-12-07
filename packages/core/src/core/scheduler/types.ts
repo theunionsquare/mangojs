@@ -11,6 +11,12 @@ export interface ScheduleOptions {
     runOnStart?: boolean
     /** Execution mode: 'main' runs in main thread, 'worker' runs in Worker Thread (no DI support) */
     execution?: 'main' | 'worker'
+    /**
+     * With a task lock configured (`setTaskLock`): how long a run's lock is
+     * kept, in ms. Must exceed the clock skew between instances. Default 10 min.
+     * `false` runs this task on every instance.
+     */
+    lock?: { ttlMs?: number } | false
 }
 
 /**

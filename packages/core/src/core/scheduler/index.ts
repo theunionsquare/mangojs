@@ -32,3 +32,7 @@ export { ScheduledTask } from "./ScheduledTask.js";
 
 // Registry
 export { ScheduleRegistry } from "./ScheduleRegistry.js";
+
+// Cross-instance locking for scheduled tasks
+export { createRedisTaskLock } from "./taskLock.js";
+export type { ITaskLock, RedisTaskLockOptions } from "./taskLock.js";

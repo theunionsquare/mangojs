@@ -212,9 +212,13 @@ The `WorkerBuilder` creates and runs worker services, similar to how `ServerBuil
 | `setWorkers(workers: Function[])`     | Set worker classes to register                       |
 | `setContainer(container: Container)`  | Set Inversify container for dependency injection     |
 | `setCheck(check: Function)`           | Set pre-check handler (e.g., health checks)          |
+| `setTasks(tasks)`                     | Scheduled tasks (`@Schedule`), resolved from the container, started by `run()` |
+| `setTaskLock(lock)`                   | Run each scheduled tick on one instance only (`Scheduler.createRedisTaskLock`) |
+| `onShutdown(hook)`                    | Run during `shutdown()`, after workers close, before the container closes |
+| `setGracefulShutdown(options \| false)` | Signals `run()` handles (default SIGTERM, SIGINT); `false` = none, call `shutdown()` yourself |
 | `build()`                             | Build the worker service (returns self)              |
-| `run()`                               | Start all registered workers                         |
-| `shutdown()`                          | Stop workers (waits for running jobs), then close the container's DB and queue client |
+| `run()`                               | Start all registered workers and scheduled tasks     |
+| `shutdown()`                          | Stop tasks, stop workers (waits for running jobs), run hooks, then close the container's DB and queue client |
 | `getQueueManager()`                   | Get the underlying `QueueManager` instance           |
 
 ### Basic Setup

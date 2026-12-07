@@ -155,6 +155,7 @@
         "toIORedisOptions": "function"
       },
       "Scheduler": {
+        "createRedisTaskLock": "function",
         "Schedule": "function",
         "ScheduledTask": "class",
         "ScheduleRegistry": "class"

@@ -12,3 +12,4 @@ export type {
   ShutdownHook,
 } from "./ServerBuilder.js";
 export { WorkerBuilder } from "./WorkerBuilder.js";
+export type { WorkerShutdownOptions } from "./WorkerBuilder.js";

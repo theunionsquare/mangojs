@@ -11,6 +11,11 @@ import {
     SchedulerStatus,
 } from './types.js'
 import { TaskRunner } from './TaskRunner.js'
+import type { ITaskLock } from './taskLock.js'
+import type { Container } from 'inversify'
+import { frameworkLogger, describeError } from '../loggers/frameworkLogger.js'
+
+const DEFAULT_LOCK_TTL_MS = 10 * 60_000
 
 /**
  * Registry for managing scheduled tasks.
@@ -20,9 +25,37 @@ import { TaskRunner } from './TaskRunner.js'
 export class ScheduleRegistry implements IScheduleRegistry {
     private tasks: Map<string, TaskEntry> = new Map()
     private taskRunner: TaskRunner
+    private container: Container | undefined
+    private lock: ITaskLock | undefined
 
     constructor() {
         this.taskRunner = new TaskRunner()
+    }
+
+    /**
+     * Resolve task instances from this container, so `@inject()` constructor
+     * parameters work (tasks are bound to themselves as singletons if not
+     * bound). `ServerBuilder` passes the default container, `WorkerBuilder`
+     * its container.
+     */
+    setContainer(container: Container | undefined): this {
+        this.container = container
+        return this
+    }
+
+    /**
+     * Lock each scheduled run across instances: only the instance that
+     * acquires `<task>:<fire time>` runs it. `runOnStart` runs are not locked.
+     */
+    setLock(lock: ITaskLock | undefined): this {
+        this.lock = lock
+        return this
+    }
+
+    /** Release the lock's resources (e.g. its Redis client). */
+    async close(): Promise<void> {
+        this.stopAll()
+        await this.lock?.close?.()
     }
 
     /**
@@ -70,7 +103,7 @@ export class ScheduleRegistry implements IScheduleRegistry {
 
         // Create instance if not exists
         if (!entry.instance) {
-            entry.instance = this.taskRunner.createInstance(entry.taskClass, entry.metadata)
+            entry.instance = this.taskRunner.createInstance(entry.taskClass, entry.metadata, this.container)
         }
 
         // Create cron job using node-schedule (optional peer dependency)
@@ -83,8 +116,10 @@ export class ScheduleRegistry implements IScheduleRegistry {
         entry.cronJob = schedule.scheduleJob(
             entry.name,
             { rule: entry.metadata.cron, ...jobOptions },
-            async () => {
-                await this.executeTask(entry)
+            async (fireDate: Date) => {
+                if (await this.acquireRun(entry, fireDate)) {
+                    await this.executeTask(entry)
+                }
             }
         )
 
@@ -166,6 +201,25 @@ export class ScheduleRegistry implements IScheduleRegistry {
     /**
      * Execute a task with lifecycle hooks
      */
+    /** True when this instance should run `entry` for `fireDate`. */
+    private async acquireRun(entry: TaskEntry, fireDate: Date | undefined): Promise<boolean> {
+        const lockOption = entry.metadata.options.lock
+        if (!this.lock || lockOption === false) return true
+        const ttlMs = (lockOption && lockOption.ttlMs) ?? DEFAULT_LOCK_TTL_MS
+        const time = (fireDate instanceof Date ? fireDate : new Date()).getTime()
+        try {
+            const acquired = await this.lock.acquire(`${entry.name}:${time}`, ttlMs)
+            if (!acquired) {
+                frameworkLogger().debug(`[Scheduler] ${entry.name}: run at ${time} taken by another instance`)
+            }
+            return acquired
+        } catch (error) {
+            // Skipping risks a missed run; running risks a duplicate. Skip.
+            frameworkLogger().warn(`[Scheduler] ${entry.name}: lock failed (${describeError(error)}); run skipped`)
+            return false
+        }
+    }
+
     private async executeTask(entry: TaskEntry): Promise<void> {
         if (!entry.instance) {
             return
@@ -196,6 +250,7 @@ export class ScheduleRegistry implements IScheduleRegistry {
         } catch (error) {
             entry.lastError = error instanceof Error ? error : new Error(String(error))
             entry.status = 'error'
+            frameworkLogger().error(`[Scheduler] ${entry.name} failed: ${describeError(error)}`)
 
             // Call onError hook
             if (instance.onError) {

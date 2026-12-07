@@ -14,6 +14,7 @@ import {
 } from '../middlewares/securityHeaders.js'
 import { ScheduleRegistry } from '../scheduler/ScheduleRegistry.js'
 import { ScheduledTaskConstructor } from '../scheduler/types.js'
+import type { ITaskLock } from '../scheduler/taskLock.js'
 import { ContainerRegistry } from '../container/ContainerRegistry.js'
 import { closeRateLimitRedisClients } from '../middlewares/rateLimit.js'
 import { frameworkLogger, describeError } from '../loggers/frameworkLogger.js'
@@ -103,6 +104,7 @@ export class ServerBuilder {
     private __swaggerSpec: Record<string, unknown> = {}
     private __securityHeaders: SecurityHeadersOptions | false | undefined
     private __scheduleRegistry: ScheduleRegistry | undefined
+    private __taskLock: ITaskLock | undefined
     private __gracefulShutdown: GracefulShutdownOptions | undefined
     private __server: http.Server | undefined
     private __shutdownPromise: Promise<void> | undefined
@@ -198,6 +200,12 @@ export class ServerBuilder {
             } catch (e) {
                 errors.push(e)
             }
+        }
+
+        try {
+            await this.__scheduleRegistry?.close()
+        } catch (e) {
+            errors.push(e)
         }
 
         if (ContainerRegistry.hasDefault()) {
@@ -368,6 +376,12 @@ export class ServerBuilder {
         // Initialize and start scheduled tasks
         if (this.__tasks.length > 0) {
             this.__scheduleRegistry = new ScheduleRegistry()
+                .setContainer(
+                    ContainerRegistry.hasDefault()
+                        ? ContainerRegistry.getDefault().getRawContainer()
+                        : undefined
+                )
+                .setLock(this.__taskLock)
             for (const taskClass of this.__tasks) {
                 this.__scheduleRegistry.register(taskClass)
             }
@@ -420,6 +434,15 @@ export class ServerBuilder {
      */
     public setTasks(tasks: ScheduledTaskConstructor[]): this {
         this.__tasks = tasks
+        return this
+    }
+
+    /**
+     * Lock scheduled runs across instances, so a task runs once per tick when
+     * several instances share a schedule. See `Scheduler.createRedisTaskLock`.
+     */
+    public setTaskLock(lock: ITaskLock): this {
+        this.__taskLock = lock
         return this
     }
 

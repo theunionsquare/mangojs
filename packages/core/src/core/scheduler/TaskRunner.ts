@@ -1,4 +1,5 @@
 import { Worker } from 'worker_threads'
+import type { Container } from 'inversify'
 import { fileURLToPath } from 'url'
 import {
     IScheduledTask,
@@ -39,9 +40,17 @@ export class TaskRunner {
      */
     createInstance(
         taskClass: ScheduledTaskConstructor,
-        _metadata: ScheduleMetadata
+        _metadata: ScheduleMetadata,
+        container?: Container
     ): IScheduledTask {
-        return new taskClass()
+        if (!container) {
+            return new taskClass()
+        }
+        // Resolve from the container so @inject() constructor parameters work.
+        if (!container.isBound(taskClass)) {
+            container.bind(taskClass).toSelf().inSingletonScope()
+        }
+        return container.get<IScheduledTask>(taskClass)
     }
 
     /**

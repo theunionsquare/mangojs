@@ -5,6 +5,11 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Fixed: scheduled tasks ignored dependency injection (`new TaskClass()`), so the handbook's `@inject()` task examples failed. `ScheduleRegistry` resolves tasks from a container (`setContainer()`); `ServerBuilder.setTasks()` uses the default container. Unbound task classes are bound to themselves as singletons.
+- New `WorkerBuilder.setTasks()`: scheduled tasks in worker services, resolved from the worker's container, started by `run()` and stopped by `shutdown()`.
+- New cross-instance task locking: `Scheduler.createRedisTaskLock(redisConfig | client)` with `ServerBuilder.setTaskLock()` / `WorkerBuilder.setTaskLock()` runs each tick on one instance (lock key = task + scheduled fire time). Per task: `@Schedule(cron, { lock: { ttlMs } })` or `lock: false`. Task failures are now logged.
+- `WorkerBuilder`: new `onShutdown(hook)` and `setGracefulShutdown({ signals } | false)`; with `false`, `run()` installs no SIGTERM/SIGINT handlers. `shutdown()` now also stops scheduled tasks and runs the hooks before closing the container. Signal handling stays on by default.
+
 - Redis: `RedisConfig` (queues, workers, rate limiter) and `QueueOptions` accept `url` (`redis://`, or `rediss://` for TLS), `username`, `tls` (`true` or TLS options; `false` to disable) and `options` (any ioredis option). `host` and `port` are now optional (default `localhost:6379`). New `Queue.toIORedisOptions(config)`. Log lines name the Redis target without credentials.
 - `QueueClient.addJob` / `addBulk` pass every BullMQ `JobsOptions` field through (they kept only seven); `JobOptions` types `removeOnComplete/removeOnFail: { age, count }` and numeric `backoff`. New `QueueClient.upsertJobScheduler()` / `removeJobScheduler()` (repeatable jobs, one schedule across instances) and `addFlow()` (parent/child jobs).
 - Fixed: `QueueClient.getJobStatus` could report a job `completed` with `returnValue: null` when it completed between loading the job and reading its state. It now reads the state first, then the job, and returns `null` for unknown jobs.

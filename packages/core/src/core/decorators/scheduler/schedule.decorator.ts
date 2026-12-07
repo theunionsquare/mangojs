@@ -41,6 +41,7 @@ export const Schedule = (
         timezone: options?.timezone,
         runOnStart: options?.runOnStart ?? false,
         execution: options?.execution ?? "main",
+        lock: options?.lock,
       },
     };
     Reflect.defineMetadata(MetadataKeys.SCHEDULE_CRON, cron, target);

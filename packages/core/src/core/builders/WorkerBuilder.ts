@@ -4,6 +4,16 @@ import { RedisConfig, QueueWorkerConstructor } from '../queue/types.js'
 import { IApplicationPreCheck } from '../applications/types.js'
 import { closeContainerResources } from '../container/closeResources.js'
 import { frameworkLogger, describeError } from '../loggers/frameworkLogger.js'
+import { ScheduleRegistry } from '../scheduler/ScheduleRegistry.js'
+import type { ScheduledTaskConstructor } from '../scheduler/types.js'
+import type { ITaskLock } from '../scheduler/taskLock.js'
+import type { ShutdownHook } from './ServerBuilder.js'
+
+/** Options for {@link WorkerBuilder.setGracefulShutdown}. */
+export interface WorkerShutdownOptions {
+    /** Signals that trigger shutdown. Default `['SIGTERM', 'SIGINT']`. */
+    signals?: NodeJS.Signals[]
+}
 
 /**
  * WorkerBuilder - Builder for Worker Service
@@ -15,11 +25,16 @@ import { frameworkLogger, describeError } from '../loggers/frameworkLogger.js'
  *   .setName('email-worker')
  *   .setRedisConfig({ host: 'localhost', port: 6379 })
  *   .setWorkers([EmailWorker, NotificationWorker])
+ *   .setTasks([NightlyCleanup])          // scheduled tasks, resolved from the container
  *   .setContainer(container)
+ *   .onShutdown(() => metrics.flush())
  *   .build()
  *
  * workerBuilder.run()
  * ```
+ *
+ * By default `run()` handles SIGTERM/SIGINT: it awaits {@link shutdown} and
+ * exits (0, or 1 on error). `setGracefulShutdown(false)` leaves signals to you.
  */
 export class WorkerBuilder {
     private __name: string = 'worker'
@@ -28,6 +43,11 @@ export class WorkerBuilder {
     private __container: Container | undefined
     private __check: IApplicationPreCheck | undefined
     private __queueManager: QueueManager | undefined
+    private __tasks: ScheduledTaskConstructor[] = []
+    private __taskLock: ITaskLock | undefined
+    private __scheduleRegistry: ScheduleRegistry | undefined
+    private __shutdownHooks: ShutdownHook[] = []
+    private __signals: WorkerShutdownOptions | false = {}
 
     constructor() {}
 
@@ -42,8 +62,17 @@ export class WorkerBuilder {
         frameworkLogger().info(`Worker service "${this.__name}" is running`)
         frameworkLogger().info(`Registered ${this.__workers.length} worker(s)`)
 
+        if (this.__scheduleRegistry) {
+            this.__scheduleRegistry.startAll()
+            frameworkLogger().info(`Scheduler started with ${this.__tasks.length} task(s)`)
+        }
+
+        if (this.__signals === false) {
+            return
+        }
+
         // Handle graceful shutdown (once per signal: a second signal exits immediately)
-        for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+        for (const signal of this.__signals.signals ?? (['SIGTERM', 'SIGINT'] as const)) {
             process.once(signal, () => {
                 frameworkLogger().info(`${signal} received, shutting down workers...`)
                 this.shutdown().then(
@@ -83,15 +112,27 @@ export class WorkerBuilder {
             this.__queueManager.register(workerClass)
         }
 
+        // Scheduled tasks (started by run())
+        if (this.__tasks.length > 0) {
+            this.__scheduleRegistry = new ScheduleRegistry()
+                .setContainer(this.__container)
+                .setLock(this.__taskLock)
+            for (const taskClass of this.__tasks) {
+                this.__scheduleRegistry.register(taskClass)
+            }
+        }
+
         return this
     }
 
     private __shutdownPromise: Promise<void> | undefined
 
     /**
-     * Gracefully shut down: close all workers (waits for jobs in progress), then
-     * the container's connections (database, queue client) when a container was
-     * set. Calling it again returns the same promise.
+     * Gracefully shut down: stop scheduled tasks, close all workers (waits for
+     * jobs in progress), run the `onShutdown` hooks in order, then close the
+     * container's connections (database, queue client) when a container was
+     * set. Every step is attempted; failures are rethrown as one AggregateError.
+     * Calling it again returns the same promise.
      */
     public shutdown(): Promise<void> {
         if (!this.__shutdownPromise) {
@@ -102,10 +143,22 @@ export class WorkerBuilder {
 
     private async runShutdown(): Promise<void> {
         const errors: unknown[] = []
+        try {
+            await this.__scheduleRegistry?.close()
+        } catch (e) {
+            errors.push(e)
+        }
         if (this.__queueManager) {
             try {
                 await this.__queueManager.close()
                 frameworkLogger().info('All workers shut down')
+            } catch (e) {
+                errors.push(e)
+            }
+        }
+        for (const hook of this.__shutdownHooks) {
+            try {
+                await hook()
             } catch (e) {
                 errors.push(e)
             }
@@ -152,6 +205,46 @@ export class WorkerBuilder {
     public setWorkers(workers: QueueWorkerConstructor[]): this {
         this.__workers = workers
         return this
+    }
+
+    /**
+     * Set scheduled task classes (decorated with `@Schedule`). They are resolved
+     * from the container set with `setContainer()`, so `@inject()` works, and
+     * start when `run()` is called.
+     */
+    public setTasks(tasks: ScheduledTaskConstructor[]): this {
+        this.__tasks = tasks
+        return this
+    }
+
+    /**
+     * Lock scheduled runs across instances (see `Scheduler.createRedisTaskLock`),
+     * so a task runs once per tick when several workers share a schedule.
+     */
+    public setTaskLock(lock: ITaskLock): this {
+        this.__taskLock = lock
+        return this
+    }
+
+    /** Register a function to run during {@link shutdown}, after workers close and before the container closes. */
+    public onShutdown(hook: ShutdownHook): this {
+        this.__shutdownHooks.push(hook)
+        return this
+    }
+
+    /**
+     * Configure the signal handling `run()` installs: which signals (default
+     * SIGTERM and SIGINT), or `false` to install none and call
+     * {@link shutdown} yourself.
+     */
+    public setGracefulShutdown(options: WorkerShutdownOptions | false): this {
+        this.__signals = options
+        return this
+    }
+
+    /** The schedule registry, after `build()` when tasks were set. */
+    public getScheduleRegistry(): ScheduleRegistry | undefined {
+        return this.__scheduleRegistry
     }
 
     /**
