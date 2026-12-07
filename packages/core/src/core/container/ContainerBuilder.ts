@@ -80,16 +80,7 @@ export interface CockroachDBOptions extends CockroachDatabaseOptions {
 /**
  * Options for Queue/Redis connection
  */
-export interface QueueOptions {
-  /** Redis host (default: 'localhost') */
-  host?: string;
-  /** Redis port (default: 6379) */
-  port?: number;
-  /** Redis password */
-  password?: string;
-  /** Redis database number */
-  db?: number;
-}
+export interface QueueOptions extends RedisConfig {}
 
 /**
  * Container module function type
@@ -526,16 +517,9 @@ export class ContainerBuilder {
    * ```
    */
   withQueueClient(options: QueueOptions): this {
-    const redisConfig: RedisConfig = {
-      host: options.host || "localhost",
-      port: options.port || 6379,
-      password: options.password,
-      db: options.db,
-    };
-
     this.container
       .bind<IQueueClient>(INVERSITY_TYPES.QueueClient)
-      .toConstantValue(new QueueClient(redisConfig));
+      .toConstantValue(new QueueClient({ ...options }));
 
     return this;
   }

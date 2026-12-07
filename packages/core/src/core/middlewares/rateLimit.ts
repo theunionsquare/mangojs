@@ -6,6 +6,8 @@ import { requireOptional } from "../utils/optionalDependency.js";
 import { APIError } from "../errors/baseErrors.js";
 import { errorHandler } from "../errors/errorHandler.js";
 import type { RedisConfig } from "../queue/types.js";
+import { toIORedisOptions } from "../queue/redisConnection.js";
+import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
 /**
  * Configuration for a MangoJS rate limiter.
@@ -28,30 +30,62 @@ export interface RateLimitOptions {
   skipSuccessfulRequests?: boolean;
   /**
    * Redis connection to share the limit across every instance of a
-   * service. Omit to fall back to an in-memory store (per-process only).
+   * service: a {@link RedisConfig} (`url` with `rediss://`, `tls`, `username`
+   * supported) or an existing ioredis client you own (MangoJS does not close
+   * it). Omit to fall back to an in-memory store (per-process only).
    */
-  redis?: RedisConfig;
+  redis?: RedisConfig | Redis;
+  /**
+   * Called on Redis client errors (connection lost, auth failure). Errors are
+   * also logged (class and code only). Requests fail with 500 while Redis is
+   * unreachable unless `passOnStoreError` is set.
+   */
+  onRedisError?: (error: Error) => void;
+  /** Let requests through (unlimited) when the Redis store fails. Default `false`. */
+  passOnStoreError?: boolean;
   /** Namespaces the Redis keys when several limiters share one Redis instance. */
   storeKeyPrefix?: string;
 }
 
 const redisClients = new Map<string, Redis>();
 
+const errorListeners = new Map<Redis, Set<(error: Error) => void>>();
+
+function isRedisClient(value: RedisConfig | Redis): value is Redis {
+  return typeof (value as Redis).incr === "function";
+}
+
 function getSharedRedisClient(config: RedisConfig): Redis {
-  const cacheKey = `${config.host}:${config.port}:${config.db ?? 0}`;
+  // In-memory cache key only; never logged.
+  const cacheKey = JSON.stringify(toIORedisOptions(config));
   let client = redisClients.get(cacheKey);
   if (!client) {
     const { Redis: RedisClient } = requireOptional<typeof import("ioredis")>("ioredis", "Redis-backed rate limiting");
-    client = new RedisClient({
-      host: config.host,
-      port: config.port,
-      password: config.password,
-      db: config.db,
-      maxRetriesPerRequest: 3,
-    });
+    client = new RedisClient({ maxRetriesPerRequest: 3, ...toIORedisOptions(config) } as any);
     redisClients.set(cacheKey, client);
   }
   return client;
+}
+
+/** One error listener per client: logs, then calls every limiter's onRedisError. */
+function watchErrors(client: Redis, onError?: (error: Error) => void): void {
+  let listeners = errorListeners.get(client);
+  if (!listeners) {
+    const set = new Set<(error: Error) => void>();
+    listeners = set;
+    errorListeners.set(client, set);
+    client.on("error", (error: Error) => {
+      frameworkLogger().warn(`[RateLimit] Redis error: ${describeError(error)}`);
+      for (const listener of set) {
+        try {
+          listener(error);
+        } catch {
+          // a failing callback must not crash the process
+        }
+      }
+    });
+  }
+  if (onError) listeners.add(onError);
 }
 
 /**
@@ -61,6 +95,7 @@ function getSharedRedisClient(config: RedisConfig): Redis {
 export async function closeRateLimitRedisClients(): Promise<void> {
   const clients = Array.from(redisClients.values());
   redisClients.clear();
+  for (const client of clients) errorListeners.delete(client);
   await Promise.allSettled(clients.map((client) => client.quit()));
 }
 
@@ -136,12 +171,14 @@ class RedisStore implements Store {
  * }
  */
 export function createRateLimiter(options: RateLimitOptions): RequestHandler {
-  const store = options.redis
-    ? new RedisStore(
-        getSharedRedisClient(options.redis),
-        options.storeKeyPrefix ?? "default",
-      )
-    : undefined;
+  let store: RedisStore | undefined;
+  if (options.redis) {
+    const client = isRedisClient(options.redis)
+      ? options.redis
+      : getSharedRedisClient(options.redis);
+    watchErrors(client, options.onRedisError);
+    store = new RedisStore(client, options.storeKeyPrefix ?? "default");
+  }
 
   return rateLimit({
     windowMs: options.windowMs,
@@ -152,6 +189,7 @@ export function createRateLimiter(options: RateLimitOptions): RequestHandler {
     skipSuccessfulRequests: options.skipSuccessfulRequests,
     keyGenerator: options.keyGenerator ?? ((req) => req.ip ?? "unknown"),
     store,
+    passOnStoreError: options.passOnStoreError ?? false,
     handler: (_req, res) => {
       errorHandler(
         res,

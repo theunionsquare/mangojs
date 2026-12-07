@@ -7,10 +7,29 @@ export type JobProgress = string | boolean | number | object;
  * Redis connection configuration
  */
 export interface RedisConfig {
-  host: string;
-  port: number;
+  /**
+   * Connection URL: `redis://[user:pass@]host[:port][/db]`, or `rediss://`
+   * for TLS (managed Redis: Upstash, ElastiCache, Azure, Redis Cloud).
+   * Explicit fields below override the URL's parts.
+   */
+  url?: string;
+  /** Redis host. Default `localhost` (ignored when `url` is set, unless given). */
+  host?: string;
+  /** Redis port. Default `6379`. */
+  port?: number;
+  /** ACL username (Redis 6+). */
+  username?: string;
+  /** Password. */
   password?: string;
+  /** Database number. */
   db?: number;
+  /**
+   * TLS: `true`, or Node `tls.connect` options such as `{ ca, servername }`.
+   * `false` turns it off even for `rediss://`.
+   */
+  tls?: boolean | Record<string, unknown>;
+  /** Any other ioredis option (`connectTimeout`, `family`, ...), applied last. */
+  options?: Record<string, unknown>;
 }
 
 /**
@@ -37,24 +56,64 @@ export interface Job<T = any, R = any, N extends string = string> {
 /**
  * Options for adding a job to a queue
  */
+/** Removal policy: `true`, a number of jobs to keep, or `{ age, count }` (age in seconds). */
+export type KeepJobs = boolean | number | { age?: number; count?: number };
+
+/**
+ * Options for a job. The common BullMQ `JobsOptions` are typed here; any other
+ * BullMQ option (`deduplication`, `parent`, `lifo`, `keepLogs`, ...) is passed
+ * through unchanged.
+ */
 export interface JobOptions {
-  /** Delay before the job is processed (ms) */
+  /** Delay before the job can run, in ms. */
   delay?: number;
-  /** Number of retry attempts on failure */
+  /** Total attempts including the first. */
   attempts?: number;
-  /** Backoff strategy for retries */
-  backoff?: {
-    type: "fixed" | "exponential";
-    delay: number;
-  };
-  /** Job priority (lower = higher priority) */
+  /** Retry backoff. */
+  backoff?: number | { type: "fixed" | "exponential" | (string & {}); delay?: number };
+  /** Lower runs first (1 = highest). */
   priority?: number;
-  /** Remove job from queue after completion */
-  removeOnComplete?: boolean | number;
-  /** Remove job from queue after failure */
-  removeOnFail?: boolean | number;
-  /** Unique job ID (prevents duplicates) */
+  /** Remove when completed: see {@link KeepJobs}. */
+  removeOnComplete?: KeepJobs;
+  /** Remove when failed: see {@link KeepJobs}. */
+  removeOnFail?: KeepJobs;
+  /** Custom job ID (deduplicates while the job exists). */
   jobId?: string;
+  /** Legacy repeat options; prefer `QueueClient.upsertJobScheduler()`. */
+  repeat?: Record<string, unknown>;
+  /** Other BullMQ JobsOptions, passed through. */
+  [option: string]: unknown;
+}
+
+/**
+ * When a job scheduler fires: a cron `pattern` (with optional `tz`) or an
+ * interval `every` in ms. Other BullMQ RepeatOptions are passed through.
+ */
+export interface JobSchedulerRepeat {
+  pattern?: string;
+  every?: number;
+  tz?: string;
+  limit?: number;
+  startDate?: Date | string | number;
+  endDate?: Date | string | number;
+  immediately?: boolean;
+  [option: string]: unknown;
+}
+
+/** The job a scheduler creates on each run. */
+export interface JobSchedulerTemplate<T = any> {
+  name?: string;
+  data?: T;
+  opts?: JobOptions;
+}
+
+/** A tree of jobs: the parent runs after all its children complete. */
+export interface FlowJob<T = any> {
+  name: string;
+  queueName: string;
+  data?: T;
+  opts?: JobOptions;
+  children?: FlowJob[];
 }
 
 /**
@@ -98,20 +157,27 @@ export interface QueueStatus {
  * Worker configuration options
  */
 export interface WorkerOptions {
-  /** Number of concurrent jobs to process */
+  /** Jobs processed in parallel by this worker. Default 1. */
   concurrency?: number;
-  /** Lock duration for a job (ms) */
+  /** Job lock duration in ms. */
   lockDuration?: number;
-  /** Maximum stalled count before failing */
+  /** Times a stalled job is retried before failing. */
   maxStalledCount?: number;
+  /** Rate limit for the whole queue: at most `max` jobs per `duration` ms. */
+  limiter?: { max: number; duration: number };
+  /** Other BullMQ WorkerOptions, passed through (`connection` is ignored). */
+  [option: string]: unknown;
 }
+
+/** Options for `@QueueWorker`: an object, or a function read when the worker is registered (e.g. from env). */
+export type WorkerOptionsInput = WorkerOptions | (() => WorkerOptions);
 
 /**
  * Metadata for @QueueWorker decorator
  */
 export interface QueueWorkerMetadata {
   queueName: string;
-  options: WorkerOptions;
+  options: WorkerOptionsInput;
 }
 
 /**
@@ -180,6 +246,24 @@ export interface IQueueClient {
    * @param jobId - Job ID
    */
   getJobStatus(queueName: string, jobId: string): Promise<JobStatus | null>;
+
+  /**
+   * Create or update a job scheduler (repeatable job): runs `template` on
+   * `repeat` (cron `pattern` or `every` ms). Idempotent per `schedulerId`, so
+   * every instance can call it at startup.
+   */
+  upsertJobScheduler?<T>(
+    queueName: string,
+    schedulerId: string,
+    repeat: JobSchedulerRepeat,
+    template?: JobSchedulerTemplate<T>,
+  ): Promise<string | undefined>;
+
+  /** Remove a job scheduler. Resolves `true` if it existed. */
+  removeJobScheduler?(queueName: string, schedulerId: string): Promise<boolean>;
+
+  /** Add a flow (parent job that waits for its children). Returns the parent job ID. */
+  addFlow?<T>(flow: FlowJob<T>): Promise<string>;
 
   /**
    * Get queue statistics

@@ -30,3 +30,6 @@ export { QueueManager } from "./QueueManager.js";
 
 // Decorators
 export { QueueWorker, QUEUE_WORKER_METADATA_KEY } from "../decorators/queue/index.js";
+
+// ioredis options from a RedisConfig (url, TLS, ACL user), e.g. to create your own client
+export { toIORedisOptions } from "./redisConnection.js";

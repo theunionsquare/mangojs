@@ -127,6 +127,37 @@ if (status) {
 }
 ```
 
+`status` is read before the job itself, so a job that completes meanwhile is never reported `completed` with a missing `returnValue`.
+
+### Job Schedulers
+
+Repeatable jobs (cron or interval). `upsertJobScheduler` is idempotent per scheduler ID: every instance can call it at startup and Redis keeps a single schedule, so jobs are not duplicated across instances.
+
+```typescript
+await queueClient.upsertJobScheduler(
+  "reports",
+  "nightly-report",                                 // scheduler ID
+  { pattern: "0 3 * * *", tz: "Europe/London" },   // or { every: 60_000 }
+  { name: "build-report", data: { kind: "daily" }, opts: { attempts: 3 } },
+);
+await queueClient.removeJobScheduler("reports", "nightly-report");
+```
+
+### Flows
+
+A parent job that runs after all its children complete (children may be on other queues):
+
+```typescript
+const parentId = await queueClient.addFlow({
+  name: "assemble-video",
+  queueName: "video",
+  children: [
+    { name: "transcode", queueName: "transcode", data: { res: "1080p" } },
+    { name: "transcode", queueName: "transcode", data: { res: "720p" } },
+  ],
+});
+```
+
 ### getQueueStatus()
 
 Get aggregate statistics for a queue.
@@ -356,7 +387,6 @@ Errors in workers are handled by BullMQ's retry mechanism:
 
 ```typescript
 @QueueWorker("email-queue", { concurrency: 5 })
-@injectable()
 export class EmailWorker implements Queue.IQueueWorkerHandler<EmailData> {
   async process(job: Job<EmailData>): Promise<void> {
     try {

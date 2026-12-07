@@ -136,7 +136,6 @@ interface EmailJobData {
 }
 
 @QueueWorker("email-queue", { concurrency: 5 })
-@injectable()
 export class EmailWorker implements Queue.IQueueWorkerHandler<EmailJobData> {
   private logger: Loggers.ILogger;
 
@@ -259,7 +258,6 @@ One job triggers another.
 
 ```typescript
 @QueueWorker("import-queue", { concurrency: 2 })
-@injectable()
 export class ImportWorker implements IQueueWorkerHandler<ImportData> {
   @inject(INVERSITY_TYPES.QueueClient)
   private queueClient: IQueueClient;
@@ -296,7 +294,6 @@ Report progress for UI updates.
   concurrency: 1,
   lockDuration: 300000, // 5 minutes
 })
-@injectable()
 export class FileWorker implements IQueueWorkerHandler<FileData> {
   async process(job: Job<FileData>): Promise<void> {
     const chunks = await this.getFileChunks(job.data.fileUrl);
@@ -361,7 +358,6 @@ Handle permanently failed jobs.
 
 ```typescript
 @QueueWorker("main-queue", { concurrency: 5 })
-@injectable()
 export class MainWorker implements IQueueWorkerHandler<TaskData> {
   @inject(INVERSITY_TYPES.QueueClient)
   private queueClient: IQueueClient;
@@ -393,7 +389,6 @@ Process items in batches efficiently.
 
 ```typescript
 @QueueWorker("batch-queue", { concurrency: 1 })
-@injectable()
 export class BatchWorker implements IQueueWorkerHandler<BatchData> {
   async process(job: Job<BatchData>): Promise<{ processed: number }> {
     const { items } = job.data;

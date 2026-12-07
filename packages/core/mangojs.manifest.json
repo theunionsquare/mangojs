@@ -151,7 +151,8 @@
         "QUEUE_WORKER_METADATA_KEY": "symbol",
         "QueueClient": "class",
         "QueueManager": "class",
-        "QueueWorker": "function"
+        "QueueWorker": "function",
+        "toIORedisOptions": "function"
       },
       "Scheduler": {
         "Schedule": "function",

@@ -39,7 +39,6 @@ interface EmailJobData {
 }
 
 @QueueWorker("email-queue")
-@injectable()
 export class EmailWorker implements Queue.IQueueWorkerHandler<EmailJobData> {
   async process(job: Job<EmailJobData>): Promise<void> {
     // job.data is typed as EmailJobData
@@ -179,7 +178,6 @@ interface ReportJobData {
 }
 
 @QueueWorker("report-generation", { concurrency: 2 })
-@injectable()
 export class ReportWorker implements Queue.IQueueWorkerHandler<ReportJobData> {
   @inject(INVERSITY_TYPES.LoggerFactory)
   private loggerFactory: Loggers.ILoggerFactory;

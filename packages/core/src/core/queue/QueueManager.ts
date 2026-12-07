@@ -12,6 +12,7 @@ import type {
 import { QUEUE_WORKER_METADATA_KEY } from "../decorators/queue/index.js";
 import type { Container } from 'inversify'
 import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
+import { toIORedisOptions, describeRedisTarget } from './redisConnection.js'
 
 /**
  * Worker entry tracking
@@ -56,12 +57,7 @@ export class QueueManager {
     private getQueue(queueName: string): Queue {
         if (!this.queues.has(queueName)) {
             const queue = new (loadBullMQ().Queue)(queueName, {
-                connection: {
-                    host: this.redisConfig.host,
-                    port: this.redisConfig.port,
-                    password: this.redisConfig.password,
-                    db: this.redisConfig.db,
-                },
+                connection: toIORedisOptions(this.redisConfig) as any,
             })
             this.queues.set(queueName, queue)
         }
@@ -83,7 +79,10 @@ export class QueueManager {
             )
         }
 
-        const { queueName, options } = metadata
+        const { queueName } = metadata
+        const resolved: WorkerOptions =
+            typeof metadata.options === 'function' ? metadata.options() : metadata.options
+        const options: WorkerOptions = { ...resolved, concurrency: resolved.concurrency ?? 1 }
 
         if (this.workers.has(queueName)) {
             throw new Error(`Worker for queue "${queueName}" is already registered`)
@@ -97,33 +96,10 @@ export class QueueManager {
             handler = new workerClass()
         }
 
-        // Create the BullMQ worker
-        const workerOptions: {
-            connection: {
-                host: string
-                port: number
-                password?: string
-                db?: number
-            }
-            concurrency: number
-            lockDuration?: number
-            maxStalledCount?: number
-        } = {
-            connection: {
-                host: this.redisConfig.host,
-                port: this.redisConfig.port,
-                password: this.redisConfig.password,
-                db: this.redisConfig.db,
-            },
-            concurrency: options.concurrency ?? 1,
-        }
-
-        // Only add optional settings if they are defined
-        if (options.lockDuration !== undefined) {
-            workerOptions.lockDuration = options.lockDuration
-        }
-        if (options.maxStalledCount !== undefined) {
-            workerOptions.maxStalledCount = options.maxStalledCount
+        // Every BullMQ WorkerOption is passed through; MangoJS owns `connection`.
+        const workerOptions = {
+            ...options,
+            connection: toIORedisOptions(this.redisConfig),
         }
 
         const worker = new (loadBullMQ().Worker)(
@@ -131,7 +107,7 @@ export class QueueManager {
             async (job: Job) => {
                 return await handler.process(job)
             },
-            workerOptions
+            workerOptions as any
         )
 
         // Set up event handlers
@@ -168,7 +144,7 @@ export class QueueManager {
             if (error.code === 'ECONNREFUSED') {
                 frameworkLogger().error(
                     `[QueueManager] Redis connection refused for queue "${queueName}". ` +
-                    `Please ensure Redis is running at ${this.redisConfig.host}:${this.redisConfig.port}`
+                    `Please ensure Redis is running at ${describeRedisTarget(this.redisConfig)}`
                 )
             } else {
                 frameworkLogger().error(`[QueueManager] Worker error on queue "${queueName}": ${describeError(error)}`)

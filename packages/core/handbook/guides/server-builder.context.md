@@ -91,6 +91,24 @@ Status codes from `Errors.errorHandler`:
 
 ---
 
+## Rate Limiting
+
+<!-- skip-check -->
+```typescript
+const limiter = Middlewares.rateLimit.createRateLimiter({
+  windowMs: 60_000,
+  limit: 100,
+  redis: { url: process.env.REDIS_URL! },  // RedisConfig (rediss:// = TLS), or your own ioredis client
+  onRedisError: (e) => metrics.increment("ratelimit.redis_error"),
+  passOnStoreError: false,                 // true = let requests through while Redis is down
+});
+new ServerBuilder().expressUse(limiter);
+```
+
+Clients MangoJS creates are closed by `shutdown()`; a client you pass in is yours to close.
+
+---
+
 ## Server and Shutdown
 
 <!-- skip-check -->

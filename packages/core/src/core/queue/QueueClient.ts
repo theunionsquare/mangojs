@@ -1,6 +1,7 @@
-import type { Queue } from "bullmq";
+import type { FlowProducer, Queue } from "bullmq";
 import { loadBullMQ } from "./bullmq.js";
 import { injectable } from "inversify";
+import { toIORedisOptions } from "./redisConnection.js";
 import type {
   IQueueClient,
   RedisConfig,
@@ -8,6 +9,9 @@ import type {
   JobData,
   JobStatus,
   QueueStatus,
+  JobSchedulerRepeat,
+  JobSchedulerTemplate,
+  FlowJob,
 } from "./types.js";
 
 /**
@@ -21,6 +25,7 @@ import type {
 export class QueueClient implements IQueueClient {
     private queues: Map<string, Queue> = new Map()
     private redisConfig: RedisConfig
+    private flowProducer: FlowProducer | null = null
 
     constructor(redisConfig: RedisConfig) {
         this.redisConfig = redisConfig
@@ -32,12 +37,7 @@ export class QueueClient implements IQueueClient {
     private getQueue(queueName: string): Queue {
         if (!this.queues.has(queueName)) {
             const queue = new (loadBullMQ().Queue)(queueName, {
-                connection: {
-                    host: this.redisConfig.host,
-                    port: this.redisConfig.port,
-                    password: this.redisConfig.password,
-                    db: this.redisConfig.db,
-                },
+                connection: toIORedisOptions(this.redisConfig) as any,
             })
             this.queues.set(queueName, queue)
         }
@@ -54,15 +54,8 @@ export class QueueClient implements IQueueClient {
         options?: JobOptions
     ): Promise<string> {
         const queue = this.getQueue(queueName)
-        const job = await queue.add(jobName, data, {
-            delay: options?.delay,
-            attempts: options?.attempts,
-            backoff: options?.backoff,
-            priority: options?.priority,
-            removeOnComplete: options?.removeOnComplete,
-            removeOnFail: options?.removeOnFail,
-            jobId: options?.jobId,
-        })
+        // All BullMQ JobsOptions are passed through unchanged.
+        const job = await queue.add(jobName, data, options as any)
         return job.id!
     }
 
@@ -74,17 +67,7 @@ export class QueueClient implements IQueueClient {
         const bulkJobs = jobs.map((job) => ({
             name: job.name,
             data: job.data,
-            opts: job.options
-                ? {
-                      delay: job.options.delay,
-                      attempts: job.options.attempts,
-                      backoff: job.options.backoff,
-                      priority: job.options.priority,
-                      removeOnComplete: job.options.removeOnComplete,
-                      removeOnFail: job.options.removeOnFail,
-                      jobId: job.options.jobId,
-                  }
-                : undefined,
+            opts: job.options as any,
         }))
         const addedJobs = await queue.addBulk(bulkJobs)
         return addedJobs.map((job) => job.id!)
@@ -95,13 +78,17 @@ export class QueueClient implements IQueueClient {
      */
     async getJobStatus(queueName: string, jobId: string): Promise<JobStatus | null> {
         const queue = this.getQueue(queueName)
+        // Read the state first, then the job: a job that completes in between
+        // is reported with its earlier state, never as "completed" with a
+        // missing return value (completion writes both atomically).
+        const state = await queue.getJobState(jobId)
+        if (state === 'unknown') {
+            return null
+        }
         const job = await queue.getJob(jobId)
-
         if (!job) {
             return null
         }
-
-        const state = await job.getState()
 
         return {
             id: job.id!,
@@ -114,6 +101,50 @@ export class QueueClient implements IQueueClient {
             attemptsMade: job.attemptsMade,
             timestamp: job.timestamp,
         }
+    }
+
+    /**
+     * Create or update a job scheduler (repeatable job). Idempotent per
+     * `schedulerId`: every instance can call it at startup and Redis keeps one
+     * schedule, so jobs are not duplicated across instances.
+     *
+     * @example
+     * ```typescript
+     * await client.upsertJobScheduler('reports', 'nightly', { pattern: '0 3 * * *', tz: 'Europe/London' },
+     *   { name: 'build-report', data: { kind: 'daily' } })
+     * ```
+     */
+    async upsertJobScheduler<T>(
+        queueName: string,
+        schedulerId: string,
+        repeat: JobSchedulerRepeat,
+        template?: JobSchedulerTemplate<T>,
+    ): Promise<string | undefined> {
+        const job = await this.getQueue(queueName).upsertJobScheduler(
+            schedulerId,
+            repeat as any,
+            template as any,
+        )
+        return job?.id
+    }
+
+    /** Remove a job scheduler. Resolves `true` if it existed. */
+    async removeJobScheduler(queueName: string, schedulerId: string): Promise<boolean> {
+        return this.getQueue(queueName).removeJobScheduler(schedulerId)
+    }
+
+    /**
+     * Add a flow: the parent job runs after all its children complete
+     * (children can be on other queues). Returns the parent job ID.
+     */
+    async addFlow<T>(flow: FlowJob<T>): Promise<string> {
+        if (!this.flowProducer) {
+            this.flowProducer = new (loadBullMQ().FlowProducer)({
+                connection: toIORedisOptions(this.redisConfig) as any,
+            })
+        }
+        const node = await this.flowProducer.add(flow as any)
+        return node.job.id!
     }
 
     /**
@@ -145,7 +176,9 @@ export class QueueClient implements IQueueClient {
      * Close all queue connections
      */
     async close(): Promise<void> {
-        const closePromises = Array.from(this.queues.values()).map((queue) => queue.close())
+        const closePromises: Promise<void>[] = Array.from(this.queues.values()).map((queue) => queue.close())
+        if (this.flowProducer) closePromises.push(this.flowProducer.close())
+        this.flowProducer = null
         await Promise.all(closePromises)
         this.queues.clear()
     }

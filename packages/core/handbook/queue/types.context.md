@@ -10,11 +10,23 @@ Configuration for Redis connection.
 
 ```typescript
 interface RedisConfig {
-  host: string;       // Redis server hostname
-  port: number;       // Redis server port (default: 6379)
-  password?: string;  // Optional password for authentication
-  db?: number;        // Optional database number (default: 0)
+  url?: string;       // redis://[user:pass@]host[:port][/db]; rediss:// = TLS
+  host?: string;      // default "localhost"
+  port?: number;      // default 6379
+  username?: string;  // ACL user (Redis 6+)
+  password?: string;
+  db?: number;
+  tls?: boolean | Record<string, unknown>; // true or tls options ({ ca, servername }); false disables
+  options?: Record<string, unknown>;       // any other ioredis option, applied last
 }
+```
+
+Used by `ContainerBuilder.withQueueClient()`, `WorkerBuilder.setRedisConfig()` and the rate limiter. Explicit fields override the URL. `Queue.toIORedisOptions(config)` returns the ioredis options, e.g. to create your own client.
+
+**Managed Redis (TLS):**
+
+```typescript
+builder.withQueueClient({ url: process.env.REDIS_URL! }); // rediss://default:token@host:6380
 ```
 
 **Usage:**
@@ -38,16 +50,19 @@ Options when adding a job to a queue.
 interface JobOptions {
   delay?: number;                    // Delay before processing (milliseconds)
   attempts?: number;                 // Number of retry attempts
-  backoff?: {                        // Retry backoff strategy
+  backoff?: number | {               // Retry backoff strategy
     type: "fixed" | "exponential";
-    delay: number;                   // Base delay in milliseconds
+    delay?: number;                  // Base delay in milliseconds
   };
   priority?: number;                 // Job priority (lower = higher priority)
-  removeOnComplete?: boolean | number; // Remove after completion
-  removeOnFail?: boolean | number;   // Remove after failure
+  removeOnComplete?: boolean | number | { age?: number; count?: number };
+  removeOnFail?: boolean | number | { age?: number; count?: number };
   jobId?: string;                    // Custom job ID (prevents duplicates)
+  [option: string]: unknown;         // Any other BullMQ JobsOptions, passed through
 }
 ```
+
+Every BullMQ `JobsOptions` field is passed through unchanged (`deduplication`, `lifo`, `keepLogs`, `parent`, ...). For repeatable jobs use [job schedulers](./worker-builder.context.md#job-schedulers).
 
 **Property Details:**
 
@@ -58,8 +73,8 @@ interface JobOptions {
 | `backoff.type` | `"fixed"` = same delay between retries. `"exponential"` = delay doubles each retry. |
 | `backoff.delay` | Base delay in ms. For exponential: 1st retry = delay, 2nd = delay*2, 3rd = delay*4, etc. |
 | `priority` | Jobs with lower priority numbers are processed first. Default is 0. |
-| `removeOnComplete` | `true` = remove immediately. `number` = keep last N completed jobs. |
-| `removeOnFail` | `true` = remove immediately. `number` = keep last N failed jobs. |
+| `removeOnComplete` | `true` = remove immediately. `number` = keep last N completed jobs. `{ age, count }` = keep up to `age` seconds / `count` jobs. |
+| `removeOnFail` | `true` = remove immediately. `number` = keep last N failed jobs. `{ age, count }` as above. |
 | `jobId` | If a job with this ID already exists in the queue, the new job will not be added. |
 
 **Usage:**

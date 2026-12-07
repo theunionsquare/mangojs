@@ -20,7 +20,7 @@ The `@QueueWorker` decorator marks a class as a queue worker handler. It registe
 | Parameter   | Type            | Required | Description                                                                     |
 | ----------- | --------------- | -------- | ------------------------------------------------------------------------------- |
 | `queueName` | `string`        | Yes      | Name of the queue to consume from. Must match the queue name used by producers. |
-| `options`   | `WorkerOptions` | No       | Configuration for worker behavior                                               |
+| `options`   | `WorkerOptions \| () => WorkerOptions` | No | Worker behavior; a function is called at registration (env-driven values) |
 
 ### Worker Options
 
@@ -29,6 +29,7 @@ The `@QueueWorker` decorator marks a class as a queue worker handler. It registe
 | `concurrency`     | `number` | `1`     | Number of jobs to process concurrently. Higher values increase throughput but use more resources. |
 | `lockDuration`    | `number` | `30000` | Lock timeout in milliseconds. If a job takes longer, another worker may pick it up.               |
 | `maxStalledCount` | `number` | `1`     | Maximum times a job can stall before being marked as failed.                                      |
+| `limiter`         | `{ max, duration }` | - | Queue-wide rate limit: at most `max` jobs per `duration` ms.                                  |
 
 ---
 
@@ -41,7 +42,6 @@ import { injectable } from "inversify";
 import { Job } from "bullmq";
 
 @QueueWorker("email-queue")
-@injectable()
 export class EmailWorker implements IQueueWorkerHandler<EmailData> {
   async process(job: Job<EmailData>): Promise<void> {
     await sendEmail(job.data);
@@ -59,7 +59,6 @@ export class EmailWorker implements IQueueWorkerHandler<EmailData> {
   lockDuration: 60000, // 60 second lock (for long jobs)
   maxStalledCount: 2, // Allow 2 stalls before failing
 })
-@injectable()
 export class HeavyWorker implements IQueueWorkerHandler<HeavyData> {
   async process(job: Job<HeavyData>): Promise<void> {
     // Long-running processing
@@ -69,21 +68,38 @@ export class HeavyWorker implements IQueueWorkerHandler<HeavyData> {
 
 ---
 
-## Decorator Order
+## Do Not Add `@injectable()`
 
-The `@QueueWorker` decorator **must come before** `@injectable()`:
+`@QueueWorker` makes the class injectable itself. Adding `@injectable()` **above** it throws `Cannot apply @injectable decorator multiple times`; below it is tolerated but unnecessary. Constructor injection works as usual:
 
 ```typescript
-// Correct
-@QueueWorker("my-queue")
-@injectable()
-export class MyWorker {}
+@QueueWorker("email-queue", { concurrency: 5 })
+export class EmailWorker implements IQueueWorkerHandler<EmailData> {
+  constructor(@inject(TYPES.Mailer) private readonly mailer: Mailer) {}
 
-// Wrong - will not work
-@injectable()
-@QueueWorker("my-queue")
-export class MyWorker {}
+  async process(job: Job<EmailData>): Promise<void> {
+    await this.mailer.send(job.data);
+  }
+}
 ```
+
+---
+
+## Options From Env or Config
+
+Pass a function to read options when the worker is registered (`WorkerBuilder.run()`), not at import time:
+
+```typescript
+@QueueWorker("email-queue", () => ({
+  concurrency: Number(process.env.EMAIL_CONCURRENCY ?? 5),
+  limiter: { max: 100, duration: 60_000 }, // at most 100 jobs per minute, queue-wide
+}))
+export class EmailWorker implements IQueueWorkerHandler<EmailData> {
+  async process(job: Job<EmailData>): Promise<void> {}
+}
+```
+
+Any other BullMQ `WorkerOptions` (`autorun`, `drainDelay`, `removeOnComplete`, ...) are passed through; `connection` comes from the Redis config.
 
 ---
 
