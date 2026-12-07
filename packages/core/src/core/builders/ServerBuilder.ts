@@ -12,8 +12,25 @@ import {
 } from '../middlewares/securityHeaders.js'
 import { ScheduleRegistry } from '../scheduler/ScheduleRegistry.js'
 import { ScheduledTaskConstructor } from '../scheduler/types.js'
+import { ContainerRegistry } from '../container/ContainerRegistry.js'
+import { closeRateLimitRedisClients } from '../middlewares/rateLimit.js'
 
 const DEFAULT_DOCS_PATH = '/docs'
+const DEFAULT_SHUTDOWN_TIMEOUT_MS = 10_000
+
+/** Options for {@link ServerBuilder.setGracefulShutdown}. */
+export interface GracefulShutdownOptions {
+    /** How long to wait for in-flight requests before closing their sockets. Default 10000 ms. */
+    timeoutMs?: number
+    /** Signals that trigger shutdown. Default `['SIGTERM', 'SIGINT']`. */
+    signals?: NodeJS.Signals[]
+}
+
+/** Options for {@link ServerBuilder.shutdown}. */
+export interface ShutdownOptions {
+    /** How long to wait for in-flight requests before closing their sockets. Default 10000 ms (or the `setGracefulShutdown` value). */
+    timeoutMs?: number
+}
 
 /**
  * ServerBuilder - Builder pattern for Express HTTP server configuration.
@@ -34,6 +51,16 @@ const DEFAULT_DOCS_PATH = '/docs'
  *
  * server.run()
  * ```
+ *
+ * @example
+ * ```typescript
+ * // Graceful shutdown on SIGTERM / SIGINT (opt-in)
+ * const server = await new ServerBuilder()
+ *   .setRoutes([UserController])
+ *   .setGracefulShutdown({ timeoutMs: 10_000 })
+ *   .build()
+ * server.run()
+ * ```
  */
 export class ServerBuilder {
     private __port: number = 3000
@@ -47,6 +74,9 @@ export class ServerBuilder {
     private __swaggerSpec: Record<string, unknown> = {}
     private __securityHeaders: SecurityHeadersOptions | false | undefined
     private __scheduleRegistry: ScheduleRegistry | undefined
+    private __gracefulShutdown: GracefulShutdownOptions | undefined
+    private __server: http.Server | undefined
+    private __shutdownPromise: Promise<void> | undefined
     express: ApplicationExpress | undefined
 
     constructor() {
@@ -55,12 +85,110 @@ export class ServerBuilder {
 
     /**
      * Start the HTTP server and begin listening for requests.
+     * Installs the signal handlers when `setGracefulShutdown()` was called.
+     * @returns The Node HTTP server
      */
-    public run(): void {
+    public run(): http.Server {
         const server = http.createServer(this.express?.instance)
+        this.__server = server
         server.listen(this.__port, () => {
             console.log(`Server is listening on :${this.__port}`)
         })
+        if (this.__gracefulShutdown) {
+            this.installSignalHandlers(this.__gracefulShutdown.signals ?? ['SIGTERM', 'SIGINT'])
+        }
+        return server
+    }
+
+    /**
+     * Stop the server gracefully:
+     * 1. stop accepting connections and close idle keep-alive sockets;
+     * 2. stop scheduled tasks (future runs; a run in progress is not awaited);
+     * 3. wait for in-flight requests, force-closing their sockets after `timeoutMs`;
+     * 4. close the default container's connections (database, queue client) and
+     *    the rate-limit Redis clients.
+     *
+     * Every step is attempted even if an earlier one fails; failures are rethrown
+     * together as an AggregateError. Calling it again returns the same promise.
+     * Does not exit the process.
+     */
+    public shutdown(options: ShutdownOptions = {}): Promise<void> {
+        if (!this.__shutdownPromise) {
+            const timeoutMs =
+                options.timeoutMs ?? this.__gracefulShutdown?.timeoutMs ?? DEFAULT_SHUTDOWN_TIMEOUT_MS
+            this.__shutdownPromise = this.runShutdown(timeoutMs)
+        }
+        return this.__shutdownPromise
+    }
+
+    /**
+     * Shut down gracefully (see {@link shutdown}) and exit when the process
+     * receives SIGTERM or SIGINT. Opt-in: without it the process keeps Node's
+     * default signal behaviour. Do not combine with your own handlers that call
+     * `process.exit`. A second signal of the same kind exits immediately.
+     */
+    public setGracefulShutdown(options: GracefulShutdownOptions = {}): this {
+        this.__gracefulShutdown = options
+        return this
+    }
+
+    private async runShutdown(timeoutMs: number): Promise<void> {
+        const errors: unknown[] = []
+
+        const server = this.__server
+        const serverClosed = server?.listening
+            ? new Promise<void>((resolve) => server.close(() => resolve()))
+            : Promise.resolve()
+        server?.closeIdleConnections()
+
+        try {
+            this.__scheduleRegistry?.stopAll()
+        } catch (e) {
+            errors.push(e)
+        }
+
+        if (server) {
+            // Keep-alive sockets turn idle after their last response: close them as they do.
+            const sweep = setInterval(() => server.closeIdleConnections(), 100)
+            const force = setTimeout(() => server.closeAllConnections(), timeoutMs)
+            sweep.unref()
+            force.unref()
+            await serverClosed
+            clearInterval(sweep)
+            clearTimeout(force)
+        }
+
+        if (ContainerRegistry.hasDefault()) {
+            try {
+                await ContainerRegistry.getDefault().close()
+            } catch (e) {
+                errors.push(e)
+            }
+        }
+        try {
+            await closeRateLimitRedisClients()
+        } catch (e) {
+            errors.push(e)
+        }
+
+        if (errors.length > 0) {
+            throw new AggregateError(errors, 'Graceful shutdown completed with errors')
+        }
+    }
+
+    private installSignalHandlers(signals: NodeJS.Signals[]): void {
+        for (const signal of signals) {
+            process.once(signal, () => {
+                console.log(`${signal} received, shutting down gracefully...`)
+                this.shutdown().then(
+                    () => process.exit(0),
+                    (e) => {
+                        console.error('Graceful shutdown failed:', e)
+                        process.exit(1)
+                    }
+                )
+            })
+        }
     }
 
     /**

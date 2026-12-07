@@ -23,4 +23,6 @@ export class DummyDBManagerFactory implements IDatabaseManagerFactory {
     async getStatus() {
         return true
     }
+
+    async close(): Promise<void> {}
 }

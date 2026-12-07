@@ -84,6 +84,22 @@ export abstract class TypeormDBManagerFactory implements IDatabaseManagerFactory
   }
 
   /**
+   * Close the connection pool. Waits for an in-flight initialisation first.
+   * Safe to call more than once; a later `getConnection()` connects again.
+   */
+  async close(): Promise<void> {
+    let dataSource = this._dataSource;
+    if (!dataSource && this._initializingPromise) {
+      dataSource = await this._initializingPromise.catch(() => null);
+    }
+    this._dataSource = null;
+    if (dataSource?.isInitialized) {
+      await dataSource.destroy();
+      this.logger.debug(`${this.logLabel}-CONNECTION-CLOSED`);
+    }
+  }
+
+  /**
    * The TypeORM DataSource options this factory connects with. Pass them to
    * `new DataSource(...)` for the TypeORM CLI (migrations); see
    * `postgresDataSourceOptions` / `cockroachDataSourceOptions`.

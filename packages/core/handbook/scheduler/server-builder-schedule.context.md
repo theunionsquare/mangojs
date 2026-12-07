@@ -143,23 +143,16 @@ async function main() {
     .setPort(3000)
     .setRoutes(routes)
     .setTasks(tasks)
+    .setGracefulShutdown() // SIGTERM/SIGINT: stop tasks, finish requests, close connections, exit
     .build();
 
   server.run();
-
-  // Graceful shutdown
-  const shutdown = () => {
-    const registry = server.getScheduleRegistry();
-    registry?.stopAll();
-    process.exit(0);
-  };
-
-  process.on('SIGTERM', shutdown);
-  process.on('SIGINT', shutdown);
 }
 
 main();
 ```
+
+`shutdown()` stops future task runs; a run already in progress in its worker thread is not awaited.
 
 ---
 

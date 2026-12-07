@@ -398,20 +398,20 @@ async function main() {
   server.run();
   console.log(`Server running on port ${process.env.PORT || 3000}`);
 
-  // Graceful shutdown
+  // Graceful shutdown (this scheduler is not owned by the server, so stop it here)
   const shutdown = async (signal: string) => {
     console.log(`Received ${signal}, shutting down gracefully...`);
 
     scheduler.stopAll();
-    console.log('Scheduler stopped');
 
-    // ServerBuilder has no shutdown(): exiting the process closes the HTTP server
+    // Finish in-flight requests (10 s max), then close DB pool, queue client, Redis
+    await server.shutdown({ timeoutMs: 10_000 });
 
     process.exit(0);
   };
 
-  process.on('SIGTERM', () => shutdown('SIGTERM'));
-  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.once('SIGTERM', () => void shutdown('SIGTERM'));
+  process.once('SIGINT', () => void shutdown('SIGINT'));
 }
 
 main().catch((error) => {

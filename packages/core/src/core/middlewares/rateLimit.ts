@@ -55,6 +55,16 @@ function getSharedRedisClient(config: RedisConfig): Redis {
 }
 
 /**
+ * Close the shared Redis clients created for Redis-backed rate limiting.
+ * Called by `ServerBuilder.shutdown()`; safe to call more than once.
+ */
+export async function closeRateLimitRedisClients(): Promise<void> {
+  const clients = Array.from(redisClients.values());
+  redisClients.clear();
+  await Promise.allSettled(clients.map((client) => client.quit()));
+}
+
+/**
  * express-rate-limit Store backed by Redis, so a limit is shared across
  * every instance of a service instead of tracked per-process.
  */

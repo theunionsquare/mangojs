@@ -19,4 +19,10 @@ export interface IDatabaseManagerFactory {
    * @returns Connection status
    */
   getStatus(): unknown;
+
+  /**
+   * Close the connection / pool. Safe to call more than once; a later
+   * `getConnection()` connects again. Optional so custom factories keep compiling.
+   */
+  close?(): Promise<void>;
 }

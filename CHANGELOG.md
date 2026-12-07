@@ -5,6 +5,12 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Graceful shutdown. New `ServerBuilder.shutdown({ timeoutMs })`: stops accepting connections, closes idle keep-alive sockets, stops scheduled tasks, waits for in-flight requests (force-closing after `timeoutMs`, default 10 s), then closes the default container's database pool and queue client and the rate-limit Redis clients. Every step is attempted; failures are rethrown as one `AggregateError`; repeated calls return the same promise. New opt-in `ServerBuilder.setGracefulShutdown({ timeoutMs?, signals? })` runs it on SIGTERM/SIGINT and exits (0, or 1 on error); a second signal exits immediately. `run()` now returns the `http.Server`.
+- New `close()` on `PostgresDBManagerFactory`, `CockRoachDBManagerFactory`, `MongooseDBManagerFactory` and `DummyDBManagerFactory` (optional on `IDatabaseManagerFactory`, so custom factories still compile), `ContainerManager.close()` (closes the database factory and queue client bound in that container, not its parent's) and `Middlewares.rateLimit.closeRateLimitRedisClients()`. All are safe to call twice.
+- `WorkerBuilder.shutdown()` now also closes the container's database factory and queue client. Its signal handlers run once per signal and exit 1 if shutdown fails.
+- Handbook: the worker and scheduler examples registered their own SIGTERM/SIGINT handlers next to the ones `WorkerBuilder.run()` installs (double shutdown, racing `process.exit`); they now rely on the built-in handling or call `server.shutdown()`.
+- Internal: TypeScript `lib` raised from ES2020 to ES2021 (for `AggregateError`; runtime requirement unchanged, Node >= 22).
+
 - New `DatabaseManager.postgresDataSourceOptions(config)` / `cockroachDataSourceOptions(config)` and `getDataSourceOptions()` on both TypeORM factories: the exact DataSource options MangoJS connects with, for the TypeORM CLI's `-d` data-source file, so migrations no longer need a second, hand-copied config. Verified against the TypeORM 1.1.4 CLI.
 - Handbook: the migrations guide is rewritten for TypeORM 1.x. It used 0.2-era syntax (`migration:generate -- -n Name`; 1.x requires a path and `-d <data-source>`) and an undefined `npm run typeorm` script. It now covers the shared `db.config.ts` + `data-source.ts` setup, package scripts, `--check` for CI, `migrationsRun`, and when `uuid_generate_v4()` (default `uuid-ossp`) vs `gen_random_uuid()` (`uuidExtension: "pgcrypto"`) is generated.
 

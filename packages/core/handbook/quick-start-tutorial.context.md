@@ -198,6 +198,7 @@ async function bootstrap() {
   const server = await new ServerBuilder()
     .setPort(3000)
     .setRoutes(routes)
+    .setGracefulShutdown() // on SIGTERM/SIGINT: finish requests, close DB, exit
     .build();
 
   server.run(); // listens on the configured port
@@ -205,6 +206,8 @@ async function bootstrap() {
 
 bootstrap();
 ```
+
+`setGracefulShutdown()` is opt-in. On SIGTERM or SIGINT it stops accepting connections, lets in-flight requests finish (up to 10 s, `{ timeoutMs }` to change), stops scheduled tasks, closes the database pool, queue client and rate-limit Redis clients, then exits. Call `await server.shutdown()` yourself if you manage signals elsewhere.
 
 ---
 

@@ -21,6 +21,8 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
     // serverSelectionTimeoutMS: 1000,
   };
   private logger;
+  /** Mongoose instance returned by connect(), kept so close() can disconnect it. */
+  private _connected: Mongoose | null = null;
 
   constructor(
     mongoURI: string,
@@ -49,12 +51,23 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
         this.connectOptions
       );
       this.logger.debug("SUCCESSFULLY CONNECTED");
+      this._connected = connection;
 
       return connection;
     } catch (e) {
       const message = `Can't connect to ${redactConnectionString(this.mongoURI)}/${this.databaseName}`;
       this.logger.error(message);
       throw new ConnectionError(message);
+    }
+  }
+
+  /** Disconnect from MongoDB. Safe to call more than once. */
+  async close(): Promise<void> {
+    const connected = this._connected;
+    this._connected = null;
+    if (connected) {
+      await connected.disconnect();
+      this.logger.debug("MONGOOSE-CONNECTION-CLOSED");
     }
   }
 

@@ -455,19 +455,10 @@ async function main() {
     })
     .build();
 
+  // run() handles SIGTERM/SIGINT: waits for running jobs, closes the
+  // container's DB and queue client, then exits.
   worker.run();
   console.log("Worker service started");
-
-  // Graceful shutdown
-  const shutdown = async (signal: string) => {
-    console.log(`Received ${signal}, shutting down...`);
-    await worker.shutdown();
-    console.log("Worker service stopped");
-    process.exit(0);
-  };
-
-  process.on("SIGTERM", () => shutdown("SIGTERM"));
-  process.on("SIGINT", () => shutdown("SIGINT"));
 }
 
 main().catch((error) => {

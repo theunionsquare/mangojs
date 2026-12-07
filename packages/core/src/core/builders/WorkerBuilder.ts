@@ -2,6 +2,7 @@ import { Container } from 'inversify'
 import { QueueManager } from '../queue/QueueManager.js'
 import { RedisConfig, QueueWorkerConstructor } from '../queue/types.js'
 import { IApplicationPreCheck } from '../applications/types.js'
+import { closeContainerResources } from '../container/closeResources.js'
 
 /**
  * WorkerBuilder - Builder for Worker Service
@@ -40,18 +41,19 @@ export class WorkerBuilder {
         console.log(`Worker service "${this.__name}" is running`)
         console.log(`Registered ${this.__workers.length} worker(s)`)
 
-        // Handle graceful shutdown
-        process.on('SIGTERM', async () => {
-            console.log('SIGTERM received, shutting down workers...')
-            await this.shutdown()
-            process.exit(0)
-        })
-
-        process.on('SIGINT', async () => {
-            console.log('SIGINT received, shutting down workers...')
-            await this.shutdown()
-            process.exit(0)
-        })
+        // Handle graceful shutdown (once per signal: a second signal exits immediately)
+        for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+            process.once(signal, () => {
+                console.log(`${signal} received, shutting down workers...`)
+                this.shutdown().then(
+                    () => process.exit(0),
+                    (e) => {
+                        console.error('Worker shutdown failed:', e)
+                        process.exit(1)
+                    }
+                )
+            })
+        }
     }
 
     /**
@@ -83,13 +85,39 @@ export class WorkerBuilder {
         return this
     }
 
+    private __shutdownPromise: Promise<void> | undefined
+
     /**
-     * Gracefully shutdown all workers
+     * Gracefully shut down: close all workers (waits for jobs in progress), then
+     * the container's connections (database, queue client) when a container was
+     * set. Calling it again returns the same promise.
      */
-    public async shutdown(): Promise<void> {
+    public shutdown(): Promise<void> {
+        if (!this.__shutdownPromise) {
+            this.__shutdownPromise = this.runShutdown()
+        }
+        return this.__shutdownPromise
+    }
+
+    private async runShutdown(): Promise<void> {
+        const errors: unknown[] = []
         if (this.__queueManager) {
-            await this.__queueManager.close()
-            console.log('All workers shut down')
+            try {
+                await this.__queueManager.close()
+                console.log('All workers shut down')
+            } catch (e) {
+                errors.push(e)
+            }
+        }
+        if (this.__container) {
+            try {
+                await closeContainerResources(this.__container)
+            } catch (e) {
+                errors.push(e)
+            }
+        }
+        if (errors.length > 0) {
+            throw new AggregateError(errors, 'Worker shutdown completed with errors')
         }
     }
 

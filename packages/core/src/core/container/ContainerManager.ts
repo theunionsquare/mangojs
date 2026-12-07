@@ -1,6 +1,7 @@
 import { Container } from "inversify";
 import type { GetOptions } from "inversify";
 import type { ServiceIdentifier } from "./types.js";
+import { closeContainerResources } from "./closeResources.js";
 
 /**
  * Wrapper class for an Inversify container.
@@ -58,6 +59,22 @@ export class ContainerManager {
    */
   getName(): string {
     return this.name;
+  }
+
+  /**
+   * Close the connections this container owns: the database manager factory
+   * (`withPostgres`, `withCockroachDB`, `withMongoDB`) and the queue client
+   * (`withQueueClient`). Bindings inherited from a parent container are not
+   * closed. Every resource is attempted; failures are rethrown together as an
+   * AggregateError.
+   *
+   * @example
+   * ```typescript
+   * await Container.ContainerRegistry.getDefault().close();
+   * ```
+   */
+  async close(): Promise<void> {
+    await closeContainerResources(this.container);
   }
 
   /**

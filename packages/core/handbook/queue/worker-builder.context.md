@@ -183,7 +183,7 @@ The `WorkerBuilder` creates and runs worker services, similar to how `ServerBuil
 | `setCheck(check: Function)`           | Set pre-check handler (e.g., health checks)          |
 | `build()`                             | Build the worker service (returns self)              |
 | `run()`                               | Start all registered workers                         |
-| `shutdown()`                          | Gracefully stop all workers                          |
+| `shutdown()`                          | Stop workers (waits for running jobs), then close the container's DB and queue client |
 | `getQueueManager()`                   | Get the underlying `QueueManager` instance           |
 
 ### Basic Setup
@@ -207,21 +207,9 @@ async function main() {
     .setContainer(container)
     .build();
 
-  // Start processing jobs
+  // Start processing jobs. run() also handles SIGTERM/SIGINT: it calls
+  // shutdown() and exits, so do not register your own exit handlers.
   worker.run();
-
-  // Graceful shutdown
-  process.on("SIGTERM", async () => {
-    console.log("Shutting down workers...");
-    await worker.shutdown();
-    process.exit(0);
-  });
-
-  process.on("SIGINT", async () => {
-    console.log("Shutting down workers...");
-    await worker.shutdown();
-    process.exit(0);
-  });
 }
 
 main().catch(console.error);
