@@ -159,6 +159,40 @@ Binds PostgreSQL database manager and persistence context.
 })
 ```
 
+**All options** (same for `withCockroachDB`; all optional except `connection` and `entities`):
+
+| Option | Default | Effect |
+|---|---|---|
+| `synchronize` | `false` | TypeORM alters the schema on connect. Dev only. |
+| `logging` | `false` | TypeORM query logging. |
+| `ssl` | `true` for `url`, off for a connection object | `boolean` or `{ ca, cert, key, rejectUnauthorized, servername }`. An `sslmode` in the URL wins. |
+| `pool` | pg defaults (max 10) | `{ max, min, idleTimeoutMs, connectionTimeoutMs }` |
+| `statementTimeoutMs` | none | Server aborts statements running longer. |
+| `applicationName` | none | Shown in `pg_stat_activity`. |
+| `migrations` | none | Migration classes or globs, e.g. `["dist/migrations/*.js"]`. |
+| `migrationsRun` | `false` | Run pending migrations on connect. |
+| `migrationsTableName` | `migrations` | Table recording applied migrations. |
+| `namingStrategy` | TypeORM default | e.g. `new SnakeNamingStrategy()`. |
+| `uuidExtension` | `uuid-ossp` | `"pgcrypto"` uses `gen_random_uuid()`. |
+| `typeormOptions` | none | Any other TypeORM DataSource option, applied last (`extra` is merged). Cannot change `type`, `entities` or the connection target. |
+
+<!-- skip-check -->
+```typescript
+.withPostgres({
+  connection: { url: process.env.DATABASE_URL },
+  entities: [User, Order],
+  ssl: { ca: process.env.DB_CA_CERT },
+  pool: { max: 20, connectionTimeoutMs: 5000 },
+  statementTimeoutMs: 15000,
+  applicationName: "orders-api",
+  migrations: ["dist/migrations/*.js"],
+  migrationsRun: true,
+  typeormOptions: { extra: { keepAlive: true } },
+})
+```
+
+One DataSource (connection pool) is created on first use and reused for the lifetime of the process.
+
 ---
 
 ### `withCockroachDB(options)`
@@ -171,9 +205,12 @@ Binds CockroachDB database manager and persistence context.
   connection: { url: "postgresql://user:pass@host:26257/db" },
   entities: [User, Order],
   synchronize: false,  // optional, default: false (same as withPostgres)
-  logging: false       // optional, default: false
+  logging: false,      // optional, default: false
+  timeTravelQueries: false // optional, default: false. true = read-only transactions use follower reads (may be seconds stale)
 })
 ```
+
+Accepts every `withPostgres` option above, plus `timeTravelQueries`.
 
 With `synchronize: true`, the factory logs a warning once at connection time. It can drop columns or tables when entities change: use it in development only, and [migrations](../database/migrations.context.md) in production.
 

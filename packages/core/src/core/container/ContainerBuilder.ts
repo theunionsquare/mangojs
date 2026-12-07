@@ -33,6 +33,7 @@ import { QueueClient } from "../queue/QueueClient.js";
 
 // Database connection types
 import type { PostgresUrl, PostgresConnection } from "../types/database/postgres.js";
+import type { TypeormDatabaseOptions, CockroachDatabaseOptions } from "../types/database/typeorm.js";
 
 /** Default container name when none is provided */
 const DEFAULT_CONTAINER_NAME = "default";
@@ -63,31 +64,17 @@ export interface MongoDBOptions {
 /**
  * Options for Postgres connection
  */
-export interface PostgresOptions {
+export interface PostgresOptions extends TypeormDatabaseOptions {
   connection: PostgresUrl | PostgresConnection;
   entities: any[];
-  /**
-   * Let TypeORM alter the schema to match the entities on connect.
-   * Can drop columns/tables. Default `false`; use in development only and
-   * migrations in production.
-   */
-  synchronize?: boolean;
-  logging?: boolean;
 }
 
 /**
  * Options for CockroachDB connection
  */
-export interface CockroachDBOptions {
+export interface CockroachDBOptions extends CockroachDatabaseOptions {
   connection: CockroachUrl | CockroachConnection;
   entities: any[];
-  /**
-   * Let TypeORM alter the schema to match the entities on connect.
-   * Can drop columns/tables. Default `false`; use in development only and
-   * migrations in production.
-   */
-  synchronize?: boolean;
-  logging?: boolean;
 }
 
 /**
@@ -380,7 +367,7 @@ export class ContainerBuilder {
    * ```
    */
   withPostgres(options: PostgresOptions): this {
-    const { connection, entities, synchronize = false, logging = false } = options;
+    const { connection, entities, synchronize = false, logging = false, ...rest } = options;
 
     // Ensure core is loaded for logger
     this.withCore();
@@ -389,7 +376,7 @@ export class ContainerBuilder {
     this.container
       .bind<IDatabaseManagerFactory>(INVERSITY_TYPES.DatabaseManagerFactory)
       .toConstantValue(
-        new PostgresDBManagerFactory(connection, entities, synchronize, logging)
+        new PostgresDBManagerFactory(connection, entities, synchronize, logging, rest)
       );
 
     // Bind persistence context
@@ -413,7 +400,7 @@ export class ContainerBuilder {
    * ```
    */
   withCockroachDB(options: CockroachDBOptions): this {
-    const { connection, entities, synchronize = false, logging = false } = options;
+    const { connection, entities, synchronize = false, logging = false, ...rest } = options;
 
     // Ensure core is loaded for logger
     this.withCore();
@@ -422,7 +409,7 @@ export class ContainerBuilder {
     this.container
       .bind<IDatabaseManagerFactory>(INVERSITY_TYPES.DatabaseManagerFactory)
       .toConstantValue(
-        new CockRoachDBManagerFactory(connection, entities, synchronize, logging)
+        new CockRoachDBManagerFactory(connection, entities, synchronize, logging, rest)
       );
 
     // Bind persistence context
