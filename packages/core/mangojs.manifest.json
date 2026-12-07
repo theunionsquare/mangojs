@@ -71,10 +71,12 @@
         "ContainerRegistry": "object"
       },
       "DatabaseManager": {
+        "cockroachDataSourceOptions": "function",
         "CockRoachDBManagerFactory": "class",
         "DummyDBManagerFactory": "class",
         "EmbeddedMongoDBManagerFactory": "class",
         "MongooseDBManagerFactory": "class",
+        "postgresDataSourceOptions": "function",
         "PostgresDBManagerFactory": "class"
       },
       "Decorators": {

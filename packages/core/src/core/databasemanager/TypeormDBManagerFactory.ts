@@ -83,6 +83,15 @@ export abstract class TypeormDBManagerFactory implements IDatabaseManagerFactory
     return true;
   }
 
+  /**
+   * The TypeORM DataSource options this factory connects with. Pass them to
+   * `new DataSource(...)` for the TypeORM CLI (migrations); see
+   * `postgresDataSourceOptions` / `cockroachDataSourceOptions`.
+   */
+  getDataSourceOptions(): Record<string, unknown> {
+    return this.buildDataSourceOptions() as unknown as Record<string, unknown>;
+  }
+
   private async initializeDataSource(): Promise<DataSource> {
     // Outside the try: a missing peer must surface as such, not as a connection failure
     const typeorm = await loadTypeorm();
