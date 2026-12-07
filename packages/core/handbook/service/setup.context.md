@@ -10,7 +10,8 @@ Services must be marked with `@injectable()` for dependency injection.
 
 ```typescript
 import { injectable, inject, LazyServiceIdentifier } from "inversify";
-import { INVERSITY_TYPES, IPersistenceContext } from "@mangojs/core";
+import { INVERSITY_TYPES, Persistence } from "@theunionsquare/mangojs-core";
+type IPersistenceContext = Persistence.IPersistenceContext;
 
 @injectable()
 export class ShopService {

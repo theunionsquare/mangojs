@@ -13,7 +13,9 @@ This document provides complete examples for implementing authentication in Mang
 ### Accessing Auth Context
 
 ```typescript
-import { Request, IAuthContext } from "@mangojs/core";
+import { Authentication, Types } from "@theunionsquare/mangojs-core";
+type Request = Types.api.Request;
+type IAuthContext = Authentication.IAuthContext;
 
 @Controller("/api/users")
 class UserController {
@@ -113,59 +115,61 @@ class AuthController {
 ### Container Configuration
 
 ```typescript
-// inversify.config.ts
-import { Container } from "inversify";
-import { Auth, INVERSITY_TYPES } from "@mangojs/core";
+// container.ts
+import { Authentication, Container, INVERSITY_TYPES } from "@theunionsquare/mangojs-core";
 
-const container = new Container();
-
-// JWT Strategy
-container.bind(Auth.AUTH_STRATEGY_TAG).toConstantValue(
-  new Auth.JWTStrategy({
-    secret: process.env.JWT_SECRET,
-    expiresIn: 3600,
-    extractFrom: "header",
-  }),
-);
-
-// API Key Strategy
-container.bind(Auth.AUTH_STRATEGY_TAG).toConstantValue(
-  new Auth.ApiKeyStrategy({
-    headerName: "X-API-Key",
-    validator: async (apiKey) => {
-      const client = await db.apiClients.findByKey(apiKey);
-      if (!client) return null;
-      return {
-        id: client.id,
-        userType: "API_CLIENT",
-        permissions: client.scopes,
-      };
-    },
-  }),
-);
-
-// Bind registry
-container
+// The default container (build() registers it) is the one middlewareAuthContext reads.
+export const container = Container.ContainerBuilder.create()
+  .withCore()
+  // JWT Strategy
+  .bind(Authentication.AUTH_STRATEGY_TAG)
+  .toValue(
+    new Authentication.JWTStrategy({
+      secret: process.env.JWT_SECRET,
+      expiresIn: 3600,
+      extractFrom: "header",
+    }),
+  )
+  // API Key Strategy
+  .bind(Authentication.AUTH_STRATEGY_TAG)
+  .toValue(
+    new Authentication.ApiKeyStrategy({
+      headerName: "X-API-Key",
+      validator: async (apiKey) => {
+        const client = await db.apiClients.findByKey(apiKey);
+        if (!client) return null;
+        return {
+          id: client.id,
+          userType: "API_CLIENT",
+          permissions: client.scopes,
+        };
+      },
+    }),
+  )
+  // Registry that collects every AUTH_STRATEGY_TAG binding
   .bind(INVERSITY_TYPES.AuthStrategyRegistry)
-  .to(Auth.AuthStrategyRegistry)
-  .inSingletonScope();
-
-export { container };
+  .to(Authentication.AuthStrategyRegistry)
+  .build();
 ```
+
+Strategies without constructor options can use `.withAuth([MyStrategy])` instead.
 
 ### Server Setup
 
 ```typescript
 // server.ts
-import { ServerBuilder } from "@mangojs/core";
-import { middlewareAuthContext } from "@mangojs/core";
+import { Builders } from "@theunionsquare/mangojs-core";
+import "./container"; // builds and registers the default container
 
-const server = new ServerBuilder()
-  .useContainer(container)
-  .useMiddleware(middlewareAuthContext)
+// setUserAuthentication(true) installs middlewareAuthContext (req.authContext)
+// and makes undecorated routes require a user; mark public routes @NoAuth().
+const server = await new Builders.ServerBuilder()
+  .setPort(3000)
+  .setRoutes([UserController])
+  .setUserAuthentication(true)
   .build();
 
-server.listen(3000);
+server.run();
 ```
 
 ---
@@ -178,7 +182,8 @@ server.listen(3000);
 - [ ] Implement `canHandle()` for early filtering
 - [ ] Bind strategy to `AUTH_STRATEGY_TAG`
 - [ ] Bind `AuthStrategyRegistry` to container
-- [ ] Use `middlewareAuthContext` in server setup
+- [ ] Call `setUserAuthentication(true)` on the `ServerBuilder` (installs `middlewareAuthContext`)
+- [ ] Mark public routes with `@NoAuth()`
 - [ ] Access user via `req.authContext` in controllers
 - [ ] Use decorators for authorization checks
 

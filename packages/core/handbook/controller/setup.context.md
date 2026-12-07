@@ -49,7 +49,7 @@ export class ShopController {
 // ❌ Wrong - don't resolve inside class
 @Controller("/api/partner/v1/shops")
 export class ShopController {
-  private shopService = Containers.getContainer().get<ShopService>(ShopService);
+  private shopService = Container.ContainerRegistry.getDefault().get<ShopService>(ShopService);
 }
 ```
 

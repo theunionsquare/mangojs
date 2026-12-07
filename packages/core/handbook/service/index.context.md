@@ -30,7 +30,8 @@ The Service Layer contains your application's **business logic** using dependenc
 ```typescript
 import { injectable, inject, LazyServiceIdentifier } from "inversify";
 import { EntityManager } from "typeorm";
-import { INVERSITY_TYPES, IPersistenceContext } from "@mangojs/core";
+import { INVERSITY_TYPES, Persistence } from "@theunionsquare/mangojs-core";
+type IPersistenceContext = Persistence.IPersistenceContext;
 import type * as PBTypes from "@theunionsquare/pulcherbook-types";
 import * as models from "../db/models";
 

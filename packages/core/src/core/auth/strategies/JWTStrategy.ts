@@ -10,6 +10,8 @@ import type {
   AuthCookieOptions,
 } from "../types.js";
 import { AuthenticationError } from "../errors/AuthenticationError.js";
+import { JwksKeySource } from "./jwks.js";
+import type { KeyObject } from "node:crypto";
 
 /**
  * @module Authentication
@@ -21,7 +23,18 @@ import { AuthenticationError } from "../errors/AuthenticationError.js";
  * Default JWT strategy options
  */
 const DEFAULT_OPTIONS: Required<
-  Omit<JWTStrategyOptions, "secret" | "publicKey" | "privateKey" | "validator">
+  Omit<
+    JWTStrategyOptions,
+    | "secret"
+    | "publicKey"
+    | "privateKey"
+    | "validator"
+    | "jwksUri"
+    | "jwks"
+    | "claims"
+    | "defaultUserType"
+    | "mapClaims"
+  >
 > = {
   algorithm: "HS256",
   expiresIn: 3600,
@@ -91,6 +104,7 @@ export class JWTStrategy extends BaseAuthStrategy {
   declare readonly priority: number;
 
   private options: JWTStrategyOptions & typeof DEFAULT_OPTIONS;
+  private jwks: JwksKeySource | undefined;
 
   constructor(options: JWTStrategyOptions = {}) {
     super();
@@ -114,6 +128,10 @@ export class JWTStrategy extends BaseAuthStrategy {
 
     // Validate options
     this.validateOptions();
+
+    if (this.options.jwksUri) {
+      this.jwks = new JwksKeySource(this.options.jwksUri, this.options.jwks);
+    }
   }
 
   private validateOptions(): void {
@@ -127,9 +145,15 @@ export class JWTStrategy extends BaseAuthStrategy {
       );
     }
 
-    if (isAsymmetric && !this.options.publicKey) {
+    if (isAsymmetric && !this.options.publicKey && !this.options.jwksUri) {
       throw new Error(
-        `JWTStrategy: 'publicKey' is required for asymmetric algorithm ${algo}`,
+        `JWTStrategy: 'publicKey' or 'jwksUri' is required for asymmetric algorithm ${algo}`,
+      );
+    }
+
+    if (this.options.jwksUri && isSymmetric) {
+      throw new Error(
+        `JWTStrategy: 'jwksUri' needs an asymmetric algorithm (RS*/ES*), not ${algo}`,
       );
     }
   }
@@ -166,7 +190,7 @@ export class JWTStrategy extends BaseAuthStrategy {
 
     try {
       const verifyOptions = this.buildVerifyOptions();
-      const secret = this.getVerificationKey();
+      const secret = await this.getVerificationKey(token);
       const decoded = jwt.verify(
         token,
         secret,
@@ -325,7 +349,7 @@ export class JWTStrategy extends BaseAuthStrategy {
    */
   async verifyToken(token: string): Promise<IAuthUser | null> {
     try {
-      const secret = this.getVerificationKey();
+      const secret = await this.getVerificationKey(token);
       const decoded = jwt.verify(
         token,
         secret,
@@ -362,9 +386,14 @@ export class JWTStrategy extends BaseAuthStrategy {
   /**
    * Get the key used for verification
    */
-  private getVerificationKey(): string {
+  private async getVerificationKey(token: string): Promise<string | KeyObject> {
     if (this.options.algorithm.startsWith("HS")) {
       return this.options.secret!;
+    }
+    if (this.jwks) {
+      const header = jwt.decode(token, { complete: true })?.header;
+      if (!header) throw AuthenticationError.malformedToken();
+      return this.jwks.getKey(header.kid);
     }
     return this.options.publicKey!;
   }
@@ -385,17 +414,49 @@ export class JWTStrategy extends BaseAuthStrategy {
   }
 
   /**
-   * Map JWT payload to IAuthUser
+   * Map JWT payload to IAuthUser, using `claims` / `mapClaims` when set.
    */
   private mapPayloadToUser(
     payload: import("jsonwebtoken").JwtPayload,
   ): IAuthUser {
-    return {
-      id: payload.sub || payload.id || payload.uid || "",
-      userType: payload.userType || payload.type || payload.role || "user",
-      email: payload.email,
-      groups: payload.groups || [],
-      permissions: payload.permissions || payload.scopes || [],
+    const c = this.options.claims ?? {};
+    const pick = (names: string | string[]) => {
+      for (const name of [names].flat()) {
+        const value = readClaim(payload, name);
+        if (value !== undefined && value !== null && value !== "") return { name, value };
+      }
+      return undefined;
+    };
+    const idClaim = pick(c.id ?? ["sub", "id", "uid"]);
+    const typeClaim = pick(c.userType ?? ["userType", "type", "role"]);
+    const groupsClaim = pick(c.groups ?? ["groups"]);
+    const permsClaim = pick(c.permissions ?? ["permissions", "scopes", "scope"]);
+    const emailClaim = pick(c.email ?? ["email"]);
+
+    const userTypeValue = Array.isArray(typeClaim?.value)
+      ? typeClaim!.value.find((v: unknown) => typeof v === "string")
+      : typeClaim?.value;
+
+    // Top-level claims consumed by the mapping are not copied again.
+    const consumed = new Set(
+      [idClaim, typeClaim, groupsClaim, permsClaim, emailClaim]
+        .flatMap((x) => (x ? [x.name.split(".")[0]] : [])),
+    );
+    for (const k of ["sub", "id", "uid", "userType", "type", "role", "email", "groups", "permissions", "scopes", "scope", "iat", "exp", "iss", "aud", "jti", "nbf"]) {
+      consumed.add(k);
+    }
+
+    const user: IAuthUser = {
+      // Preserve any additional claims
+      ...Object.fromEntries(Object.entries(payload).filter(([key]) => !consumed.has(key))),
+      id: idClaim ? String(idClaim.value) : "",
+      userType:
+        typeof userTypeValue === "string" && userTypeValue
+          ? userTypeValue
+          : this.options.defaultUserType ?? "user",
+      email: typeof emailClaim?.value === "string" ? emailClaim.value : undefined,
+      groups: toStringList(groupsClaim?.value),
+      permissions: toStringList(permsClaim?.value),
       metadata: {
         iat: payload.iat,
         exp: payload.exp,
@@ -403,30 +464,23 @@ export class JWTStrategy extends BaseAuthStrategy {
         aud: payload.aud,
         jti: payload.jti,
       },
-      // Preserve any additional claims
-      ...Object.fromEntries(
-        Object.entries(payload).filter(
-          ([key]) =>
-            ![
-              "sub",
-              "id",
-              "uid",
-              "userType",
-              "type",
-              "role",
-              "email",
-              "groups",
-              "permissions",
-              "scopes",
-              "iat",
-              "exp",
-              "iss",
-              "aud",
-              "jti",
-              "nbf",
-            ].includes(key),
-        ),
-      ),
     };
+
+    return this.options.mapClaims
+      ? { ...user, ...this.options.mapClaims(payload as Record<string, unknown>) }
+      : user;
   }
+}
+
+/** Read a claim by name or dot path. Exact names win (URL-style claim names contain dots). */
+function readClaim(payload: Record<string, any>, name: string): unknown {
+  if (name in payload) return payload[name];
+  return name.split(".").reduce<any>((obj, key) => (obj == null ? undefined : obj[key]), payload);
+}
+
+/** Arrays keep their strings; a space-separated string (OAuth `scope`) is split. */
+function toStringList(value: unknown): string[] {
+  if (Array.isArray(value)) return value.filter((v): v is string => typeof v === "string");
+  if (typeof value === "string") return value.split(" ").filter(Boolean);
+  return [];
 }

@@ -32,8 +32,10 @@ Controllers use **API types** from the shared types package. See [Type Organizat
 ### Step 2: Create Controller
 
 ```typescript
-import { Controller, Get, Post } from "@mangojs/core";
-import { Request, Response } from "@mangojs/core";
+import { Controller, Get, Post } from "@theunionsquare/mangojs-core";
+import { Types } from "@theunionsquare/mangojs-core";
+type Request = Types.api.Request;
+type Response = Types.api.Response;
 import type * as PBTypes from "@theunionsquare/pulcherbook-types";
 import { serviceNameContainer } from "../../../inversify.config.ts";
 

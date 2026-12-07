@@ -186,7 +186,7 @@ types/api/{version}/{resource}/{METHOD}/index.ts
 **File**: `packages/types/partner/api/v1/working-hours/POST/index.ts`
 
 ```typescript
-import { Types } from "@mangojs/core";
+import { Types } from "@theunionsquare/mangojs-core";
 import { ShopWorkingHoursPost } from "../../../../entities";
 import { ResponseBodyData } from "..";
 

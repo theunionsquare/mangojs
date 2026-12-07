@@ -6,10 +6,12 @@ sidebar_label: "Type Safety"
 
 ## Import Request/Response
 
-**Important**: Always import `Request` and `Response` from `@mangojs/core`, not from `express`.
+**Important**: Always import `Request` and `Response` from `@theunionsquare/mangojs-core`, not from `express`.
 
 ```typescript
-import { Request, Response } from "@mangojs/core";
+import { Types } from "@theunionsquare/mangojs-core";
+type Request = Types.api.Request;
+type Response = Types.api.Response;
 ```
 
 ---
@@ -86,11 +88,11 @@ Use `LogRequest` for tracking requests:
 
 <!-- skip-check -->
 ```typescript
-import { utils } from "@mangojs/core";
+import { Utils } from "@theunionsquare/mangojs-core";
 
 @Get("/")
 public async getShops(req: Request, res: Response): Promise<Response> {
-  const logRequest = new utils.LogRequest(res);
+  const logRequest = new Utils.LogRequest(res);
 
   // Use in response
   return res.status(200).send({
@@ -110,11 +112,11 @@ Wrap service calls in try-catch and use `errorHandler`:
 
 <!-- skip-check -->
 ```typescript
-import { errors, utils } from "@mangojs/core";
+import { Errors, Utils } from "@theunionsquare/mangojs-core";
 
 @Get("/:shop_uid")
 public async getShop(req: Request, res: Response): Promise<Response> {
-  const logRequest = new utils.LogRequest(res);
+  const logRequest = new Utils.LogRequest(res);
   try {
     const { shop_uid } = req.params;
     const shop = await shopService.getShopById(shop_uid);
@@ -135,7 +137,7 @@ public async getShop(req: Request, res: Response): Promise<Response> {
 
 ## Development Checklist
 
-- [ ] Request/Response imported from `@mangojs/core`
+- [ ] Request/Response imported from `@theunionsquare/mangojs-core`
 - [ ] Request typed with `Request<Params, Body, Query>`
 - [ ] Response typed with `Response<ResponseBody>`
 - [ ] All responses include `ok`, `timestamp`, `requestId`, `data`

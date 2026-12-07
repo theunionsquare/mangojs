@@ -87,7 +87,7 @@ MangoJS + AI = Complete service architecture with controllers, services, and dat
 
 ## AI-Powered Development
 
-MangoJS includes a comprehensive handbook optimized for AI assistants:
+MangoJS includes a comprehensive handbook optimized for AI assistants, shipped in the package. The entry point is `node_modules/@theunionsquare/mangojs-core/handbook/index.context.md`:
 
 ```prompt
 Start a mangojs application using the handbook

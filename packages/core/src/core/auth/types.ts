@@ -130,6 +130,49 @@ export interface JWTStrategyOptions {
   /** Public key for asymmetric algorithms (RS256, ES256) */
   publicKey?: string;
 
+  /**
+   * JWKS endpoint of the identity provider (e.g.
+   * `https://tenant.auth0.com/.well-known/jwks.json`), used instead of
+   * `publicKey` with RS/ES algorithms. Keys are cached and picked by the
+   * token's `kid`. If the endpoint is unreachable and no key is cached,
+   * requests get 503 `AUTH_PROVIDER_UNAVAILABLE`.
+   */
+  jwksUri?: string;
+
+  /** JWKS cache settings: `{ cacheTtlMs, cooldownMs, timeoutMs }`. */
+  jwks?: import("./strategies/jwks.js").JwksOptions;
+
+  /**
+   * Which claims fill `IAuthUser`. Each entry is a claim name, a dot path
+   * (`"realm_access.roles"`), or a list tried in order. An array claim used
+   * for `userType` gives its first string.
+   * Defaults: id `sub|id|uid`, userType `userType|type|role`, groups `groups`,
+   * permissions `permissions|scopes|scope` (a space-separated `scope` string
+   * is split), email `email`.
+   *
+   * @example
+   * ```typescript
+   * new JWTStrategy({ jwksUri, algorithm: "RS256",
+   *   claims: { userType: "platformRole", groups: "https://example.com/groups" } })
+   * ```
+   */
+  claims?: {
+    id?: string | string[];
+    userType?: string | string[];
+    groups?: string | string[];
+    permissions?: string | string[];
+    email?: string | string[];
+  };
+
+  /** `userType` when no mapped claim is present. Default `"user"`. */
+  defaultUserType?: string;
+
+  /**
+   * Full control over the mapping: receives the verified payload and returns
+   * the user (applied after `claims`; return fields override them).
+   */
+  mapClaims?: (payload: Record<string, unknown>) => Partial<IAuthUser>;
+
   /** Private key for asymmetric algorithms (RS256, ES256) */
   privateKey?: string;
 

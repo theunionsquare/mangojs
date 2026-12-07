@@ -3,7 +3,7 @@
  * @description Express middlewares for authentication and request processing.
  *
  * @example
- * import { userInfo, requestTime } from '@mangojs/core';
+ * import { userInfo, requestTime } from '@theunionsquare/mangojs-core';
  *
  * app.use(requestTime.middlewareRequestTime);
  * app.use(userInfo.middlewareAuthContext);

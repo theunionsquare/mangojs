@@ -234,7 +234,9 @@ type Permission = (typeof Permissions)[keyof typeof Permissions];
 
 <!-- skip-check -->
 ```typescript
-import { Request, IAuthContext } from "@mangojs/core";
+import { Authentication, Types } from "@theunionsquare/mangojs-core";
+type Request = Types.api.Request;
+type IAuthContext = Authentication.IAuthContext;
 
 type AuthenticatedRequest = Request & {
   authContext: IAuthContext;

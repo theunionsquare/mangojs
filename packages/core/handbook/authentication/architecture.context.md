@@ -113,17 +113,17 @@ class CustomStrategy extends BaseAuthStrategy {
 ```typescript
 // inversify.config.ts
 import { Container } from "inversify";
-import { Auth, INVERSITY_TYPES } from "@mangojs/core";
+import { Authentication, INVERSITY_TYPES } from "@theunionsquare/mangojs-core";
 
 const container = new Container();
 
 // Bind strategies (multi-inject)
 container
-  .bind(Auth.AUTH_STRATEGY_TAG)
-  .toConstantValue(new Auth.JWTStrategy({ secret: process.env.JWT_SECRET }));
+  .bind(Authentication.AUTH_STRATEGY_TAG)
+  .toConstantValue(new Authentication.JWTStrategy({ secret: process.env.JWT_SECRET }));
 
-container.bind(Auth.AUTH_STRATEGY_TAG).toConstantValue(
-  new Auth.ApiKeyStrategy({
+container.bind(Authentication.AUTH_STRATEGY_TAG).toConstantValue(
+  new Authentication.ApiKeyStrategy({
     validator: async (key) => validateApiKey(key),
   }),
 );
@@ -131,7 +131,7 @@ container.bind(Auth.AUTH_STRATEGY_TAG).toConstantValue(
 // Bind registry (collects all strategies automatically)
 container
   .bind(INVERSITY_TYPES.AuthStrategyRegistry)
-  .to(Auth.AuthStrategyRegistry)
+  .to(Authentication.AuthStrategyRegistry)
   .inSingletonScope();
 ```
 

@@ -9,9 +9,9 @@ Always use `APIError` from MangoJS core for throwing errors.
 ## APIError Usage
 
 ```typescript
-import { errors } from "@mangojs/core";
+import { Errors } from "@theunionsquare/mangojs-core";
 
-throw new errors.APIError(statusCode, errorCode, message);
+throw new Errors.APIError(statusCode, errorCode, message);
 ```
 
 ---
@@ -37,7 +37,7 @@ throw new errors.APIError(statusCode, errorCode, message);
 const shop = await em.findOne(models.Shop, { where: { uid: id } });
 
 if (!shop) {
-  throw new errors.APIError(404, "NOT_FOUND", "Shop not found");
+  throw new Errors.APIError(404, "NOT_FOUND", "Shop not found");
 }
 ```
 
@@ -45,7 +45,7 @@ if (!shop) {
 
 ```typescript
 if (!data.shop_name) {
-  throw new errors.APIError(400, "BAD_REQUEST", "Shop name is required");
+  throw new Errors.APIError(400, "BAD_REQUEST", "Shop name is required");
 }
 ```
 
@@ -57,7 +57,7 @@ const existing = await em.findOne(models.Shop, {
 });
 
 if (existing) {
-  throw new errors.APIError(409, "CONFLICT", "Shop already exists");
+  throw new Errors.APIError(409, "CONFLICT", "Shop already exists");
 }
 ```
 
@@ -65,7 +65,7 @@ if (existing) {
 
 ```typescript
 if (shop.partner_uid !== currentUser.partnerId) {
-  throw new errors.APIError(403, "FORBIDDEN", "Access denied to this shop");
+  throw new Errors.APIError(403, "FORBIDDEN", "Access denied to this shop");
 }
 ```
 
@@ -84,7 +84,7 @@ public async createShop(data: CreateShopRequest): Promise<Shop> {
   const response = await this._persistenceContext.inTransaction(
     async (em: EntityManager) => {
       if (!data.shop_name) {
-        throw new errors.APIError(400, "BAD_REQUEST", "Shop name required");
+        throw new Errors.APIError(400, "BAD_REQUEST", "Shop name required");
         // Transaction auto-rollbacks, error propagates up
       }
       // ...
@@ -130,7 +130,7 @@ public async createShop(data: CreateShopRequest): Promise<Shop> {
 
 ## Development Checklist
 
-- [ ] All errors use `errors.APIError`
+- [ ] All errors use `Errors.APIError`
 - [ ] Appropriate HTTP status codes used
 - [ ] Descriptive error messages provided
 - [ ] Errors documented in JSDoc with `@throws` tags

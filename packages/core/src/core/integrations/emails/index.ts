@@ -3,7 +3,7 @@
  * @description Email integration with pluggable providers (Brevo, Resend, Dummy).
  *
  * @example
- * import { EmailServiceFactory, BrevoProvider } from '@anthropic/mangojs';
+ * import { EmailServiceFactory, BrevoProvider } from '@theunionsquare/mangojs-core';
  *
  * const provider = new BrevoProvider({ apiKey: '...', senderEmail: '...', senderName: '...' });
  * const emailService = new EmailServiceFactory(provider);

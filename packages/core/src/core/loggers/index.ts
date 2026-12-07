@@ -3,7 +3,7 @@
  * @description Logging utilities with Pino integration.
  *
  * @example
- * import { LoggerPino } from '@anthropic/mangojs';
+ * import { LoggerPino } from '@theunionsquare/mangojs-core';
  *
  * const logger = new LoggerPino('my-service', 'info');
  * const pino = logger.getLogger();
