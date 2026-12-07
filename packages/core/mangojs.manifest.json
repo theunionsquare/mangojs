@@ -133,7 +133,9 @@
         "PUT": "string"
       },
       "Middlewares": {
+        "cookies": "object",
         "rateLimit": "object",
+        "requestContext": "object",
         "requestTime": "object",
         "routeAuth": "object",
         "securityHeaders": "object",
@@ -169,6 +171,8 @@
         "generateRandomPassword": "function",
         "generateRandomString": "function",
         "generateUUID": "function",
+        "getRequestContext": "function",
+        "getRequestId": "function",
         "getRoutes": "function",
         "hashedPassword": "function",
         "loadSecret": "function",
@@ -176,7 +180,8 @@
         "MetadataKeys": "object",
         "processSetUpDataBaseService": "function",
         "redactConnectionString": "function",
-        "renderHtmlTemplate": "function"
+        "renderHtmlTemplate": "function",
+        "runWithRequestContext": "function"
       }
     }
   }

@@ -92,7 +92,9 @@ export abstract class BaseAuthStrategy implements IAuthStrategy {
    *
    * @param req - Express request
    * @param cookieName - Name of the cookie
-   * @returns Cookie value or null if not found
+   * @returns Cookie value or null if not found. Only string values are
+   * returned: a cookie decoded into an object (`cookie-parser` turns `j:`
+   * cookies into JSON) is treated as absent.
    *
    * @example
    * ```typescript
@@ -105,7 +107,8 @@ export abstract class BaseAuthStrategy implements IAuthStrategy {
   ): string | null {
     const cookies = (req as any).cookies;
     if (!cookies || typeof cookies !== "object") return null;
-    return cookies[cookieName] || null;
+    const value = cookies[cookieName];
+    return typeof value === "string" && value !== "" ? value : null;
   }
 
   /**

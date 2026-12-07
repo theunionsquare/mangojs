@@ -39,3 +39,7 @@ export { MetadataKeys } from "./metadata.keys.js";
 // Route introspection (method, path, auth requirements per controller)
 export { getRoutes } from "./routes.js";
 export type { RouteInfo, RouteAuth } from "./routes.js";
+
+// Request context (AsyncLocalStorage): request ID for log correlation
+export { getRequestContext, getRequestId, runWithRequestContext } from "./requestContext.js";
+export type { RequestContext } from "./requestContext.js";

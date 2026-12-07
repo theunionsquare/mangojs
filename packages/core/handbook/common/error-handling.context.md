@@ -29,6 +29,10 @@ throw new Errors.APIError(statusCode, errorCode, message);
 | **409** | CONFLICT       | Duplicate resources, state conflicts |
 | **500** | INTERNAL_ERROR | Unexpected errors                    |
 
+`Errors.errorHandler` also maps auth errors: `AuthenticationError` → its `statusCode` (401 by default, 503 for `unavailable()`) and `code`; `AuthorizationError` from auth decorators → 403 for authenticated users, 401 `AUTHENTICATION_REQUIRED` for anonymous ones. Other non-`APIError` errors → 400 `GENERIC-ERROR`.
+
+The envelope's `requestId` and `timestamp` come from the request-context middleware ([ServerBuilder Options](../guides/server-builder.context.md#request-context)); `Utils.LogRequest` reuses the same values.
+
 ---
 
 ## Service Layer Patterns

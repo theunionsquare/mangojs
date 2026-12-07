@@ -4,5 +4,11 @@
  */
 
 export { ServerBuilder } from "./ServerBuilder.js";
-export type { GracefulShutdownOptions, ShutdownOptions, UserAuthenticationOptions } from "./ServerBuilder.js";
+export type {
+  GracefulShutdownOptions,
+  ShutdownOptions,
+  UserAuthenticationOptions,
+  JsonBodyParserOptions,
+  ShutdownHook,
+} from "./ServerBuilder.js";
 export { WorkerBuilder } from "./WorkerBuilder.js";

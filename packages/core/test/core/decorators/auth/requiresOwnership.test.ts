@@ -130,7 +130,7 @@ test("RequiresOwnership: array of membership objects - denies a tenant the user 
   });
   try {
     const res = await get(server, "/tenants/t3");
-    assert.equal(res.status, 400); // AuthorizationError does not extend APIError, so errorHandler falls back to its generic 400 branch (pre-existing library behavior, unrelated to this change)
+    assert.equal(res.status, 403); // authenticated but not the owner
   } finally {
     server.close();
   }
@@ -161,7 +161,7 @@ test("RequiresOwnership: plain array of scalar IDs still works with no arrayKey 
     assert.equal(okRes.status, 200);
 
     const deniedRes = await get(server, "/orgs/org-99");
-    assert.equal(deniedRes.status, 400);
+    assert.equal(deniedRes.status, 403);
   } finally {
     server.close();
   }

@@ -14,7 +14,8 @@ export const middlewareRequestTime = (
   _res: Response,
   next: NextFunction,
 ) => {
-  (req as Request & { requestTime: string }).requestTime =
-    new Date().toISOString();
+  // Keep the timestamp set by the request-context middleware, if any.
+  const r = req as Request & { requestTime?: string };
+  r.requestTime ??= new Date().toISOString();
   next();
 };

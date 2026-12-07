@@ -107,6 +107,10 @@ Choose your learning path based on your goal:
 
 - [Error Handling Guide](./common/error-handling.context.md)
 
+**Server Pipeline (request ID, cookies, raw body, shutdown)**
+
+- [ServerBuilder Options](./guides/server-builder.context.md)
+
 **Scheduled Tasks**
 
 - [Scheduler Guide](./scheduler/index.context.md)

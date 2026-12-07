@@ -12,16 +12,41 @@
  */
 export class AuthenticationError extends Error {
   public readonly code: string;
-  public readonly statusCode: number = 401;
+  public readonly statusCode: number;
+  /** Seconds, sent as `Retry-After` by `Errors.errorHandler` when set. */
+  public readonly retryAfter?: number;
   public readonly name = "AuthenticationError";
 
-  constructor(message: string, code: string = "AUTHENTICATION_FAILED") {
+  /**
+   * @param message - Error message (returned to the client)
+   * @param code - Machine-readable code, sent as `errorCode`
+   * @param options - HTTP status (default 401) and optional `Retry-After` seconds
+   */
+  constructor(
+    message: string,
+    code: string = "AUTHENTICATION_FAILED",
+    options: { statusCode?: number; retryAfter?: number } = {},
+  ) {
     super(message);
     this.code = code;
+    this.statusCode = options.statusCode ?? 401;
+    this.retryAfter = options.retryAfter;
 
     if (Error.captureStackTrace) {
       Error.captureStackTrace(this, AuthenticationError);
     }
+  }
+
+  /**
+   * Create error for an unreachable identity provider: 503
+   * `AUTH_PROVIDER_UNAVAILABLE`, with `Retry-After` when given.
+   */
+  static unavailable(retryAfter?: number): AuthenticationError {
+    return new AuthenticationError(
+      "Authentication service unavailable",
+      "AUTH_PROVIDER_UNAVAILABLE",
+      { statusCode: 503, retryAfter },
+    );
   }
 
   /**
@@ -86,8 +111,12 @@ export class AuthenticationError extends Error {
   /**
    * Create a custom authentication error
    */
-  static custom(message: string, code: string): AuthenticationError {
-    return new AuthenticationError(message, code);
+  static custom(
+    message: string,
+    code: string,
+    options?: { statusCode?: number; retryAfter?: number },
+  ): AuthenticationError {
+    return new AuthenticationError(message, code, options);
   }
 
   /**

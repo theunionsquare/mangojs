@@ -30,5 +30,7 @@ export function requireAuthentication(
       failedValidator: "requireAuthentication",
     }),
   );
-  errorHandler(res, new APIError(401, "AUTHENTICATION_REQUIRED", "Authentication required"));
+  // Credentials were sent but a strategy rejected them (expired token, IdP
+  // down): report that failure's status and code instead of a generic 401.
+  errorHandler(res, req.authFailure ?? new APIError(401, "AUTHENTICATION_REQUIRED", "Authentication required"));
 }

@@ -92,6 +92,10 @@ export interface Request<P = any, B = any, Q = any>
   extends ExpressRequest<P, any, B, Q> {
   /** Request timestamp set by middleware */
   requestTime?: string;
+  /** Request ID set by the request-context middleware */
+  requestId?: string;
+  /** Unparsed JSON body, kept for webhook signature checks */
+  rawBody?: Buffer;
   /** Authenticated user info set by auth middleware */
   user?: MiddlewareUserInfo;
 }

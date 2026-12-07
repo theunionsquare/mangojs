@@ -6,6 +6,8 @@ import type swaggerUiType from 'swagger-ui-express'
 import { requireOptional } from '../utils/optionalDependency.js'
 import { middlewareRequestTime } from '../middlewares/requestTime.js'
 import { middlewareAuthContext } from '../middlewares/userInfo.js'
+import { createRequestContext, RequestContextOptions } from '../middlewares/requestContext.js'
+import { createCookieParser, CookieParserOptions } from '../middlewares/cookies.js'
 import {
     createSecurityHeaders,
     SecurityHeadersOptions,
@@ -26,6 +28,21 @@ export interface GracefulShutdownOptions {
     /** Signals that trigger shutdown. Default `['SIGTERM', 'SIGINT']`. */
     signals?: NodeJS.Signals[]
 }
+
+/** Options for {@link ServerBuilder.setJsonBodyParser}. */
+export interface JsonBodyParserOptions {
+    /** Maximum body size, as accepted by `express.json` (e.g. `'1mb'`). Default `'100kb'`. */
+    limit?: string | number
+    /**
+     * Keep the unparsed body as `req.rawBody` (a Buffer) for webhook signature
+     * checks (Stripe, Meta, GitHub). Default `true`. Only set for bodies the JSON
+     * parser handled (`Content-Type: application/json`).
+     */
+    rawBody?: boolean
+}
+
+/** A function run by {@link ServerBuilder.shutdown}. */
+export type ShutdownHook = () => void | Promise<void>
 
 /** Options for {@link ServerBuilder.setUserAuthentication}. */
 export interface UserAuthenticationOptions {
@@ -89,6 +106,10 @@ export class ServerBuilder {
     private __gracefulShutdown: GracefulShutdownOptions | undefined
     private __server: http.Server | undefined
     private __shutdownPromise: Promise<void> | undefined
+    private __requestContext: RequestContextOptions | false = {}
+    private __cookieParser: CookieParserOptions | false = {}
+    private __jsonBodyParser: JsonBodyParserOptions | false = {}
+    private __shutdownHooks: ShutdownHook[] = []
     express: ApplicationExpress | undefined
 
     constructor() {
@@ -117,7 +138,8 @@ export class ServerBuilder {
      * 1. stop accepting connections and close idle keep-alive sockets;
      * 2. stop scheduled tasks (future runs; a run in progress is not awaited);
      * 3. wait for in-flight requests, force-closing their sockets after `timeoutMs`;
-     * 4. close the default container's connections (database, queue client) and
+     * 4. run the hooks registered with `onShutdown()`, in order;
+     * 5. close the default container's connections (database, queue client) and
      *    the rate-limit Redis clients.
      *
      * Every step is attempted even if an earlier one fails; failures are rethrown
@@ -170,6 +192,14 @@ export class ServerBuilder {
             clearTimeout(force)
         }
 
+        for (const hook of this.__shutdownHooks) {
+            try {
+                await hook()
+            } catch (e) {
+                errors.push(e)
+            }
+        }
+
         if (ContainerRegistry.hasDefault()) {
             try {
                 await ContainerRegistry.getDefault().close()
@@ -204,6 +234,56 @@ export class ServerBuilder {
     }
 
     /**
+     * Register a function to run during {@link shutdown}, after the HTTP server
+     * has closed and before the container's connections are closed (so it can
+     * still use the database). Hooks run in registration order; a failing hook
+     * does not stop the others. Use it for WebSocket servers, consumers, flushes.
+     */
+    public onShutdown(hook: ShutdownHook): this {
+        this.__shutdownHooks.push(hook)
+        return this
+    }
+
+    /**
+     * The Node HTTP server, once {@link run} has been called (e.g. to attach a
+     * WebSocket server). `undefined` before.
+     */
+    public getServer(): http.Server | undefined {
+        return this.__server
+    }
+
+    /**
+     * Configure the request-context middleware, installed first by default:
+     * request ID and timestamp headers (used by the error envelope),
+     * `req.requestId`, and `Utils.getRequestId()` for log correlation.
+     * Pass `false` to disable it.
+     */
+    public setRequestContext(options: RequestContextOptions | false): this {
+        this.__requestContext = options
+        return this
+    }
+
+    /**
+     * Configure cookie parsing (`req.cookies`, `req.signedCookies`), on by
+     * default. Values are always strings. Pass `{ secret }` for signed
+     * cookies, or `false` to disable (e.g. to install your own parser).
+     */
+    public setCookieParser(options: CookieParserOptions | false): this {
+        this.__cookieParser = options
+        return this
+    }
+
+    /**
+     * Configure the global JSON body parser, on by default with `req.rawBody`
+     * kept for webhook signature checks. Pass `false` to install your own body
+     * parsers (e.g. per path) with `expressUse()`.
+     */
+    public setJsonBodyParser(options: JsonBodyParserOptions | false): this {
+        this.__jsonBodyParser = options
+        return this
+    }
+
+    /**
      * Add an Express middleware handler.
      * @param handler - Express middleware function
      */
@@ -224,6 +304,12 @@ export class ServerBuilder {
             defaultRouteAccess: this.__userAuthentication ? this.__defaultRouteAccess : 'public',
         })
 
+        // Request ID and timestamp first, so every response (including errors
+        // from later middleware) carries them.
+        if (this.__requestContext !== false) {
+            this.express.instance.use(createRequestContext(this.__requestContext))
+        }
+
         // Security headers (CSP, HSTS, X-Frame-Options, etc.) are applied by
         // default — ahead of everything else — so forgetting to wire them up
         // isn't a way to end up with none. Pass `false` to setSecurityHeaders
@@ -238,7 +324,24 @@ export class ServerBuilder {
         }
 
         // default config
-        this.express.instance.use(express.json())
+        if (this.__cookieParser !== false) {
+            this.express.instance.use(createCookieParser(this.__cookieParser))
+        }
+        if (this.__jsonBodyParser !== false) {
+            const { limit, rawBody = true } = this.__jsonBodyParser
+            this.express.instance.use(
+                express.json({
+                    ...(limit !== undefined ? { limit } : {}),
+                    ...(rawBody
+                        ? {
+                              verify: (req: http.IncomingMessage, _res: http.ServerResponse, buf: Buffer) => {
+                                  ;(req as http.IncomingMessage & { rawBody?: Buffer }).rawBody = buf
+                              },
+                          }
+                        : {}),
+                })
+            )
+        }
 
         // Load Uses
         for (const handler of this.__expressUseHandlers) {

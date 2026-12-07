@@ -144,9 +144,15 @@ throw AuthenticationError.tokenExpired();
 throw AuthenticationError.invalidApiKey();
 throw AuthenticationError.missingCredentials();
 
+// Identity provider unreachable: 503 with Retry-After
+throw AuthenticationError.unavailable(30);
+throw AuthenticationError.custom("IdP timeout", "IDP_TIMEOUT", { statusCode: 503, retryAfter: 10 });
+
 // AuthorizationError (403) - "What can you do?"
 // (handled by decorators like @HasUserType, @HasGroups)
 ```
+
+An `AuthenticationError` thrown by a strategy does not fail the request by itself: `req.authContext` is anonymous and the error is kept as `req.authFailure`. Public (`@NoAuth`) routes still run; protected routes answer with that error's status, code and `Retry-After`.
 
 ## Backwards Compatibility
 

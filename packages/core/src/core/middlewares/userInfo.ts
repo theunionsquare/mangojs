@@ -6,6 +6,7 @@ import { AuthContext } from "../auth/AuthContext.js";
 import { AuthenticatedRequest } from "./types.js";
 import { AuthConfig } from "../authz/authConfig.js";
 import { AuthorizationError } from "../authz/authErrors.js";
+import { AuthenticationError } from "../auth/errors/AuthenticationError.js";
 import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
 /**
@@ -59,6 +60,9 @@ export async function middlewareAuthContext(
       `[middlewareAuthContext] Authentication failed: ${describeError(error)}`,
     );
     req.authContext = AuthContext.anonymous();
+    if (error instanceof AuthenticationError) {
+      req.authFailure = error;
+    }
 
     const authError = new AuthorizationError(
       error instanceof Error ? error.message : "Authentication failed",
