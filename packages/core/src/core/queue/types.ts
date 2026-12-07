@@ -4,6 +4,22 @@
 export type JobProgress = string | boolean | number | object;
 
 /**
+ * The part of an ioredis client MangoJS uses. Accepting this instead of the
+ * ioredis type keeps `ioredis` an optional dependency for type checking too;
+ * an ioredis `Redis` instance satisfies it.
+ */
+export interface RedisClientLike {
+  set(key: string, value: string, ...args: any[]): Promise<unknown>;
+  incr(key: string): Promise<number>;
+  decr(key: string): Promise<number>;
+  del(...keys: string[]): Promise<number>;
+  pexpire(key: string, ms: number): Promise<number>;
+  pttl(key: string): Promise<number>;
+  on(event: "error", listener: (error: Error) => void): unknown;
+  quit(): Promise<unknown>;
+}
+
+/**
  * Redis connection configuration
  */
 export interface RedisConfig {

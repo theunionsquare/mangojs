@@ -1,6 +1,6 @@
 import type { Redis } from "ioredis";
 import { requireOptional } from "../utils/optionalDependency.js";
-import type { RedisConfig } from "../queue/types.js";
+import type { RedisConfig, RedisClientLike } from "../queue/types.js";
 import { toIORedisOptions } from "../queue/redisConnection.js";
 import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
@@ -36,12 +36,12 @@ export interface RedisTaskLockOptions {
  * ```
  */
 export function createRedisTaskLock(
-  redis: RedisConfig | Redis,
+  redis: RedisConfig | RedisClientLike,
   options: RedisTaskLockOptions = {},
 ): ITaskLock {
   const prefix = options.prefix ?? "mangojs:task-lock";
-  const owned = typeof (redis as Redis).set !== "function";
-  let client: Redis | undefined = owned ? undefined : (redis as Redis);
+  const owned = typeof (redis as RedisClientLike).set !== "function";
+  let client: Redis | undefined = owned ? undefined : (redis as unknown as Redis);
 
   const getClient = (): Redis => {
     if (!client) {

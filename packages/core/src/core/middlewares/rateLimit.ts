@@ -5,7 +5,7 @@ import type { Redis } from "ioredis";
 import { requireOptional } from "../utils/optionalDependency.js";
 import { APIError } from "../errors/baseErrors.js";
 import { errorHandler } from "../errors/errorHandler.js";
-import type { RedisConfig } from "../queue/types.js";
+import type { RedisConfig, RedisClientLike } from "../queue/types.js";
 import { toIORedisOptions } from "../queue/redisConnection.js";
 import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
@@ -34,7 +34,7 @@ export interface RateLimitOptions {
    * supported) or an existing ioredis client you own (MangoJS does not close
    * it). Omit to fall back to an in-memory store (per-process only).
    */
-  redis?: RedisConfig | Redis;
+  redis?: RedisConfig | RedisClientLike;
   /**
    * Called on Redis client errors (connection lost, auth failure). Errors are
    * also logged (class and code only). Requests fail with 500 while Redis is
@@ -51,8 +51,8 @@ const redisClients = new Map<string, Redis>();
 
 const errorListeners = new Map<Redis, Set<(error: Error) => void>>();
 
-function isRedisClient(value: RedisConfig | Redis): value is Redis {
-  return typeof (value as Redis).incr === "function";
+function isRedisClient(value: RedisConfig | RedisClientLike): value is RedisClientLike {
+  return typeof (value as RedisClientLike).incr === "function";
 }
 
 function getSharedRedisClient(config: RedisConfig): Redis {
@@ -174,7 +174,7 @@ export function createRateLimiter(options: RateLimitOptions): RequestHandler {
   let store: RedisStore | undefined;
   if (options.redis) {
     const client = isRedisClient(options.redis)
-      ? options.redis
+      ? (options.redis as unknown as Redis)
       : getSharedRedisClient(options.redis);
     watchErrors(client, options.onRedisError);
     store = new RedisStore(client, options.storeKeyPrefix ?? "default");
