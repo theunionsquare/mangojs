@@ -5,7 +5,7 @@ import { INVERSITY_TYPES } from "../../types/inversifyTypes.js";
 import { Loggers } from "../../index.js";
 import { ConnectionError } from "../../errors/databaseErrors.js";
 import type { DataSource } from "typeorm";
-import { URL } from "url";
+import { redactConnectionString } from "../../utils/redact.js";
 
 import type {
   CockroachUrl,
@@ -74,9 +74,7 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
 
       if ("url" in this.connection) {
         this.logger.debug("COCKROACH-URL");
-        const dbUrl = new URL(this.connection.url);
-        dbUrl.searchParams.delete("options");
-        this.logger.debug(`COCKROACH-URL: ${dbUrl.toString()}`);
+        this.logger.debug(`COCKROACH-URL: ${redactConnectionString(this.connection.url)}`);
         const AppDataSource = new typeorm.DataSource({
           type: "cockroachdb",
           url: this.connection.url,
@@ -106,7 +104,9 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
         return AppDataSource.manager;
       }
     } catch (e) {
-      const message = `Can't connect to ${this.connection}: ${e}`;
+      const target =
+        "url" in this.connection ? redactConnectionString(this.connection.url) : this.connection.host;
+      const message = `Can't connect to ${target}: ${e}`;
       this.logger.error(message);
       throw new ConnectionError(message);
     }

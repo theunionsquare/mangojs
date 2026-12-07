@@ -5,7 +5,7 @@ import { INVERSITY_TYPES } from "../../types/inversifyTypes.js";
 import { Loggers } from "../../index.js";
 import { ConnectionError } from "../../errors/databaseErrors.js";
 import type { DataSource } from "typeorm";
-import { URL } from "url";
+import { redactConnectionString } from "../../utils/redact.js";
 
 import type {
   PostgresUrl,
@@ -106,9 +106,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
       let dataSource: DataSource;
 
       if ("url" in this.connection) {
-        const dbUrl = new URL(this.connection.url);
-        dbUrl.searchParams.delete("options");
-        this.logger.debug(`POSTGRES-URL: ${dbUrl.toString()}`);
+        this.logger.debug(`POSTGRES-URL: ${redactConnectionString(this.connection.url)}`);
 
         dataSource = new typeorm.DataSource({
           type: "postgres",
@@ -135,7 +133,8 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
 
       return dataSource;
     } catch (e) {
-      const target = "url" in this.connection ? "the configured URL" : this.connection.host;
+      const target =
+        "url" in this.connection ? redactConnectionString(this.connection.url) : this.connection.host;
       const message = `Can't connect to ${target}: ${e}`;
       this.logger.error(message);
       throw new ConnectionError(message);
