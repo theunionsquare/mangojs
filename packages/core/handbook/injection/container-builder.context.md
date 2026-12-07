@@ -142,7 +142,7 @@ Binds PostgreSQL database manager and persistence context.
 .withPostgres({
   connection: { url: "postgresql://user:pass@host:5432/db" },
   entities: [User, Order],
-  synchronize: true,   // optional, default: true
+  synchronize: false,  // optional, default: false. true = TypeORM alters the schema on connect (dev only)
   logging: false       // optional, default: false
 })
 
@@ -169,9 +169,13 @@ Binds CockroachDB database manager and persistence context.
 ```typescript
 .withCockroachDB({
   connection: { url: "postgresql://user:pass@host:26257/db" },
-  entities: [User, Order]
+  entities: [User, Order],
+  synchronize: false,  // optional, default: false (same as withPostgres)
+  logging: false       // optional, default: false
 })
 ```
+
+With `synchronize: true`, the factory logs a warning once at connection time. It can drop columns or tables when entities change: use it in development only, and [migrations](../database/migrations.context.md) in production.
 
 ---
 

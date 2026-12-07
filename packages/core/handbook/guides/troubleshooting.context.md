@@ -164,6 +164,22 @@ Calling another service method that itself uses `inTransaction()` is fine: neste
 
 ---
 
+### Error: 'relation "..." does not exist'
+
+**Symptom**: Queries fail with `QueryFailedError: relation "users" does not exist` (or a missing column) after upgrading to 0.5.2+.
+
+**Cause**: `withPostgres()` / `withCockroachDB()` no longer create or alter tables by default (`synchronize` defaults to `false`).
+
+**Solution**: Run migrations (see [Migrations](../database/migrations.context.md)). For local development only, opt in explicitly:
+
+```typescript
+Container.ContainerBuilder.create()
+  .withPostgres({ connection: { url: DATABASE_URL }, entities: [User], synchronize: true })
+  .build();
+```
+
+---
+
 ## Controller Errors
 
 ### Error: "Cannot resolve service from container"

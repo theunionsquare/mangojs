@@ -4,8 +4,9 @@ import { ContainerRegistry } from "../../container/index.js";
 import { INVERSITY_TYPES } from "../../types/inversifyTypes.js";
 import { Loggers } from "../../index.js";
 import { ConnectionError } from "../../errors/databaseErrors.js";
-import type { DataSource } from "typeorm";
+import type { DataSource, DataSourceOptions } from "typeorm";
 import { redactConnectionString } from "../../utils/redact.js";
+import { SYNCHRONIZE_WARNING } from "../synchronizeWarning.js";
 
 import type {
   PostgresUrl,
@@ -29,7 +30,7 @@ import type {
  * const factory = new PostgresDBManagerFactory(
  *   { host: 'localhost', port: 5432, username: 'postgres', database: 'mydb' },
  *   [UserEntity],
- *   true,  // synchronize
+ *   true,  // synchronize: dev only, default false
  *   true   // logging
  * );
  * ```
@@ -42,6 +43,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
   private synchronize: boolean;
   private logging: boolean;
   private _logger: Loggers.ILogger | null = null;
+  private _synchronizeWarned = false;
 
   /** Cached DataSource instance - reused across all getConnection() calls */
   private _dataSource: DataSource | null = null;
@@ -62,7 +64,7 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
   constructor(
     connection: PostgresUrl | PostgresConnection,
     entities: any[] = [],
-    synchronize: boolean = true,
+    synchronize: boolean = false,
     logging: boolean = false,
   ) {
     this.connection = connection;
@@ -103,30 +105,11 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
     // Outside the try: a missing peer must surface as such, not as a connection failure
     const typeorm = await loadTypeorm();
     try {
-      let dataSource: DataSource;
-
       if ("url" in this.connection) {
         this.logger.debug(`POSTGRES-URL: ${redactConnectionString(this.connection.url)}`);
-
-        dataSource = new typeorm.DataSource({
-          type: "postgres",
-          url: this.connection.url,
-          ssl: true,
-          entities: this.entities,
-          synchronize: this.synchronize,
-          logging: this.logging,
-        });
-      } else {
-        dataSource = new typeorm.DataSource({
-          ...this.connection,
-          ...{
-            type: "postgres",
-            entities: this.entities,
-            synchronize: this.synchronize,
-            logging: this.logging,
-          },
-        });
       }
+      this.warnIfSynchronize();
+      const dataSource = new typeorm.DataSource(this.buildDataSourceOptions());
 
       await dataSource.initialize();
       //this.logger.info("POSTGRES-DATASOURCE-INITIALIZED");
@@ -139,6 +122,26 @@ export class PostgresDBManagerFactory implements IDatabaseManagerFactory {
       this.logger.error(message);
       throw new ConnectionError(message);
     }
+  }
+
+  private warnIfSynchronize(): void {
+    if (!this.synchronize || this._synchronizeWarned) return;
+    this._synchronizeWarned = true;
+    this.logger.warn(SYNCHRONIZE_WARNING);
+  }
+
+  /** TypeORM DataSource options for this factory's configuration. */
+  private buildDataSourceOptions(): DataSourceOptions {
+    const common = {
+      type: "postgres" as const,
+      entities: this.entities,
+      synchronize: this.synchronize,
+      logging: this.logging,
+    };
+    if ("url" in this.connection) {
+      return { ...common, url: this.connection.url, ssl: true };
+    }
+    return { ...this.connection, ...common } as DataSourceOptions;
   }
 
   async getStatus() {

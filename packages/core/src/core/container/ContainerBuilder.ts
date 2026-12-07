@@ -66,6 +66,11 @@ export interface MongoDBOptions {
 export interface PostgresOptions {
   connection: PostgresUrl | PostgresConnection;
   entities: any[];
+  /**
+   * Let TypeORM alter the schema to match the entities on connect.
+   * Can drop columns/tables. Default `false`; use in development only and
+   * migrations in production.
+   */
   synchronize?: boolean;
   logging?: boolean;
 }
@@ -76,6 +81,11 @@ export interface PostgresOptions {
 export interface CockroachDBOptions {
   connection: CockroachUrl | CockroachConnection;
   entities: any[];
+  /**
+   * Let TypeORM alter the schema to match the entities on connect.
+   * Can drop columns/tables. Default `false`; use in development only and
+   * migrations in production.
+   */
   synchronize?: boolean;
   logging?: boolean;
 }
@@ -365,12 +375,12 @@ export class ContainerBuilder {
    * builder.withPostgres({
    *   connection: { url: 'postgresql://user:pass@host:5432/db' },
    *   entities: [User, Order],
-   *   synchronize: true
+   *   synchronize: true // dev only; default false
    * })
    * ```
    */
   withPostgres(options: PostgresOptions): this {
-    const { connection, entities, synchronize = true, logging = false } = options;
+    const { connection, entities, synchronize = false, logging = false } = options;
 
     // Ensure core is loaded for logger
     this.withCore();
@@ -403,7 +413,7 @@ export class ContainerBuilder {
    * ```
    */
   withCockroachDB(options: CockroachDBOptions): this {
-    const { connection, entities, synchronize = true, logging = false } = options;
+    const { connection, entities, synchronize = false, logging = false } = options;
 
     // Ensure core is loaded for logger
     this.withCore();

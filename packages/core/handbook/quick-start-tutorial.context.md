@@ -163,6 +163,7 @@ Container.ContainerBuilder.create()
       database: process.env.DB_NAME,
     },
     entities: [Post],
+    synchronize: true, // dev only: creates tables from entities; use migrations in production
   })
 
   // App services
@@ -176,6 +177,7 @@ Container.ContainerBuilder.create()
 - `ContainerBuilder.create()` creates and registers a default container
 - `.withCore()` binds the logger factory
 - `.withPostgres()` binds database manager and persistence context
+- `synchronize` defaults to `false`; the tutorial turns it on so the `posts` table is created for you. It can drop columns or tables when entities change, so never enable it in production
 - `.bind(Service).toSelf()` registers your application services
 - `.build()` finalizes and registers the container in `ContainerRegistry`
 

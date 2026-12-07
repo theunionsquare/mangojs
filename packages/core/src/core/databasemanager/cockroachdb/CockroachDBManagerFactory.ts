@@ -4,8 +4,9 @@ import { ContainerRegistry } from "../../container/index.js";
 import { INVERSITY_TYPES } from "../../types/inversifyTypes.js";
 import { Loggers } from "../../index.js";
 import { ConnectionError } from "../../errors/databaseErrors.js";
-import type { DataSource } from "typeorm";
+import type { DataSourceOptions } from "typeorm";
 import { redactConnectionString } from "../../utils/redact.js";
+import { SYNCHRONIZE_WARNING } from "../synchronizeWarning.js";
 
 import type {
   CockroachUrl,
@@ -28,7 +29,8 @@ import type {
  * // Connection object
  * const factory = new CockRoachDBManagerFactory(
  *   { host: 'localhost', port: 26257, username: 'root', database: 'mydb' },
- *   [UserEntity]
+ *   [UserEntity],
+ *   true // synchronize: dev only, default false
  * );
  * ```
  */
@@ -40,6 +42,7 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
   private synchronize: boolean;
   private logging: boolean;
   private _logger: Loggers.ILogger | null = null;
+  private _synchronizeWarned = false;
 
   private get logger(): Loggers.ILogger {
     if (!this._logger) {
@@ -55,7 +58,7 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
   constructor(
     connection: CockroachUrl | CockroachConnection,
     entities: any[] = [],
-    synchronize: boolean = true,
+    synchronize: boolean = false,
     logging: boolean = false
   ) {
     this.connection = connection;
@@ -73,36 +76,14 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
       this.logger.debug("COCKROACH-START-CONNECTION");
 
       if ("url" in this.connection) {
-        this.logger.debug("COCKROACH-URL");
         this.logger.debug(`COCKROACH-URL: ${redactConnectionString(this.connection.url)}`);
-        const AppDataSource = new typeorm.DataSource({
-          type: "cockroachdb",
-          url: this.connection.url,
-          ssl: true,
-          timeTravelQueries: false,
-          entities: this.entities,
-          synchronize: true,
-        });
-        await AppDataSource.initialize();
-        this.logger.debug("COCKROACH-SUCCESSFULLY-CONNECTED");
-
-        return AppDataSource.manager;
-      } else {
-        const AppDataSource = new typeorm.DataSource({
-          ...this.connection,
-          ...{
-            type: "cockroachdb",
-            entities: this.entities,
-            synchronize: true,
-            logging: false,
-            timeTravelQueries: true,
-          },
-        });
-        await AppDataSource.initialize();
-        this.logger.debug("COCKROACH-SUCCESSFULLY-CONNECTED");
-
-        return AppDataSource.manager;
       }
+      this.warnIfSynchronize();
+      const AppDataSource = new typeorm.DataSource(this.buildDataSourceOptions());
+      await AppDataSource.initialize();
+      this.logger.debug("COCKROACH-SUCCESSFULLY-CONNECTED");
+
+      return AppDataSource.manager;
     } catch (e) {
       const target =
         "url" in this.connection ? redactConnectionString(this.connection.url) : this.connection.host;
@@ -110,6 +91,26 @@ export class CockRoachDBManagerFactory implements IDatabaseManagerFactory {
       this.logger.error(message);
       throw new ConnectionError(message);
     }
+  }
+
+  private warnIfSynchronize(): void {
+    if (!this.synchronize || this._synchronizeWarned) return;
+    this._synchronizeWarned = true;
+    this.logger.warn(SYNCHRONIZE_WARNING);
+  }
+
+  /** TypeORM DataSource options for this factory's configuration. */
+  private buildDataSourceOptions(): DataSourceOptions {
+    const common = {
+      type: "cockroachdb" as const,
+      entities: this.entities,
+      synchronize: this.synchronize,
+      logging: this.logging,
+    };
+    if ("url" in this.connection) {
+      return { ...common, url: this.connection.url, ssl: true, timeTravelQueries: false };
+    }
+    return { ...this.connection, ...common, timeTravelQueries: true } as DataSourceOptions;
   }
 
   async getStatus() {

@@ -28,7 +28,7 @@ Implementations of `IDatabaseManagerFactory` for different databases.
 new PostgresDBManagerFactory(
   connection: { url: string } | { host, port, username, password, database },
   entities: Entity[],
-  synchronize?: boolean,  // default: true
+  synchronize?: boolean,  // default: false (true = dev-only schema auto-alter)
   logging?: boolean       // default: false
 )
 
