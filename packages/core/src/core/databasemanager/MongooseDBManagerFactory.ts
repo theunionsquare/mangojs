@@ -6,6 +6,7 @@ import { requireOptional } from "../utils/optionalDependency.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
 import { Loggers } from "../index.js";
 import { ConnectionError } from "../errors/databaseErrors.js";
+import { redactConnectionString } from "../utils/redact.js";
 
 /**
  * Mongoose database manager factory for MongoDB connections.
@@ -28,7 +29,7 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
     loggerFactory: Loggers.ILoggerFactory
   ) {
     this.logger = loggerFactory.getLogger();
-    this.logger.info({ mongoURI }, "MONGOOSE-CONSTRUCTOR");
+    this.logger.info({ mongoURI: redactConnectionString(mongoURI) }, "MONGOOSE-CONSTRUCTOR");
     this.mongoURI = mongoURI;
     this.databaseName = databaseName;
   }
@@ -40,7 +41,7 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
     const m = requireOptional<typeof mongoose>("mongoose", "MongoDB support");
     try {
       this.logger.debug(
-        { mongoURI: this.mongoURI, mongoDB: this.databaseName },
+        { mongoURI: redactConnectionString(this.mongoURI), mongoDB: this.databaseName },
         "MONGOOSE-START-CONNECTION"
       );
       const connection = await m.connect(
@@ -51,7 +52,7 @@ export class MongooseDBManagerFactory implements IDatabaseManagerFactory {
 
       return connection;
     } catch (e) {
-      const message = `Can't connect to ${this.mongoURI}/${this.databaseName}`;
+      const message = `Can't connect to ${redactConnectionString(this.mongoURI)}/${this.databaseName}`;
       this.logger.error(message);
       throw new ConnectionError(message);
     }

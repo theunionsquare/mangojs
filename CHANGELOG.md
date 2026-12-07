@@ -5,6 +5,9 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- **Security** fixed: database passwords leaked into logs and errors. Postgres and CockroachDB logged the full connection URL, password included, at `debug` (the default log level). Mongoose logged its URI at `info` on every startup and at `debug` on connect, and put it in the `ConnectionError` message on connection failure. Because `Errors.errorHandler` returns the message of non-`APIError` errors to the client, that error could also reach the HTTP response. All these sites now redact credentials (`user:***@host`, plus sensitive query parameters such as `password`, `sslpassword`, `sslkey`, `options`). The CockroachDB connection error no longer prints `[object Object]`. If you ran 0.5.1 or earlier with `debug` logs, or with MongoDB, consider rotating the database passwords that appear in retained logs.
+- New `Utils.redactConnectionString(url)`: masks credentials in `postgres://`, `mongodb://`, `mongodb+srv://` (multi-host included) and libpq `key=value` connection strings, for your own logs.
+
 ## [0.5.1] - 2026-12-07
 
 - Fixed (#84): the sources and tests of `create-mangojs`, `@theunionsquare/mangojs-mcp` and `@theunionsquare/eslint-plugin-mangojs` (and the evals scoring test) were never committed because the root `.gitignore` ignored every `*.js`. The blanket `*.js`, `*.d.ts`, `*.test.js` and `*.spec.js` rules are removed (stray compiler output next to `packages/core/src` stays ignored). New guard `scripts/check-package-files.mjs` (bin/main/exports exist, test globs match files) and a `clean-clone` CI job (install without ENOENT, `pnpm -r test`, eval reference run).
