@@ -16,7 +16,7 @@ Use native instanceof Error check instead
 function isError(obj): boolean;
 ```
 
-Defined in: [packages/core/src/core/errors/utils.ts:6](https://github.com/theunionsquare/mangojs/blob/4b0458d43634a697002622d66f118a4ece581361/packages/core/src/core/errors/utils.ts#L6)
+Defined in: [packages/core/src/core/errors/utils.ts:6](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/errors/utils.ts#L6)
 
 Checks if an object is an Error instance.
 

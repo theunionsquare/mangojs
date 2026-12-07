@@ -6,7 +6,7 @@ sidebar_label: api
 
 ## Deprecated
 
-Use types from '../api' instead.
+Use types from '../api/index.js' instead.
 
 ## References
 

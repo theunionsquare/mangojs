@@ -15,7 +15,7 @@ function middlewareRequestTime(
    next): void;
 ```
 
-Defined in: [packages/core/src/core/middlewares/requestTime.ts:12](https://github.com/theunionsquare/mangojs/blob/4b0458d43634a697002622d66f118a4ece581361/packages/core/src/core/middlewares/requestTime.ts#L12)
+Defined in: [packages/core/src/core/middlewares/requestTime.ts:12](https://github.com/theunionsquare/mangojs/blob/9d4fa3aec64711a005a743cc006556ec35c346b5/packages/core/src/core/middlewares/requestTime.ts#L12)
 
 Adds request timestamp to the request object.
 
