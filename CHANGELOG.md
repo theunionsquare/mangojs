@@ -5,6 +5,8 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-07
+
 ### Upgrading from 0.5.1
 
 Changed defaults, in order of impact:
