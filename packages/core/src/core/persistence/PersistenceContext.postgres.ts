@@ -1,15 +1,16 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { inject, injectable } from "inversify";
-import type { IPersistenceContext, Context } from "./types.js";
+import type { IPersistenceContext, Context, TransactionOptions } from "./types.js";
 import type { IDatabaseManagerFactory } from "../databasemanager/types.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
-import type { EntityManager } from "typeorm";
+import { runInTypeormTransaction, type TransactionalManager } from "./typeormTransaction.js";
 
-const DEBUG = false;
 /**
  * PostgreSQL persistence context for transaction management.
  *
- * Works with PostgresDBManagerFactory to execute operations
- * within a TypeORM EntityManager context.
+ * Works with PostgresDBManagerFactory. Every `inTransaction()` call runs inside a
+ * real database transaction: committed when the callback resolves, rolled back
+ * when it throws. Nested calls join the outermost transaction.
  *
  * @example
  * const result = await persistenceContext.inTransaction(async (em) => {
@@ -19,6 +20,7 @@ const DEBUG = false;
 @injectable()
 class PostgresPersistenceContext implements IPersistenceContext<any> {
   private _databaseManagerFactory!: IDatabaseManagerFactory;
+  private readonly _activeTransaction = new AsyncLocalStorage<unknown>();
 
   public constructor(
     @inject(INVERSITY_TYPES.DatabaseManagerFactory)
@@ -28,30 +30,29 @@ class PostgresPersistenceContext implements IPersistenceContext<any> {
   }
 
   /**
-   * Execute operations within a transaction context.
+   * Execute operations within a database transaction.
+   *
+   * Only work done through the `em` passed to the callback is part of the
+   * transaction. If called while another `inTransaction()` is active in the same
+   * async flow, the callback receives that transaction's EntityManager and
+   * `options` are ignored.
+   *
    * @typeParam R - The return type of the transaction
-   * @param context - Function receiving the EntityManager
-   * @returns Result of the transaction
+   * @param context - Function receiving the transactional TypeORM EntityManager
+   *   (annotate it, e.g. `async (em: EntityManager) => ...`, for full typing)
+   * @param options - Optional transaction settings (e.g. isolation level)
+   * @returns Result of the callback, after commit
    */
-  async inTransaction<R>(context: Context<any, R>): Promise<R> {
-    const connection =
-      (await this._databaseManagerFactory.getConnection()) as EntityManager;
-
-    // Get the underlying PostgreSQL connection process ID (PID)
-    if (DEBUG) {
-      const pidResult = await connection.query(
-        "SELECT pg_backend_pid() as pid",
-      );
-      const pid = pidResult[0]?.pid;
-      const dataSourceName = (connection.connection as { name?: string })?.name || "unknown";
-      console.log(
-        `[PostgresPersistenceContext] Starting transaction on connection: ${dataSourceName}, PID: ${pid}`,
-      );
-    }
-
-    const result = await context(connection);
-
-    return result;
+  async inTransaction<R>(
+    context: Context<any, R>,
+    options?: TransactionOptions,
+  ): Promise<R> {
+    return runInTypeormTransaction(
+      this._activeTransaction,
+      async () => (await this._databaseManagerFactory.getConnection()) as TransactionalManager,
+      context,
+      options,
+    );
   }
 }
 

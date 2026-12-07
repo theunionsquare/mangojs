@@ -5,6 +5,11 @@ All notable changes to `@theunionsquare/mangojs-core`. Format based on
 
 ## [Unreleased]
 
+- Fixed: `inTransaction()` on Postgres and CockroachDB did not open a database transaction; the callback ran on the shared connection, so an error left earlier writes committed, contradicting the handbook. It now runs in a real transaction (COMMIT on success, ROLLBACK and rethrow on error) and passes the transactional `EntityManager` to the callback. **Behaviour change**: only work done through that `em` is transactional, and each top-level call holds one pooled connection until it finishes.
+- `inTransaction()` calls nested in the same async flow (e.g. a service method calling another service method) now join the outermost transaction instead of opening a separate one; concurrent requests never share a transaction.
+- `inTransaction(cb, { isolationLevel })`: new optional `TransactionOptions` (`READ UNCOMMITTED` | `READ COMMITTED` | `REPEATABLE READ` | `SERIALIZABLE`), ignored on nested calls. Exported types `TransactionOptions`, `IsolationLevel` under `Persistence`.
+- MongoDB's `inTransaction()` is unchanged and still does not open a transaction (now documented). CockroachDB `40001` serialization errors are not retried automatically.
+
 ## [0.5.1] - 2026-12-07
 
 - Fixed (#84): the sources and tests of `create-mangojs`, `@theunionsquare/mangojs-mcp` and `@theunionsquare/eslint-plugin-mangojs` (and the evals scoring test) were never committed because the root `.gitignore` ignored every `*.js`. The blanket `*.js`, `*.d.ts`, `*.test.js` and `*.spec.js` rules are removed (stray compiler output next to `packages/core/src` stays ignored). New guard `scripts/check-package-files.mjs` (bin/main/exports exist, test globs match files) and a `clean-clone` CI job (install without ENOENT, `pnpm -r test`, eval reference run).

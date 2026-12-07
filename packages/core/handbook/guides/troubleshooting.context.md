@@ -138,37 +138,29 @@ Container.ContainerBuilder.create()
 
 ---
 
-### Error: "Transaction already exists"
+### Changes not rolled back after an error
 
-**Symptom**:
+**Symptom**: An error is thrown inside `inTransaction()`, but some rows were still written.
 
-```
-Error: Cannot start transaction - transaction already exists
-```
-
-**Cause**: Nested `inTransaction()` calls
+**Cause**: Those writes did not go through the `em` passed to the callback (e.g. a repository or `DataSource` obtained elsewhere). Only `em` is bound to the transaction.
 
 **Solution**:
 
 ```typescript
-// ❌ Wrong - nested transactions
-public async createUserWithProfile(data) {
-  return await this._persistenceContext.inTransaction(async (em) => {
-    const user = await this.createUser(data); // This also calls inTransaction!
-    return user;
-  });
-}
+// ❌ Wrong - userRepository is not part of the transaction
+await this._persistenceContext.inTransaction(async (em: EntityManager) => {
+  await this.userRepository.save(user);
+  await em.save(profile);
+});
 
-// ✅ Correct - single transaction
-public async createUserWithProfile(data) {
-  return await this._persistenceContext.inTransaction(async (em) => {
-    // Do all operations here with 'em'
-    const user = em.create(models.User, data);
-    await em.save(user);
-    return user;
-  });
-}
+// ✅ Correct - everything through em
+await this._persistenceContext.inTransaction(async (em: EntityManager) => {
+  await em.save(user);
+  await em.save(profile);
+});
 ```
+
+Calling another service method that itself uses `inTransaction()` is fine: nested calls join the outer transaction (Postgres, CockroachDB).
 
 ---
 
