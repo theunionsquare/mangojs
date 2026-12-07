@@ -6,6 +6,7 @@ import {
   ValidationResult,
 } from "../../authz/authOrchestrator.js";
 import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
+import { frameworkLogger } from "../../loggers/frameworkLogger.js";
 
 /**
  * Method decorator that restricts access to routes based on user groups.
@@ -108,7 +109,7 @@ export function HasGroups(
   ) {
     // Check if this decorator is disabled (useful for testing)
     if (options?.disabled) {
-      console.warn(`[HasGroups] Decorator disabled for ${String(propertyKey)}`);
+      frameworkLogger().warn(`[HasGroups] Decorator disabled for ${String(propertyKey)}`);
       return descriptor;
     }
 

@@ -35,3 +35,7 @@ export * from "./base.mapper.js";
 
 // Metadata keys (for decorator internals)
 export { MetadataKeys } from "./metadata.keys.js";
+
+// Route introspection (method, path, auth requirements per controller)
+export { getRoutes } from "./routes.js";
+export type { RouteInfo, RouteAuth } from "./routes.js";

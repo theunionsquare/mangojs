@@ -1,6 +1,6 @@
 import http from 'http'
 import express, { Handler } from 'express'
-import { ApplicationExpress } from '../applications/ApplicationExpress.js'
+import { ApplicationExpress, DefaultRouteAccess } from '../applications/ApplicationExpress.js'
 import { IApplicationPreCheck } from '../applications/types.js'
 import type swaggerUiType from 'swagger-ui-express'
 import { requireOptional } from '../utils/optionalDependency.js'
@@ -14,6 +14,7 @@ import { ScheduleRegistry } from '../scheduler/ScheduleRegistry.js'
 import { ScheduledTaskConstructor } from '../scheduler/types.js'
 import { ContainerRegistry } from '../container/ContainerRegistry.js'
 import { closeRateLimitRedisClients } from '../middlewares/rateLimit.js'
+import { frameworkLogger, describeError } from '../loggers/frameworkLogger.js'
 
 const DEFAULT_DOCS_PATH = '/docs'
 const DEFAULT_SHUTDOWN_TIMEOUT_MS = 10_000
@@ -24,6 +25,16 @@ export interface GracefulShutdownOptions {
     timeoutMs?: number
     /** Signals that trigger shutdown. Default `['SIGTERM', 'SIGINT']`. */
     signals?: NodeJS.Signals[]
+}
+
+/** Options for {@link ServerBuilder.setUserAuthentication}. */
+export interface UserAuthenticationOptions {
+    /**
+     * Access for routes with no auth decorator and no `@NoAuth()`.
+     * `authenticated` (default): anonymous requests get 401. `public`: no check,
+     * the behaviour before 0.5.2; use it only while migrating.
+     */
+    defaultRouteAccess?: DefaultRouteAccess
 }
 
 /** Options for {@link ServerBuilder.shutdown}. */
@@ -68,6 +79,7 @@ export class ServerBuilder {
     private __routes: unknown[] = []
     private __tasks: ScheduledTaskConstructor[] = []
     private __userAuthentication: boolean = false
+    private __defaultRouteAccess: DefaultRouteAccess = 'authenticated'
     private __expressUseHandlers: Handler[] = []
     private __check: IApplicationPreCheck | undefined
     private __enableSwagger: boolean = false
@@ -92,7 +104,7 @@ export class ServerBuilder {
         const server = http.createServer(this.express?.instance)
         this.__server = server
         server.listen(this.__port, () => {
-            console.log(`Server is listening on :${this.__port}`)
+            frameworkLogger().info(`Server is listening on :${this.__port}`)
         })
         if (this.__gracefulShutdown) {
             this.installSignalHandlers(this.__gracefulShutdown.signals ?? ['SIGTERM', 'SIGINT'])
@@ -179,11 +191,11 @@ export class ServerBuilder {
     private installSignalHandlers(signals: NodeJS.Signals[]): void {
         for (const signal of signals) {
             process.once(signal, () => {
-                console.log(`${signal} received, shutting down gracefully...`)
+                frameworkLogger().info(`${signal} received, shutting down gracefully...`)
                 this.shutdown().then(
                     () => process.exit(0),
                     (e) => {
-                        console.error('Graceful shutdown failed:', e)
+                        frameworkLogger().error(`Graceful shutdown failed: ${describeError(e)}`)
                         process.exit(1)
                     }
                 )
@@ -208,7 +220,9 @@ export class ServerBuilder {
         if (this.__check !== undefined) {
             await this.__check.startCheck()
         }
-        this.express = new ApplicationExpress(this.__routes)
+        this.express = new ApplicationExpress(this.__routes, {
+            defaultRouteAccess: this.__userAuthentication ? this.__defaultRouteAccess : 'public',
+        })
 
         // Security headers (CSP, HSTS, X-Frame-Options, etc.) are applied by
         // default — ahead of everything else — so forgetting to wire them up
@@ -255,7 +269,7 @@ export class ServerBuilder {
                 this.__scheduleRegistry.register(taskClass)
             }
             this.__scheduleRegistry.startAll()
-            console.log(`Scheduler started with ${this.__tasks.length} task(s)`)
+            frameworkLogger().info(`Scheduler started with ${this.__tasks.length} task(s)`)
         }
 
         return this
@@ -314,11 +328,21 @@ export class ServerBuilder {
     }
 
     /**
-     * Enable or disable user authentication middleware.
+     * Enable or disable user authentication.
+     *
+     * When enabled, every request runs the registered auth strategies
+     * (`req.authContext`), and routes are **deny by default**: a route with no
+     * auth decorator requires an authenticated user (401 otherwise). Mark
+     * public routes with `@NoAuth()`. Pass `{ defaultRouteAccess: 'public' }`
+     * to keep the pre-0.5.2 behaviour (undecorated routes are public) while
+     * migrating; `Utils.getRoutes(controller)` lists the routes affected.
+     *
      * @param enable - Whether to enable authentication
+     * @param options - Default access for undecorated routes
      */
-    public setUserAuthentication(enable: boolean): this {
+    public setUserAuthentication(enable: boolean, options: UserAuthenticationOptions = {}): this {
         this.__userAuthentication = enable
+        this.__defaultRouteAccess = options.defaultRouteAccess ?? 'authenticated'
         return this
     }
 

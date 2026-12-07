@@ -1,3 +1,4 @@
+import { frameworkLogger } from "../loggers/frameworkLogger.js";
 /**
  * Deprecated Decorator
  *
@@ -22,7 +23,7 @@ export function deprecated(
         }
 
         descriptor.value = function (...args: any[]) {
-            console.warn(altMessage)
+            frameworkLogger().warn(altMessage)
             return originalMethod.apply(this, args)
         }
         return descriptor

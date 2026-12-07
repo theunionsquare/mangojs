@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { AuthorizationError } from "./authErrors.js";
 import { IAuthContext } from "../auth/types.js";
+import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
 /**
  * Callback invoked whenever an authorization check fails.
@@ -201,7 +202,9 @@ export class AuthConfig {
       ...options,
     };
 
-    console.log("[AuthConfig] Configuration updated", options);
+    frameworkLogger().debug(
+      `[AuthConfig] Configuration updated: ${Object.keys(options).join(", ")}`,
+    );
   }
 
   /**
@@ -390,22 +393,16 @@ export class AuthConfig {
    */
   static trackUnauthorized(req: Request, error: AuthorizationError): void {
     const tracker = this.getUnauthorizedTracker();
-    console.log(
-      "[AuthConfig] trackUnauthorized called. Tracker configured:",
-      !!tracker,
-    );
     if (!tracker) return;
-    console.log("[AuthConfig] Invoking onUnauthorized tracker...");
-    console.log((req as any).authContext)
     try {
       const result = tracker(req, error);
       if (result instanceof Promise) {
         result.catch((err) =>
-          console.error("[AuthConfig] onUnauthorized tracker threw:", err),
+          frameworkLogger().error(`[AuthConfig] onUnauthorized tracker threw: ${describeError(err)}`),
         );
       }
     } catch (err) {
-      console.error("[AuthConfig] onUnauthorized tracker threw:", err);
+      frameworkLogger().error(`[AuthConfig] onUnauthorized tracker threw: ${describeError(err)}`);
     }
   }
 }

@@ -7,6 +7,7 @@ import {
 } from "../../authz/authOrchestrator.js";
 import { AuthConfig, HasPermissionsOptions } from "../../authz/authConfig.js";
 import { matchesPermissions } from "../../auth/permissions.utils.js";
+import { frameworkLogger } from "../../loggers/frameworkLogger.js";
 
 /**
  * Default separator for permission patterns
@@ -101,7 +102,7 @@ export function HasPermissions(
   ) {
     // Check if this decorator is disabled (useful for testing)
     if (options?.disabled) {
-      console.warn(
+      frameworkLogger().warn(
         `[HasPermissions] Decorator disabled for ${String(propertyKey)}`,
       );
       return descriptor;

@@ -135,6 +135,7 @@
       "Middlewares": {
         "rateLimit": "object",
         "requestTime": "object",
+        "routeAuth": "object",
         "securityHeaders": "object",
         "userInfo": "object"
       },
@@ -168,6 +169,7 @@
         "generateRandomPassword": "function",
         "generateRandomString": "function",
         "generateUUID": "function",
+        "getRoutes": "function",
         "hashedPassword": "function",
         "loadSecret": "function",
         "LogRequest": "class",

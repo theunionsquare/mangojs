@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { frameworkLogger, describeError } from "../../loggers/frameworkLogger.js";
 
 /**
  * A single audit event captured by the `@Audit` decorator once a controller
@@ -111,11 +112,11 @@ export class AuditConfig {
       const result = tracker(event, req, res);
       if (result instanceof Promise) {
         result.catch((err) =>
-          console.error("[AuditConfig] onAudit tracker threw:", err),
+          frameworkLogger().error(`[AuditConfig] onAudit tracker threw: ${describeError(err)}`),
         );
       }
     } catch (err) {
-      console.error("[AuditConfig] onAudit tracker threw:", err);
+      frameworkLogger().error(`[AuditConfig] onAudit tracker threw: ${describeError(err)}`);
     }
   }
 }

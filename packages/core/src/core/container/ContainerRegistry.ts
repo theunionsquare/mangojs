@@ -1,4 +1,5 @@
 import type { ContainerManager } from "./ContainerManager.js";
+import { frameworkLogger } from "../loggers/frameworkLogger.js";
 
 /**
  * Singleton registry for managing multiple named containers.
@@ -28,7 +29,7 @@ class ContainerRegistryImpl {
     const name = manager.getName();
 
     if (this.registry.has(name)) {
-      console.warn(
+      frameworkLogger().warn(
         `[ContainerRegistry] Container "${name}" already registered. Replacing.`
       );
     }

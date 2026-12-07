@@ -11,6 +11,7 @@ import type {
 } from './types.js'
 import { QUEUE_WORKER_METADATA_KEY } from "../decorators/queue/index.js";
 import type { Container } from 'inversify'
+import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
 /**
  * Worker entry tracking
@@ -165,12 +166,12 @@ export class QueueManager {
 
             // Provide user-friendly error messages for common issues
             if (error.code === 'ECONNREFUSED') {
-                console.error(
+                frameworkLogger().error(
                     `[QueueManager] Redis connection refused for queue "${queueName}". ` +
                     `Please ensure Redis is running at ${this.redisConfig.host}:${this.redisConfig.port}`
                 )
             } else {
-                console.error(`[QueueManager] Worker error on queue "${queueName}":`, error.message)
+                frameworkLogger().error(`[QueueManager] Worker error on queue "${queueName}": ${describeError(error)}`)
             }
         })
 
@@ -182,7 +183,7 @@ export class QueueManager {
             status: 'running',
         })
 
-        console.log(
+        frameworkLogger().info(
             `Worker registered for queue "${queueName}" with concurrency ${options.concurrency ?? 1}`
         )
     }
@@ -195,7 +196,7 @@ export class QueueManager {
             if (entry.status !== 'running') {
                 entry.worker.resume()
                 entry.status = 'running'
-                console.log(`Worker started for queue "${queueName}"`)
+                frameworkLogger().info(`Worker started for queue "${queueName}"`)
             }
         }
     }
@@ -208,7 +209,7 @@ export class QueueManager {
             if (entry.status === 'running') {
                 await entry.worker.pause()
                 entry.status = 'stopped'
-                console.log(`Worker stopped for queue "${queueName}"`)
+                frameworkLogger().info(`Worker stopped for queue "${queueName}"`)
             }
         }
     }
@@ -224,7 +225,7 @@ export class QueueManager {
         if (entry.status !== 'running') {
             entry.worker.resume()
             entry.status = 'running'
-            console.log(`Worker started for queue "${queueName}"`)
+            frameworkLogger().info(`Worker started for queue "${queueName}"`)
         }
     }
 
@@ -239,7 +240,7 @@ export class QueueManager {
         if (entry.status === 'running') {
             await entry.worker.pause()
             entry.status = 'stopped'
-            console.log(`Worker stopped for queue "${queueName}"`)
+            frameworkLogger().info(`Worker stopped for queue "${queueName}"`)
         }
     }
 

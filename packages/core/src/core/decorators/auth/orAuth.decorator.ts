@@ -1,5 +1,6 @@
 import { MetadataKeys } from "../../utils/metadata.keys.js";
 import { createAuthOrchestrator } from "../../authz/authOrchestrator.js";
+import { frameworkLogger } from "../../loggers/frameworkLogger.js";
 
 /**
  * Method decorator that enables OR logic for multiple authorization decorators.
@@ -59,7 +60,7 @@ export function OrAuth(): MethodDecorator {
       propertyKey,
     );
 
-    console.log(`[OrAuth] OR mode enabled for method: ${String(propertyKey)}`);
+    frameworkLogger().debug(`[OrAuth] OR mode enabled for method: ${String(propertyKey)}`);
 
     // Now we need to replace any AND-mode middleware with the OR orchestrator
     const validators = Reflect.getMetadata(
@@ -69,7 +70,7 @@ export function OrAuth(): MethodDecorator {
     );
 
     if (validators && validators.length > 0) {
-      console.log(
+      frameworkLogger().debug(
         `[OrAuth] Found ${validators.length} validators, creating OR orchestrator`,
       );
 
@@ -87,7 +88,7 @@ export function OrAuth(): MethodDecorator {
         propertyKey,
       );
     } else {
-      console.warn(
+      frameworkLogger().warn(
         `[OrAuth] No validators found for method: ${String(propertyKey)}`,
       );
     }

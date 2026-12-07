@@ -6,6 +6,7 @@ import { AuthContext } from "../auth/AuthContext.js";
 import { AuthenticatedRequest } from "./types.js";
 import { AuthConfig } from "../authz/authConfig.js";
 import { AuthorizationError } from "../authz/authErrors.js";
+import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
 /**
  * Middleware using AuthStrategyRegistry
@@ -54,7 +55,9 @@ export async function middlewareAuthContext(
   } catch (error) {
     // Log error but don't block request - set anonymous context
 
-    console.error("[middlewareAuthContext] Authentication error:");
+    frameworkLogger().warn(
+      `[middlewareAuthContext] Authentication failed: ${describeError(error)}`,
+    );
     req.authContext = AuthContext.anonymous();
 
     const authError = new AuthorizationError(
@@ -68,9 +71,7 @@ export async function middlewareAuthContext(
         },
       },
     );
-    console.log("[middlewareAuthContext] Tracking unauthorized access:");
     AuthConfig.trackUnauthorized(req, authError);
-    console.log("[middlewareAuthContext] Post Tracking unauthorized access:");
     next();
   }
 }

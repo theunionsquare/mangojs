@@ -3,6 +3,7 @@ import { QueueManager } from '../queue/QueueManager.js'
 import { RedisConfig, QueueWorkerConstructor } from '../queue/types.js'
 import { IApplicationPreCheck } from '../applications/types.js'
 import { closeContainerResources } from '../container/closeResources.js'
+import { frameworkLogger, describeError } from '../loggers/frameworkLogger.js'
 
 /**
  * WorkerBuilder - Builder for Worker Service
@@ -38,17 +39,17 @@ export class WorkerBuilder {
             throw new Error('WorkerBuilder must be built before running')
         }
 
-        console.log(`Worker service "${this.__name}" is running`)
-        console.log(`Registered ${this.__workers.length} worker(s)`)
+        frameworkLogger().info(`Worker service "${this.__name}" is running`)
+        frameworkLogger().info(`Registered ${this.__workers.length} worker(s)`)
 
         // Handle graceful shutdown (once per signal: a second signal exits immediately)
         for (const signal of ['SIGTERM', 'SIGINT'] as const) {
             process.once(signal, () => {
-                console.log(`${signal} received, shutting down workers...`)
+                frameworkLogger().info(`${signal} received, shutting down workers...`)
                 this.shutdown().then(
                     () => process.exit(0),
                     (e) => {
-                        console.error('Worker shutdown failed:', e)
+                        frameworkLogger().error(`Worker shutdown failed: ${describeError(e)}`)
                         process.exit(1)
                     }
                 )
@@ -104,7 +105,7 @@ export class WorkerBuilder {
         if (this.__queueManager) {
             try {
                 await this.__queueManager.close()
-                console.log('All workers shut down')
+                frameworkLogger().info('All workers shut down')
             } catch (e) {
                 errors.push(e)
             }

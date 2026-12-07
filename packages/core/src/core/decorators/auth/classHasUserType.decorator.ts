@@ -1,5 +1,6 @@
 import { Types } from "../../index.js";
 import { HasUserType } from "./hasUserType.decorator.js";
+import { MetadataKeys } from "../../utils/metadata.keys.js";
 
 /**
  * Class decorator that applies user type authorization to all methods in a class.
@@ -58,8 +59,12 @@ export function ClassHasUserType(
       }
     );
 
-    // Apply HasUserType to each method
+    // Apply HasUserType to each method, except those marked @NoAuth().
+    // Class decorators run after method decorators, so the marker is already set.
     methodNames.forEach((methodName) => {
+      if (Reflect.getMetadata(MetadataKeys.NO_AUTH, prototype, methodName)) {
+        return;
+      }
       const descriptor = Object.getOwnPropertyDescriptor(prototype, methodName);
       if (descriptor) {
         const methodDecorator = HasUserType(userTypes);

@@ -3,6 +3,7 @@ import { Request } from "express";
 import { BaseAuthStrategy } from "./BaseAuthStrategy.js";
 import type { IAuthUser, ApiKeyStrategyOptions } from "../types.js";
 import { AuthenticationError } from "../errors/AuthenticationError.js";
+import { frameworkLogger, describeError } from "../../loggers/frameworkLogger.js";
 
 /**
  * @module Authentication
@@ -113,7 +114,9 @@ export class ApiKeyStrategy extends BaseAuthStrategy {
       }
 
       // Wrap other errors
-      console.error("[ApiKeyStrategy] Validation error:", error);
+      frameworkLogger().error(
+        `[ApiKeyStrategy] API key validator threw ${describeError(error)}`,
+      );
       throw AuthenticationError.custom(
         "API key validation failed",
         "API_KEY_VALIDATION_ERROR",

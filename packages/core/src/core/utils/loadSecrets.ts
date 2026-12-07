@@ -1,4 +1,5 @@
 import fs from "fs";
+import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
 /**
  * Load a secret from a file or environment variable
@@ -18,7 +19,9 @@ export const loadSecret = (envVarName: string): string => {
     try {
       return fs.readFileSync(secretPath, "utf8").trim();
     } catch (error) {
-      console.error(`Failed to read secret from ${secretPath}:`, error);
+      frameworkLogger().error(
+        `Failed to read secret from ${secretPath}: ${describeError(error)}`,
+      );
       return "";
     }
   }

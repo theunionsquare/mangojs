@@ -9,6 +9,7 @@ import {
 } from "../../authz/authOrchestrator.js";
 import { AuthErrorFactory } from "../../authz/authErrors.js";
 import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
+import { frameworkLogger } from "../../loggers/frameworkLogger.js";
 
 /**
  * Access requirements mapping user types to their allowed groups.
@@ -196,7 +197,7 @@ export function RequiresAccess(
   ) {
     // Check if this decorator is disabled (useful for testing)
     if (options?.disabled) {
-      console.warn(
+      frameworkLogger().warn(
         `[RequiresAccess] Decorator disabled for ${String(propertyKey)}`,
       );
       return descriptor;
@@ -302,7 +303,7 @@ export function RequiresAccess(
         const accessMapStr = Object.entries(accessMap)
           .map(([type, patterns]) => `${type}:[${patterns?.join(", ")}]`)
           .join(", ");
-        console.log(
+        frameworkLogger().debug(
           `[RequiresAccess] Checking access. Required: {${accessMapStr}}`,
         );
 
@@ -313,8 +314,8 @@ export function RequiresAccess(
           const authError = AuthErrorFactory.missingUserContext(
             `RequiresAccess({${accessMapStr}})`,
           );
-          console.error(
-            `[RequiresAccess] Access denied:\n${authError.toLogString()}`,
+          frameworkLogger().warn(
+            `[RequiresAccess] Access denied (${authError.code}) by ${authError.details.failedValidator}`,
           );
 
           // Use custom error handler if configured
@@ -341,8 +342,8 @@ export function RequiresAccess(
             userGroups,
             `RequiresAccess({${accessMapStr}})`,
           );
-          console.error(
-            `[RequiresAccess] Access denied:\n${authError.toLogString()}`,
+          frameworkLogger().warn(
+            `[RequiresAccess] Access denied (${authError.code}) by ${authError.details.failedValidator}`,
           );
 
           // Use custom error handler if configured
@@ -361,8 +362,8 @@ export function RequiresAccess(
         );
 
         if (hasAllowedGroup) {
-          console.log(
-            `[RequiresAccess] Access granted for ${userType} with groups: ${userGroups.join(", ")}`,
+          frameworkLogger().debug(
+            `[RequiresAccess] Access granted`,
           );
           next();
         } else {
@@ -372,8 +373,8 @@ export function RequiresAccess(
             userGroups,
             `RequiresAccess({${accessMapStr}})`,
           );
-          console.error(
-            `[RequiresAccess] Access denied:\n${authError.toLogString()}`,
+          frameworkLogger().warn(
+            `[RequiresAccess] Access denied (${authError.code}) by ${authError.details.failedValidator}`,
           );
 
           // Use custom error handler if configured

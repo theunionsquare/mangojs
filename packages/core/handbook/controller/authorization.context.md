@@ -46,7 +46,7 @@ public async flexibleAuth() {}
 
 ### Public Endpoint
 
-No authentication required:
+No authentication required. With `setUserAuthentication(true)`, routes without any auth decorator return 401 to anonymous users, so public routes need `@NoAuth()` ([details](../decorators/auth.context.md#default-access-deny-unless-decorated)):
 
 ```typescript
 @Decorators.auth.NoAuth()

@@ -8,6 +8,7 @@ import {
 } from "../../authz/authOrchestrator.js";
 import { AuthErrorFactory, AuthorizationError } from "../../authz/authErrors.js";
 import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
+import { frameworkLogger } from "../../loggers/frameworkLogger.js";
 
 /**
  * Source of the resource identifier in the request
@@ -214,7 +215,7 @@ export function RequiresOwnership(
   ) {
     // Check if this decorator is disabled (useful for testing)
     if (options?.disabled) {
-      console.warn(
+      frameworkLogger().warn(
         `[RequiresOwnership] Decorator disabled for ${String(propertyKey)}`,
       );
       return descriptor;

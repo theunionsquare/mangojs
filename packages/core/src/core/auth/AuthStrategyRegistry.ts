@@ -4,6 +4,7 @@ import { IAuthStrategy, AUTH_STRATEGY_TAG } from "./strategies/IAuthStrategy.js"
 import { AuthContext } from "./AuthContext.js";
 import { AuthCredentials, GenerateTokenPayload } from "./types.js";
 import { AuthenticationError } from "./errors/AuthenticationError.js";
+import { frameworkLogger, describeError } from "../loggers/frameworkLogger.js";
 
 /**
  * Registry for authentication strategies
@@ -41,7 +42,7 @@ export class AuthStrategyRegistry {
     this.strategies = [...strategies].sort((a, b) => a.priority - b.priority);
 
     if (this.strategies.length > 0) {
-      console.log(
+      frameworkLogger().debug(
         `[AuthStrategyRegistry] Registered ${this.strategies.length} strategies: ${this.strategies.map((s) => `${s.name}(${s.priority})`).join(", ")}`,
       );
     }
@@ -108,9 +109,8 @@ export class AuthStrategyRegistry {
         }
 
         // Log other errors but continue to next strategy
-        console.error(
-          `[AuthStrategyRegistry] Strategy ${strategy.name} error:`,
-          error instanceof Error ? error.message : error,
+        frameworkLogger().warn(
+          `[AuthStrategyRegistry] Strategy ${strategy.name} threw ${describeError(error)}; trying the next strategy`,
         );
       }
     }

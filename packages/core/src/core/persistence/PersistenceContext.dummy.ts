@@ -2,6 +2,7 @@ import { inject, injectable } from "inversify";
 import type { IPersistenceContext, Context } from "./types.js";
 import type { IDatabaseManagerFactory } from "../databasemanager/types.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
+import { frameworkLogger } from "../loggers/frameworkLogger.js";
 
 /**
  * Dummy persistence context for testing without a real database.
@@ -24,7 +25,7 @@ class DummyPersistenceContext implements IPersistenceContext<unknown> {
      * @returns Empty object
      */
     async inTransaction<R>(context: Context<unknown, R>): Promise<R> {
-        console.log('Start dummy transaction')
+        frameworkLogger().debug('Start dummy transaction')
         //TO DO: Start transaction and close it once done
         return {} as R
     }

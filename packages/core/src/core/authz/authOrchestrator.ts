@@ -3,6 +3,7 @@ import { Errors } from "../index.js";
 import { AuthorizationError, AuthErrorFactory } from "./authErrors.js";
 import { AuthConfig, DecoratorOptions } from "./authConfig.js";
 import { authCache, generateCacheKey } from "./authCacheUtils.js";
+import { frameworkLogger } from "../loggers/frameworkLogger.js";
 
 /**
  * Result from an authorization validator
@@ -97,10 +98,10 @@ export function createAuthOrchestrator(
           }
 
           if (AuthConfig.isAuditLogEnabled(v.options)) {
-            console.log(
+            frameworkLogger().info(
               `[OrAuth] ${String(methodName)} - ${v.name}: ${
                 result.passed ? "PASS" : "FAIL"
-              }${cacheSource}${result.reason ? ` (${result.reason})` : ""}`,
+              }${cacheSource}`,
             );
           }
 
@@ -120,7 +121,7 @@ export function createAuthOrchestrator(
           .map((r) => r.name);
 
         if (validators.some((v) => AuthConfig.isAuditLogEnabled(v.options))) {
-          console.log(
+          frameworkLogger().info(
             `[OrAuth] ${String(
               methodName,
             )} - Access granted via: ${passedValidators.join(", ")}`,
@@ -135,8 +136,8 @@ export function createAuthOrchestrator(
         );
 
         if (validators.some((v) => AuthConfig.isAuditLogEnabled(v.options))) {
-          console.error(
-            `[OrAuth] ${String(methodName)} - Access denied:\n${authError.toLogString()}`,
+          frameworkLogger().info(
+            `[OrAuth] ${String(methodName)} - Access denied (${authError.code})`,
           );
         }
 
@@ -187,10 +188,10 @@ export function createAuthOrchestrator(
         }
 
         if (AuthConfig.isAuditLogEnabled(v.options)) {
-          console.log(
+          frameworkLogger().info(
             `[AndAuth] ${String(methodName)} - ${v.name}: ${
               result.passed ? "PASS" : "FAIL"
-            }${cacheSource}${result.reason ? ` (${result.reason})` : ""}`,
+            }${cacheSource}`,
           );
         }
 
@@ -202,10 +203,10 @@ export function createAuthOrchestrator(
           );
 
           if (AuthConfig.isAuditLogEnabled(v.options)) {
-            console.error(
+            frameworkLogger().info(
               `[AndAuth] ${String(methodName)} - Access denied by ${
                 v.name
-              }:\n${authError.toLogString()}`,
+              } (${authError.code})`,
             );
           }
 
@@ -223,7 +224,7 @@ export function createAuthOrchestrator(
       }
 
       if (validators.some((v) => AuthConfig.isAuditLogEnabled(v.options))) {
-        console.log(
+        frameworkLogger().info(
           `[AndAuth] ${String(
             methodName,
           )} - Access granted. All validators passed.`,

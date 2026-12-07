@@ -3,6 +3,7 @@ import type { IPersistenceContext, Context } from "./types.js";
 import type { IDatabaseManagerFactory } from "../databasemanager/types.js";
 import { INVERSITY_TYPES } from "../types/inversifyTypes.js";
 import type mongoose from "mongoose";
+import { frameworkLogger } from "../loggers/frameworkLogger.js";
 
 /**
  * Mongoose persistence context for transaction management.
@@ -28,11 +29,11 @@ class MongoosePersistenceContext implements IPersistenceContext<any> {
      * @returns Result of the transaction
      */
     async inTransaction<R>(context: Context<any, R>): Promise<R> {
-        console.log('Start Mongoose transaction')
+        frameworkLogger().debug('Start Mongoose transaction')
         const mongooseConn =
             (await this._databaseManagerFactory.getConnection()) as mongoose.Connection
         const result = await context(mongooseConn)
-        console.log('End transaction')
+        frameworkLogger().debug('End transaction')
         return result
     }
 }

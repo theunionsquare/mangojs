@@ -1,13 +1,18 @@
 import { MetadataKeys } from "../../utils/metadata.keys.js";
 
 /**
- * Method decorator that removes all authorization requirements from a method.
+ * Method decorator that marks a route as intentionally public.
  *
- * This decorator is useful when you have a class-level authorization decorator
- * (like @ClassHasUserType) but want to make specific methods publicly accessible
- * without any authentication or authorization checks.
+ * With `ServerBuilder.setUserAuthentication(true)`, routes without an auth
+ * decorator require an authenticated user (401 otherwise). `@NoAuth()` is how a
+ * route opts out. It also exempts the method from a class-level
+ * `@ClassHasUserType`, whatever order the decorators are written in.
  *
- * @returns A method decorator that clears all authorization middleware
+ * A method-level auth decorator on the same method (`@HasUserType`,
+ * `@RequiresAccess`, ...) still applies: combining it with `@NoAuth()` keeps
+ * the route protected and logs a warning at startup.
+ *
+ * @returns A method decorator that marks the route public
  *
  * @example
  * ```typescript
@@ -26,24 +31,9 @@ import { MetadataKeys } from "../../utils/metadata.keys.js";
  *   }
  * }
  * ```
- *
- * @remarks
- * - Use this decorator to override class-level authorization
- * - Removes all authorization middleware from the method
- * - Should be used carefully as it makes endpoints publicly accessible
  */
 export function NoAuth(): MethodDecorator {
-  return function (
-    target: any,
-    propertyKey: string | symbol,
-    descriptor: PropertyDescriptor
-  ) {
-    // Clear any existing authorization metadata for this method
-    Reflect.defineMetadata(
-      MetadataKeys.AUTHORIZATION,
-      [],
-      target,
-      propertyKey
-    );
+  return function (target: any, propertyKey: string | symbol) {
+    Reflect.defineMetadata(MetadataKeys.NO_AUTH, true, target, propertyKey);
   };
 }

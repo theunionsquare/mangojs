@@ -23,6 +23,38 @@ Decorators for controlling access to endpoints based on user authentication and 
 
 ---
 
+## Default access: deny unless decorated
+
+With `ServerBuilder.setUserAuthentication(true)`, a route with **no** auth decorator requires an authenticated user. Anonymous requests get `401` with `errorCode: "AUTHENTICATION_REQUIRED"`. Public routes must say so with `@NoAuth()`.
+
+| Route has                         | Anonymous request          | Authenticated request      |
+| --------------------------------- | -------------------------- | -------------------------- |
+| No auth decorator                 | 401                        | allowed                    |
+| `@NoAuth()`                       | allowed                    | allowed                    |
+| An auth decorator (`@HasUserType`, `@ClassHasUserType`, ...) | rejected by the decorator | the decorator decides |
+
+<!-- skip-check -->
+```typescript
+// Pre-0.5.2 behaviour (undecorated routes public). Use only while migrating.
+new Builders.ServerBuilder().setUserAuthentication(true, { defaultRouteAccess: "public" });
+```
+
+Without `setUserAuthentication(true)` no default check runs (there is no `req.authContext`).
+
+List each route's protection, for example in a test that no route is left on the default:
+
+<!-- skip-check -->
+```typescript
+import { Utils } from "@theunionsquare/mangojs-core";
+
+for (const r of Utils.getRoutes(UserController)) {
+  // r.method, r.fullPath, r.handlerName, r.validators
+  // r.auth: "protected" | "public" (@NoAuth) | "default" (no decorator)
+}
+```
+
+---
+
 ## @HasUserType
 
 Require specific user types to access endpoint.
@@ -60,6 +92,11 @@ export class AdminController {
 
   @Get("/settings")
   async settings(req: Request, res: Response) {}
+
+  // @NoAuth() exempts a method from the class-level check
+  @Get("/status")
+  @Decorators.auth.NoAuth()
+  async status(req: Request, res: Response) {}
 }
 ```
 
@@ -180,7 +217,10 @@ async updateOwnProfile(req: Request, res: Response) {}
 
 ## @NoAuth
 
-Mark endpoint as public (no authentication required).
+Mark endpoint as public (no authentication required). Needed for every public route when `setUserAuthentication(true)` is on (see [Default access](#default-access-deny-unless-decorated)).
+
+- Exempts the method from `@ClassHasUserType`, whatever the decorator order.
+- A method-level auth decorator on the same method still applies: the route stays protected and a warning is logged at startup.
 
 ```typescript
 @Get("/health")

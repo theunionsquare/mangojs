@@ -6,6 +6,7 @@ import {
   ValidationResult,
 } from "../../authz/authOrchestrator.js";
 import { AuthConfig, DecoratorOptions } from "../../authz/authConfig.js";
+import { frameworkLogger } from "../../loggers/frameworkLogger.js";
 
 /**
  * Method decorator that restricts access to routes based on user type.
@@ -100,7 +101,7 @@ export function HasUserType(
   ) {
     // Check if this decorator is disabled (useful for testing)
     if (options?.disabled) {
-      console.warn(
+      frameworkLogger().warn(
         `[HasUserType] Decorator disabled for ${String(propertyKey)}`,
       );
       return descriptor;

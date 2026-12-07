@@ -17,3 +17,4 @@ export * as userInfo from "./userInfo.js";
 export * as requestTime from "./requestTime.js";
 export * as rateLimit from "./rateLimit.js";
 export * as securityHeaders from "./securityHeaders.js";
+export * as routeAuth from "./requireAuthentication.js";

@@ -4,6 +4,7 @@ import {
   EmailSendResult,
   DummyProviderConfig,
 } from "../types.js";
+import { frameworkLogger } from "../../../loggers/frameworkLogger.js";
 
 export class DummyProvider implements IEmailProvider {
   readonly providerName = "dummy";
@@ -15,12 +16,10 @@ export class DummyProvider implements IEmailProvider {
 
   async send(payload: EmailPayload): Promise<EmailSendResult> {
     if (this.logToConsole) {
-      console.log("[DummyProvider] Email send simulated:", {
-        to: payload.receiver,
-        subject: payload.subject,
-        htmlLength: payload.htmlContent.length,
-        attachments: payload.attachments?.length ?? 0,
-      });
+      // Recipient and subject are left out: they are user data.
+      frameworkLogger().info(
+        `[DummyProvider] Email send simulated (html ${payload.htmlContent.length} chars, ${payload.attachments?.length ?? 0} attachment(s))`,
+      );
     }
 
     return {

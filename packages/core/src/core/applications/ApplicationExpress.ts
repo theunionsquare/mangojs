@@ -1,9 +1,24 @@
 import "reflect-metadata";
 import express, { Application as ExApplication, Handler } from "express";
-import { printTable, Table } from "console-table-printer";
 
 import { MetadataKeys } from "../utils/metadata.keys.js";
 import { IRouter } from "../decorators/http/handlers.decorator.js";
+import { routeAuth } from "../utils/routes.js";
+import { requireAuthentication } from "../middlewares/requireAuthentication.js";
+import { frameworkLogger } from "../loggers/frameworkLogger.js";
+
+/**
+ * Access for routes with no auth decorator and no `@NoAuth()`:
+ * - `authenticated`: require an authenticated user (401 otherwise);
+ * - `public`: no check (the 0.5.1 behaviour).
+ */
+export type DefaultRouteAccess = "authenticated" | "public";
+
+/** @internal */
+export interface ApplicationExpressOptions {
+  /** Applied to undecorated routes. Default `public` (no user authentication configured). */
+  defaultRouteAccess?: DefaultRouteAccess;
+}
 
 /**
  * Internal Express application wrapper that handles route registration
@@ -15,8 +30,7 @@ import { IRouter } from "../decorators/http/handlers.decorator.js";
 export class ApplicationExpress {
   private readonly _instance: ExApplication;
   private readonly _routes: unknown[];
-  private readonly _apiTable: Table;
-  private _routeIndex: number = 0;
+  private readonly _defaultRouteAccess: DefaultRouteAccess;
 
   /**
    * Returns the underlying Express application instance.
@@ -28,28 +42,22 @@ export class ApplicationExpress {
   /**
    * Creates a new ApplicationExpress instance.
    * @param routes - Array of controller classes decorated with @Controller
+   * @param options - Route registration options
    */
-  constructor(routes: unknown[]) {
+  constructor(routes: unknown[], options: ApplicationExpressOptions = {}) {
     this._instance = express();
     this._routes = routes;
-    this._routeIndex = 0;
-    this._apiTable = new Table({
-      columns: [
-        { name: "index", alignment: "left" },
-        { name: "method", alignment: "left" },
-        { name: "api", alignment: "left" },
-        { name: "handler", alignment: "left" },
-      ],
-      sort: (row1, row2) => +row2.api - +row1.api,
-    });
+    this._defaultRouteAccess = options.defaultRouteAccess ?? "public";
   }
 
   /**
    * Registers all routes from the controller classes.
    * Reads metadata from decorators and creates Express routes accordingly.
-   * Prints a table of registered routes to the console.
+   * Logs each route at debug level and a summary at info level.
    */
   public registerRouters(): void {
+    const logger = frameworkLogger();
+    let count = 0;
     this._routes.forEach((routeClass) => {
       const RouteClass = routeClass as new () => { [handleName: string]: Handler };
       const controllerInstance = new RouteClass();
@@ -102,6 +110,21 @@ export class ApplicationExpress {
             );
           }
 
+          // DEFAULT ACCESS: undecorated routes are denied to anonymous users
+          // when user authentication is on; @NoAuth() opts out.
+          const auth = routeAuth(RouteClass.prototype, handlerName);
+          if (auth === "default" && this._defaultRouteAccess === "authenticated") {
+            handles.push(requireAuthentication as Handler);
+          }
+          if (
+            auth === "protected" &&
+            Reflect.getMetadata(MetadataKeys.NO_AUTH, RouteClass.prototype, handlerName)
+          ) {
+            logger.warn(
+              `${RouteClass.name}.${String(handlerName)} has @NoAuth() and an auth decorator; the auth decorator applies`,
+            );
+          }
+
           // AUTHENTICATION DECORATOR
           const authenticationHandlers: Handler[] | undefined = Reflect.getMetadata(
             MetadataKeys.AUTHENTICATION_HANDLERS,
@@ -122,25 +145,20 @@ export class ApplicationExpress {
             controllerInstance[String(handlerName)].bind(controllerInstance),
           ]);
 
-          this._apiTable.addRow(
-            {
-              index: this._routeIndex,
-              method: `${method.toLocaleUpperCase()}`,
-              api: `${basePath + path}`,
-              handler: `${RouteClass.name}.${String(handlerName)}`,
-            },
-            { color: "green" }
+          const access =
+            auth === "default"
+              ? this._defaultRouteAccess === "authenticated" ? "authenticated" : "public (default)"
+              : auth;
+          logger.debug(
+            `Route ${method.toUpperCase()} ${basePath + path} -> ${RouteClass.name}.${String(handlerName)} [${access}]`,
           );
-          this._routeIndex = this._routeIndex + 1;
+          count += 1;
 
           this._instance.use("/", exRouter);
         });
       }
     });
 
-    // Skippable: the table's ANSI/box output interleaves with node:test's stdout protocol
-    if (!process.env.MANGOJS_SILENT_ROUTES && !process.env.NODE_TEST_CONTEXT) {
-      this._apiTable.printTable();
-    }
+    logger.info(`Registered ${count} route(s)`);
   }
 }
